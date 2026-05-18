@@ -1,4 +1,3 @@
-import React from "react";
 import VerticalBookSlider from "./VerticalBookSlider";
 import { prisma } from "@/lib/prisma";
 import { Categories } from "@/interfaces";

@@ -1,12 +1,18 @@
 "use client";
+import type { NytBook } from "@/generated/prisma/client";
+import { Swiper, SwiperSlide } from "swiper/react";
+import VerticalCard from "../verticalcard/VerticalCard";
 
-import dynamic from "next/dynamic";
+const HorizontalBookSliderClient = ({ books }: { books: NytBook[] }) => {
+  return (
+    <Swiper slidesPerView="auto">
+      {books.map((book) => (
+        <SwiperSlide key={book.primary_isbn13} style={{ width: "180px" }}>
+          <VerticalCard book={book} />
+        </SwiperSlide>
+      ))}
+    </Swiper>
+  );
+};
 
-const HorizontalBookSlider = dynamic(
-  () => import("./HorizontalBookSliderClient"),
-  {
-    loading: () => <div>Loading</div>,
-  },
-);
-
-export default HorizontalBookSlider;
+export default HorizontalBookSliderClient;
