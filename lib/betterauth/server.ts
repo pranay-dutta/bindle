@@ -1,0 +1,25 @@
+import { headers } from "next/headers";
+import { auth } from "./auth";
+
+/**
+ * Retrieves the current session if it exists.
+ */
+export const getSession = async () => {
+  return await auth.api.getSession({
+    headers: await headers(),
+  });
+};
+
+/**
+ * Requires a valid session to exist.
+ * Throws `error` if unauthorized.
+ */
+export const requireSession = async () => {
+  const session = await getSession();
+
+  if (!session) {
+    throw new Error("Unauthorized");
+  }
+
+  return session;
+};
