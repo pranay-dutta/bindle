@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@chakra-ui/react";
-import { authClient } from "@/lib/auth-client";
+import { authClient } from "@/lib/betterauth/auth-client";
 
 export default function GoogleSignInButton() {
   const signIn = async () => {
