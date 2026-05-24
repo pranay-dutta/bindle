@@ -1,14 +1,16 @@
-import { NytBook } from "@/generated/prisma/browser";
+import { Book } from "@/generated/prisma/browser";
 import { Button } from "@chakra-ui/react";
 import axios from "axios";
-import React from "react";
+import { useState } from "react";
 
-const AddToCartButton = ({ book }: { book: NytBook }) => {
-  const [isAdded, setIsAdded] = React.useState(false);
+const AddToCartButton = ({ book }: { book: Book }) => {
+  const [isAdded, setIsAdded] = useState(false);
 
-  const onAddToCart = () => {
+  const onAddToCart = async () => {
+    if (isAdded) return;
+
     try {
-      axios.post("/api/cart", { book });
+      await axios.post("/api/cart/item", { bookId: book.id });
       setIsAdded(true);
     } catch (error) {
       console.error("Failed to add to cart", error);
