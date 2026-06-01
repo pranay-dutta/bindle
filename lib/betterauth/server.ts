@@ -23,3 +23,17 @@ export const requireSession = async () => {
 
   return session;
 };
+
+/**
+ * Requires a valid session with an admin role to exist.
+ * Throws `error` if unauthorized or forbidden.
+ */
+export const requireAdmin = async () => {
+  const session = await requireSession();
+
+  if (session.user.role !== "admin") {
+    throw new Error("Forbidden");
+  }
+
+  return session;
+};
