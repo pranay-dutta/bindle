@@ -1,21 +1,12 @@
 "use server";
-import { auth } from "@/lib/betterauth/auth";
-import { clearCart } from "@/lib/cart";
 import { prisma } from "@/lib/prisma";
-import { headers } from "next/headers";
 
-export const createOrder = async () => {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-
-  if (!session) throw new Error("User not authenticated");
-  const user = session.user;
-
+export const createOrder = async (userId: string) => {
   const cart = await prisma.cart.findFirst({
-    where: { userId: user.id },
+    where: { userId },
     include: { items: { include: { book: true } } },
   });
+
   if (!cart) throw new Error("Cart not found");
 
   const cartItems = cart.items;
@@ -26,7 +17,7 @@ export const createOrder = async () => {
 
   const order = await prisma.order.create({
     data: {
-      userId: user.id,
+      userId: userId,
       totalPrice: totalPrice,
       orderItems: {
         create: cartItems.map((item) => ({
@@ -38,7 +29,5 @@ export const createOrder = async () => {
     },
   });
 
-  // Clear the cart after creating the order
-  if (order) await clearCart(cart.id);
   return order;
 };

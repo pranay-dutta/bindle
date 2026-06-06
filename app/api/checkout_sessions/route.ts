@@ -43,6 +43,12 @@ const POST = async () => {
           quantity: item.quantity,
         };
       }),
+      payment_intent_data: {
+        metadata: { // pass meta data to identify the user and cart in the webhook
+          userId: authSession.user.id,
+          cartId: cart.id,
+        },
+      },
       mode: "payment",
       success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
     });
