@@ -23,6 +23,8 @@ model Address {
 
   userId String
   user   User   @relation(fields: [userId], references: [id])
+
+  @@map("address")
 }
 
 // unified book model for both internal and external sources (NYT, OpenLib)
