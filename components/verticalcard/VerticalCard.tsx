@@ -1,32 +1,30 @@
-import { NytBook } from "@/generated/prisma/browser";
+import { Book } from "@/interfaces";
 import { toNormalCase } from "@/utils";
-import { Box, Flex, Text } from "@chakra-ui/react";
+import { Box, Flex, Heading, Text } from "@chakra-ui/react";
 import BookImage from "../bookimage/BookImage";
-import AddToCartButton from "./AddToCartButton";
+import AddToCartButton from "../buttons/AddToCartButton";
 import Link from "next/link";
 
-const VerticalCard = ({ book }: { book: NytBook }) => {
+const VerticalCard = ({ book }: { book: Book }) => {
   return (
-    <Box borderRadius="none" width="180px" shadow="inset" p={2}>
+    <Box shadow="inset" borderRadius="none" width="180px" p={2}>
       <Flex
         gap={1}
         direction="column"
         alignItems="flex-start"
         justifyContent="space-between"
-        padding={2}
       >
-        <BookImage src={book.book_image} alt={book.title} />
+        <BookImage src={book.image} alt={book.title} />
         <Box>
-          <Link href={`/book/${book.title}`}>
-            <Text
-              cursor="pointer"
+          <Link href={`/book/${book.id}`}>
+            <Heading
               lineClamp={1}
-              fontWeight={600}
+              cursor="pointer"
+              fontFamily="inherit"
               fontSize={{ base: "sm", md: "md" }}
-              as="h3"
             >
               {toNormalCase(book.title)}
-            </Text>
+            </Heading>
           </Link>
           <Text
             lineClamp={1}
@@ -41,10 +39,9 @@ const VerticalCard = ({ book }: { book: NytBook }) => {
       <Flex
         justifyContent="space-between"
         alignItems="center"
-        mt={2}
-        px={2}
         flexWrap="wrap"
         gap={1}
+        mt={2}
       >
         <AddToCartButton book={book} />
         <Text

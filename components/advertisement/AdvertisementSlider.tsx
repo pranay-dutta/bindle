@@ -1,13 +1,13 @@
 "use client";
 
-import type { NytBook } from "@/generated/prisma/browser";
 import { Box } from "@chakra-ui/react";
 import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import RectangleCard from "../rectanglecard/RectangleCard";
+import { Book } from "@/interfaces";
 
 type Props = {
-  books: NytBook[];
+  books: Book[];
 };
 
 const AdvertisementSlider = ({ books }: Props) => {
@@ -24,7 +24,7 @@ const AdvertisementSlider = ({ books }: Props) => {
       pagination={{ clickable: true, dynamicBullets: true }}
     >
       {books.map((book) => (
-        <SwiperSlide key={book.title}>
+        <SwiperSlide key={book.id}>
           <Box py={10}>
             <RectangleCard book={book} />
           </Box>

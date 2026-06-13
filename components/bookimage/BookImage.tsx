@@ -7,7 +7,7 @@ interface BookImageProps {
 }
 const BookImage = ({ src, alt }: BookImageProps) => {
   return (
-    <Box position="relative" aspectRatio={2 / 3} overflow="hidden" w="140px">
+    <Box w="140px" position="relative" aspectRatio={2 / 3} overflow="hidden">
       <Image
         src={src}
         alt={alt}

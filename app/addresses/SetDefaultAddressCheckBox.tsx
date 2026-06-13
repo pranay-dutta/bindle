@@ -25,8 +25,8 @@ const SetDefaultAddressCheckBox = ({ id, checked }: Props) => {
       cursor="pointer"
       size="sm"
     >
-      <Checkbox.Label color={checked ? "orange.600" : "gray.200"}>
-        Default
+      <Checkbox.Label color={checked ? "orange.600" : "gray.400"}>
+        Set default
       </Checkbox.Label>
       <Checkbox.HiddenInput />
       <Checkbox.Control />

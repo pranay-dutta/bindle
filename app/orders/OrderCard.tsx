@@ -1,4 +1,4 @@
-import { Book, OrderItem } from "@/generated/prisma/browser";
+import { Book, OrderItem } from "@/interfaces";
 import { toNormalCase } from "@/utils";
 import { Box, Flex, Heading, Text } from "@chakra-ui/react";
 import Image from "next/image";

@@ -1,10 +1,10 @@
-import { NytBook } from "@/generated/prisma/browser";
 import { Box, Card, Flex } from "@chakra-ui/react";
 import LearnMoreButton from "./LearnMoreButton";
 import BookImage from "../bookimage/BookImage";
 import { toNormalCase } from "@/utils";
+import { Book } from "@/interfaces";
 
-const RectangleCard = ({ book }: { book: NytBook }) => {
+const RectangleCard = ({ book }: { book: Book }) => {
   const parsedText = toNormalCase(book.title).replace(/<[^>]*>/g, "");
 
   return (
@@ -16,11 +16,11 @@ const RectangleCard = ({ book }: { book: NytBook }) => {
               <Card.Title textWrap="balance">{parsedText}</Card.Title>
               <Card.Description>{book.author}</Card.Description>
               <Box my={4}>
-                <LearnMoreButton name={book.title} />
+                <LearnMoreButton bookId={book.id} />
               </Box>
             </Box>
           </Flex>
-          <BookImage src={book.book_image} alt={book.title} />
+          <BookImage src={book.image} alt={book.title} />
         </Flex>
       </Card.Body>
     </Card.Root>

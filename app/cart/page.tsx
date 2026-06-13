@@ -11,7 +11,7 @@ import {
   Span,
 } from "@chakra-ui/react";
 import { LuShoppingCart } from "react-icons/lu";
-import { Book, CartItem } from "@/generated/prisma/browser";
+import { CartItem, Book } from "@/interfaces";
 import BookImage from "@/components/bookimage/BookImage";
 import RemoveFromCartButton from "@/components/buttons/RemoveFromCartButton";
 import { requireSession } from "@/lib/betterauth/server";

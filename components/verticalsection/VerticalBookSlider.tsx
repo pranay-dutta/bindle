@@ -1,6 +1,7 @@
 "use client";
 
-import type { NytBook } from "@/generated/prisma/client";
+import type { Book } from "@/interfaces";
+import { toNormalCase } from "@/utils";
 import { Box, HStack, VStack } from "@chakra-ui/react";
 import "swiper/css/free-mode";
 import "swiper/css/mousewheel";
@@ -8,10 +9,9 @@ import "swiper/css/scrollbar";
 import { FreeMode, Mousewheel } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import BookImage from "../bookimage/BookImage";
-import AddToCartButton from "../verticalcard/AddToCartButton";
-import { toNormalCase } from "@/utils";
+import AddToCartButton from "../buttons/AddToCartButton";
 
-const VerticalBookSliderClient = ({ books }: { books: NytBook[] }) => {
+const VerticalBookSliderClient = ({ books }: { books: Book[] }) => {
   return (
     <Swiper
       direction="vertical"
@@ -22,10 +22,7 @@ const VerticalBookSliderClient = ({ books }: { books: NytBook[] }) => {
       style={{ height: "772px" }}
     >
       {books.map((book) => (
-        <SwiperSlide
-          key={book.primary_isbn13}
-          style={{ maxHeight: "fit-content" }}
-        >
+        <SwiperSlide key={book.id} style={{ maxHeight: "fit-content" }}>
           <HorizontalCard book={book} />
         </SwiperSlide>
       ))}
@@ -34,12 +31,12 @@ const VerticalBookSliderClient = ({ books }: { books: NytBook[] }) => {
 };
 
 export default VerticalBookSliderClient;
-const HorizontalCard = ({ book }: { book: NytBook }) => {
+const HorizontalCard = ({ book }: { book: Book }) => {
   return (
     <Box borderRadius="none" p={2} shadow="inset">
       <HStack gap={4}>
         <Box>
-          <BookImage src={book.book_image} alt={book.title} />
+          <BookImage src={book.image} alt={book.title} />
         </Box>
         <VStack alignItems="flex-start" gap={1}>
           <Box fontWeight={600} lineClamp={1}>

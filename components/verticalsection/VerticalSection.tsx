@@ -5,13 +5,14 @@ import { Categories } from "@/interfaces";
 const VerticalSection = async ({ listName }: { listName: Categories }) => {
   const data = await prisma.nytBookList.findMany({
     where: { list_name_encoded: listName },
-    include: { books: true },
+    include: { nyt_books: { include: { book: true } } },
   });
 
   if (!data || data.length === 0) {
     return <div>No data found for the specified category.</div>;
   }
-  const books = data[0].books;
+  const nyt_books = data[0].nyt_books;
+  const books = nyt_books.map((nyt_book) => nyt_book.book);
 
   return <VerticalBookSlider books={books} />;
 };
