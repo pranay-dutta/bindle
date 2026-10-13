@@ -1,10 +1,16 @@
 "use client";
 
 import { Book, OrderItem } from "@/interfaces";
-import { Grid, Presence, ScrollArea, Table } from "@chakra-ui/react";
+import { Grid, HStack, Presence, ScrollArea, Table } from "@chakra-ui/react";
 import { Fragment, useState } from "react";
 import OrderCard from "./OrderCard";
 import type { BoxProps } from "@chakra-ui/react";
+import {
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from "next/dist/client/components/navigation";
+import { BiDownArrowAlt } from "react-icons/bi";
 
 interface Order {
   orderItems: ({ book: Book } & OrderItem)[];
@@ -16,7 +22,32 @@ interface Order {
 interface Props extends BoxProps {
   orders: Order[];
 }
+
+type SortBy = "totalPrice" | "createdAt";
+interface Filter {
+  sort_by: SortBy;
+  value: "asc" | "desc";
+}
 const OrdersTable = ({ orders, ...rest }: Props) => {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [filter, setFilter] = useState<Filter | null>(null);
+
+  const handleFilterChange = (sortBy: SortBy) => {
+    const newFilter: Filter = {
+      sort_by: sortBy,
+      value: filter?.value === "asc" ? "desc" : "asc",
+    };
+    setFilter(newFilter);
+
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("sort_by", newFilter.sort_by);
+    params.set("order", newFilter.value);
+
+    router.push(`${pathname}?${params.toString()}`);
+  };
+
   const [openOrder, setOpenOrder] = useState<string | null>(null);
   const handleClick = (orderId: string) => {
     setOpenOrder((prev) => (prev === orderId ? null : orderId));
@@ -35,10 +66,41 @@ const OrdersTable = ({ orders, ...rest }: Props) => {
             <Table.Header>
               <Table.Row>
                 <Table.ColumnHeader>Order Id</Table.ColumnHeader>
-                <Table.ColumnHeader>Order Date</Table.ColumnHeader>
+                <Table.ColumnHeader
+                  _hover={{ cursor: "pointer", color: "orange.600" }}
+                  onClick={() => handleFilterChange("createdAt")}
+                >
+                  <HStack justifyContent="flex-start">
+                    Order Date
+                    {filter &&
+                      filter.sort_by === "createdAt" &&
+                      (filter.value === "asc" ? (
+                        <BiDownArrowAlt />
+                      ) : (
+                        <BiDownArrowAlt
+                          style={{ transform: "rotate(180deg)" }}
+                        />
+                      ))}
+                  </HStack>
+                </Table.ColumnHeader>
                 <Table.ColumnHeader>Order Time</Table.ColumnHeader>
-                <Table.ColumnHeader textAlign="end">
-                  Order Value
+                <Table.ColumnHeader
+                  _hover={{ cursor: "pointer", color: "orange.600" }}
+                  onClick={() => handleFilterChange("totalPrice")}
+                  textAlign="end"
+                >
+                  <HStack justifyContent="flex-end">
+                    Order Value
+                    {filter &&
+                      filter.sort_by === "totalPrice" &&
+                      (filter.value === "asc" ? (
+                        <BiDownArrowAlt />
+                      ) : (
+                        <BiDownArrowAlt
+                          style={{ transform: "rotate(180deg)" }}
+                        />
+                      ))}
+                  </HStack>
                 </Table.ColumnHeader>
               </Table.Row>
             </Table.Header>

@@ -5,13 +5,25 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import OrdersTable from "./OrdersTable";
 
-const OrdersPage = async () => {
+interface Props {
+  searchParams: Promise<{
+    sort_by?: "totalPrice" | "createdAt";
+    order?: "asc" | "desc";
+  }>;
+}
+
+const OrdersPage = async ({ searchParams }: Props) => {
   const session = await getSession();
   if (!session) return notFound();
+
+  const { sort_by, order } = await searchParams;
+
+  const orderBy = { [sort_by ?? "createdAt"]: order ?? "desc" };
 
   const orders = await prisma.order.findMany({
     where: { userId: session.user.id },
     include: { orderItems: { include: { book: true } } },
+    orderBy: orderBy,
   });
 
   return (
