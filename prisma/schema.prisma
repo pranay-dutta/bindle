@@ -40,8 +40,18 @@ model Book {
   cartItems   CartItem[]
   orderItems  OrderItem[]
   nytBook     NytBook?
+  discounts   Discount[]
 
   @@map("book")
+}
+
+// books that are on sale
+model Discount {
+  id     String @id @default(cuid())
+  bookId String
+  book   Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@map("discount")
 }
 
 model Cart {
