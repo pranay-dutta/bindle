@@ -47,9 +47,10 @@ model Book {
 
 // books that are on sale
 model Discount {
-  id     String @id @default(cuid())
-  bookId String
-  book   Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  id                 String @id @default(cuid())
+  discountPercentage Int
+  bookId             String
+  book               Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
 
   @@map("discount")
 }
