@@ -19,6 +19,8 @@ import { IoIosCheckmarkCircle } from "react-icons/io";
 const NonDiscountedProductsGrid = () => {
   const [books, setBooks] = useState<Book[]>([]);
   const [selectedBooks, setSelectedBooks] = useState<Set<string>>(new Set());
+  const [openPanel, setOpenPanel] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   useEffect(() => {
     const fetchNonDiscountedProducts = async () => {
@@ -31,7 +33,7 @@ const NonDiscountedProductsGrid = () => {
       }
     };
     fetchNonDiscountedProducts();
-  }, []);
+  }, [isSubmitted]);
 
   const handleClick = (bookId: string) => {
     setSelectedBooks((prev) => {
@@ -79,25 +81,39 @@ const NonDiscountedProductsGrid = () => {
           </Stack>
         ))}
       </SimpleGrid>
-      <HStack
-        p={3}
-        bottom={0}
-        width="100%"
-        position="sticky"
-        justifyContent="space-around"
-        bgGradient="to-r"
-        gradientFrom="red.700/90"
-        gradientTo="red.50/50"
-        rounded="md"
-      >
-        <Box color="whiteAlpha.900" fontSize="md">
-          {selectedBooks.size} selected
-        </Box>
-        <Button colorPalette="red" variant="solid">
-          Add to Discount
-        </Button>
-        <ChakraFloatingPanel bookIds={Array.from(selectedBooks)} />
-      </HStack>
+
+      {/* Only show add discount when at least one book is selected */}
+      {selectedBooks.size > 0 && (
+        <HStack
+          p={3}
+          bottom={2}
+          width="100%"
+          position="sticky"
+          justifyContent="space-around"
+          bgGradient="to-r"
+          gradientFrom="red.700/90"
+          gradientTo="red.50/50"
+          rounded="md"
+        >
+          <Box color="whiteAlpha.900" fontSize="md">
+            {selectedBooks.size} selected
+          </Box>
+          <Button
+            colorPalette="red"
+            variant="solid"
+            onClick={() => setOpenPanel(!openPanel)}
+          >
+            Add to Discount
+          </Button>
+          <ChakraFloatingPanel
+            bookIds={Array.from(selectedBooks)}
+            openPanel={openPanel}
+            setOpenPanel={setOpenPanel}
+            setSubmitted={setIsSubmitted}
+            setSelectedBooks={setSelectedBooks}
+          />
+        </HStack>
+      )}
     </Box>
   );
 };
@@ -115,7 +131,20 @@ type FormData = {
   bookIds: string[];
 };
 
-const ChakraFloatingPanel = ({ bookIds }: { bookIds: string[] }) => {
+interface Props {
+  bookIds: string[];
+  openPanel: boolean;
+  setOpenPanel: (isOpen: boolean) => void;
+  setSubmitted: (isSubmitted: boolean) => void;
+  setSelectedBooks: (selectedBooks: Set<string>) => void;
+}
+const ChakraFloatingPanel = ({
+  bookIds,
+  openPanel,
+  setOpenPanel,
+  setSubmitted,
+  setSelectedBooks,
+}: Props) => {
   const { register, handleSubmit } = useForm<FormData>();
   const router = useRouter();
   const productCount = bookIds.length;
@@ -140,14 +169,23 @@ const ChakraFloatingPanel = ({ bookIds }: { bookIds: string[] }) => {
         bookIds,
         discountPercentage: data.discountPercentage,
       });
+      setSubmitted(true);
+      setOpenPanel(false);
+      setSelectedBooks(new Set());
       router.refresh();
     } catch (error) {
       console.error("Failed to apply discount", error);
     }
   };
 
+  const handlePanelChange = () => {
+    if (openPanel) {
+      setOpenPanel(false);
+    }
+  };
+
   return (
-    <FloatingPanel.Root open>
+    <FloatingPanel.Root open={openPanel} onOpenChange={handlePanelChange}>
       <Portal>
         <FloatingPanel.Positioner>
           <FloatingPanel.Content>
