@@ -1,25 +1,11 @@
 import { stripe } from "@/lib/stripe";
-import {
-  Container,
-  Text,
-  Heading,
-  Progress,
-  Span,
-  Table,
-} from "@chakra-ui/react";
-
-const getFormattedDate = (timestamp: number) => {
-  const date = new Date(timestamp * 1000);
-  return date.toLocaleDateString("en-GB"); // d/m/y format
-};
+import { Container, Heading, Progress, Span, Table } from "@chakra-ui/react";
+import PaymentIntentTable from "./PaymentIntentTable";
 
 const Balance = async () => {
   const balance = await stripe.balance.retrieve();
   const balanceAmount = balance.available[0]?.amount / 100 || 0;
   const pendingBalanceAmount = balance.pending[0]?.amount / 100 || 0;
-
-  const paymentIntents = await stripe.paymentIntents.list({ limit: 10 });
-
   const colorPalette = "purple";
 
   const items = [
@@ -40,6 +26,9 @@ const Balance = async () => {
   return (
     <Container>
       <Heading my={5}>Balance</Heading>
+      <Heading color={colorPalette} size="md" mb={2}>
+        {(balanceAmount + pendingBalanceAmount).toFixed(2) + " USD"}
+      </Heading>
       <Progress.Root
         value={pendingBalanceAmount}
         max={balanceAmount}
@@ -82,41 +71,10 @@ const Balance = async () => {
           ))}
         </Table.Body>
       </Table.Root>
-
-      <Heading my={5}>Transaction History</Heading>
-      <Table.Root size="sm" my={5}>
-        <Table.Header>
-          <Table.Row>
-            <Table.ColumnHeader>Id</Table.ColumnHeader>
-            <Table.ColumnHeader>Amount</Table.ColumnHeader>
-            <Table.ColumnHeader>Status</Table.ColumnHeader>
-            <Table.ColumnHeader>Payment Method</Table.ColumnHeader>
-            <Table.ColumnHeader textAlign="end">Date</Table.ColumnHeader>
-          </Table.Row>
-        </Table.Header>
-        <Table.Body>
-          {paymentIntents.data.map((item) => (
-            <Table.Row key={item.id}>
-              <Table.Cell>
-                <Text lineClamp={1} width="12ch" fontSize="xs" color="gray.700">
-                  {item.id}
-                </Text>
-              </Table.Cell>
-              <Table.Cell>
-                {"$".concat((item.amount / 100).toFixed(2))}
-              </Table.Cell>
-              <Table.Cell>{item.status}</Table.Cell>
-              <Table.Cell>{item.payment_method_types.join(", ")}</Table.Cell>
-              <Table.Cell textAlign="end">
-                {getFormattedDate(item.created)}
-              </Table.Cell>
-            </Table.Row>
-          ))}
-        </Table.Body>
-      </Table.Root>
+      <Heading mt={5}>Transaction History</Heading>
+      <PaymentIntentTable />
     </Container>
   );
 };
-
 
 export default Balance;
