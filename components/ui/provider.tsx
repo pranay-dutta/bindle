@@ -5,8 +5,10 @@ import { ColorModeProvider } from "./color-mode";
 
 export function Provider(props: { children: React.ReactNode }) {
   return (
-    <ColorModeProvider defaultTheme="light">
-      <ChakraProvider value={defaultSystem}>{props.children}</ChakraProvider>
-    </ColorModeProvider>
+    <ChakraProvider value={defaultSystem}>
+      <ColorModeProvider defaultTheme="light">
+        {props.children}
+      </ColorModeProvider>
+    </ChakraProvider>
   );
 }

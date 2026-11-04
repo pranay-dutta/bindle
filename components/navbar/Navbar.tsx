@@ -1,11 +1,14 @@
-import { Flex, Button, Span, Text } from "@chakra-ui/react";
-import { BsCart2 } from "react-icons/bs";
+"use client";
+
+import { Flex, Span, Text } from "@chakra-ui/react";
 import SearchInput from "../searchinput/SearchInput";
+import UserPopover from "../userpopover/UserPopover";
 
 const Navbar = () => {
   return (
     <Flex
       justify="space-between"
+      align="center"
       p={5}
       gap={3}
       borderBottom="1px solid"
@@ -16,10 +19,7 @@ const Navbar = () => {
       </Text>
 
       <SearchInput />
-      <Button rounded="none" colorPalette="orange" variant="ghost" size="sm">
-        Your Cart
-        <BsCart2 />
-      </Button>
+      <UserPopover />
     </Flex>
   );
 };
