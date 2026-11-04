@@ -32,7 +32,7 @@ export const requireAdmin = async () => {
   const session = await requireSession();
 
   if (session.user.role !== "admin") {
-    throw new Error("Forbidden");
+    return null;
   }
 
   return session;
