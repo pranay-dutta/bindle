@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { Container, Flex, Heading, Stack } from "@chakra-ui/react";
-import AdminOrdersTable from "./AdminOrdersTable";
-import ChakraPagination from "../ChakraPagination";
+import AdminOrdersTable from "../components/AdminOrdersTable";
+import ChakraPagination from "../components/ChakraPagination";
 
 interface Props {
   searchParams: Promise<{

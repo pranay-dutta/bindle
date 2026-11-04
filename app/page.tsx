@@ -1,22 +1,11 @@
-import {
-  Box,
-  Container,
-  Grid,
-  GridItem,
-  Group,
-  Heading,
-} from "@chakra-ui/react";
+import { Box, Container, Grid, GridItem, Heading } from "@chakra-ui/react";
 import Advertisement from "@/components/advertisement/Advertisement";
-import NavOptions from "@/components/navbar/NabarOptions";
-import Navbar from "@/components/navbar/Navbar";
 import HorizontalSection from "@/components/horizontalsection/HorizontalSection";
 import VerticalSection from "@/components/verticalsection/VerticalSection";
 
 const HomePage = async () => {
   return (
     <>
-      <Navbar />
-      <NavOptions />
       <Box bg="gray.100" pb={4}>
         <Container maxW="10xl">
           <Advertisement listName="hardcover-fiction" />
@@ -52,7 +41,7 @@ const HomePage = async () => {
                 </Box>
                 <Box p={4} bg="white">
                   <Heading fontFamily="inherit" textAlign="center" my={4}>
-                    Young Adult Hardcover
+                    Picture Books
                   </Heading>
                   <HorizontalSection listName="picture-books" />
                 </Box>
