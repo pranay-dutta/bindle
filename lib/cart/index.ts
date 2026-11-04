@@ -14,4 +14,10 @@ const getOrCreateCart = async (userId: string) => {
   return newCart;
 };
 
-export { getOrCreateCart };
+const clearCart = async (cartId: string) => {
+  return await prisma.cartItem.deleteMany({
+    where: { cartId: cartId },
+  });
+};
+
+export { clearCart, getOrCreateCart };

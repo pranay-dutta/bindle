@@ -8,11 +8,20 @@ const getAllCartItems = async (cartId: string) => {
   return items;
 };
 
+const updateOrCreateCartItem = async (cartId: string, bookId: string) => {
+  const item = await prisma.cartItem.upsert({
+    where: { cartId_bookId: { cartId, bookId } },
+    update: { quantity: { increment: 1 } },
+    create: { cartId, bookId },
+  });
+  return item;
+};
+
 const hasCartItem = async (cartId: string, bookId: string) => {
   const item = await prisma.cartItem.findFirst({
     where: { cartId, bookId },
   });
-  return !!item;
+  return item;
 };
 
 const createCartItem = async (cartId: string, bookId: string) => {
@@ -26,29 +35,21 @@ const createCartItem = async (cartId: string, bookId: string) => {
 };
 
 const deleteCartItem = async (cartId: string, itemId: string) => {
-  await prisma.cartItem.delete({
+  return await prisma.cartItem.delete({
     where: { id: itemId, cartId },
   });
 };
 
 const updateCartItemQty = async (
   cartId: string,
-  bookId: string,
-  op: "increment" | "decrement",
+  itemId: string,
+  quantity: number,
 ) => {
-  if (op === "decrement") {
-    const item = await prisma.cartItem.update({
-      where: { cartId_bookId: { cartId, bookId } },
-      data: { quantity: { decrement: 1 } },
-    });
-    return item;
-  } else {
-    const item = await prisma.cartItem.update({
-      where: { cartId_bookId: { cartId, bookId } },
-      data: { quantity: { increment: 1 } },
-    });
-    return item;
-  }
+  const item = await prisma.cartItem.update({
+    where: { id: itemId, cartId },
+    data: { quantity },
+  });
+  return item;
 };
 
 export {
@@ -57,4 +58,5 @@ export {
   deleteCartItem,
   updateCartItemQty,
   hasCartItem,
+  updateOrCreateCartItem,
 };

@@ -111,3 +111,36 @@ export type Categories =
   | "mass-market-monthly"
   | "middle-grade-paperback-monthly"
   | "young-adult-paperback-monthly";
+
+export type Book = {
+  id: string;
+  image: string;
+  title: string;
+  author: string;
+  description: string | null;
+  price: number;
+  isbn10: string | null;
+  isbn13: string | null;
+};
+
+export type CartItem = {
+  id: string;
+  quantity: number;
+  cartId: string;
+  bookId: string;
+};
+
+export type OrderItem = {
+  id: string;
+  price: number;
+  quantity: number;
+  orderId: string;
+  bookId: string;
+};
+
+export interface Order {
+  id: string;
+  createdAt: Date;
+  totalPrice: number;
+  userId: string;
+}
