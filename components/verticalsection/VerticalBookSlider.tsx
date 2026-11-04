@@ -19,7 +19,7 @@ const VerticalBookSliderClient = ({ books }: { books: Book[] }) => {
       mousewheel={true}
       freeMode={true}
       slidesPerView="auto"
-      style={{ height: "772px" }}
+      style={{ height: "752px" }}
     >
       {books.map((book) => (
         <SwiperSlide key={book.id} style={{ maxHeight: "fit-content" }}>

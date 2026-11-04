@@ -1,9 +1,12 @@
+"use client";
 import { Book } from "@/interfaces";
 import { Button } from "@chakra-ui/react";
+import { ButtonProps } from "@chakra-ui/react";
+
 import axios from "axios";
 import { useState } from "react";
 
-const AddToCartButton = ({ book }: { book: Book }) => {
+const AddToCartButton = ({ book, ...props }: { book: Book } & ButtonProps) => {
   const [isAdded, setIsAdded] = useState(false);
 
   const onAddToCart = async () => {
@@ -25,6 +28,7 @@ const AddToCartButton = ({ book }: { book: Book }) => {
       variant={isAdded ? "solid" : "subtle"}
       w="max-content"
       borderRadius={0}
+      {...props}
     >
       {isAdded ? "Added to Cart" : "Add to Cart"}
     </Button>
