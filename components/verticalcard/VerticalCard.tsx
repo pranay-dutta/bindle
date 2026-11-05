@@ -7,7 +7,7 @@ import Link from "next/link";
 
 const VerticalCard = ({ book }: { book: Book }) => {
   return (
-    <Box shadow="inset" borderRadius="none" width="100%" p={2}>
+    <Box shadow="inset" borderRadius="none" w="100%" p={2}>
       <Flex
         gap={1}
         direction="column"

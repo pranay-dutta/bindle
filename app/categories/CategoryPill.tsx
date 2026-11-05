@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Book } from "@/interfaces";
-import { Button, HStack, SimpleGrid } from "@chakra-ui/react";
+import { Button, Grid, HStack } from "@chakra-ui/react";
 import VerticalCard from "@/components/verticalcard/VerticalCard";
 
 type Category = {
@@ -88,8 +88,12 @@ export const CategoryPills = ({ categories }: { categories: Category[] }) => {
       {isLoading && <p>Loading books...</p>}
       {error && <p>{error}</p>}
       {books && (
-        <SimpleGrid
-          minChildWidth="180px"
+        <Grid
+          templateColumns={{
+            base: "repeat(auto-fill, minmax(120px, 140px))",
+            md: "repeat(auto-fill, 180px)",
+          }}
+          justifyContent="start"
           gap={4}
           mt={6}
           mb={8}
@@ -97,7 +101,7 @@ export const CategoryPills = ({ categories }: { categories: Category[] }) => {
           {books.map((book) => (
             <VerticalCard key={book.id} book={book} />
           ))}
-        </SimpleGrid>
+        </Grid>
       )}
     </>
   );
