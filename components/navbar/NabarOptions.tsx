@@ -7,7 +7,7 @@ import Link from "next/link";
 
 const navOptions = [
   { label: "Home", link: "/", icon: IoHomeOutline },
-  { label: "Sale", link: "/sale", icon: GoTag },
+  { label: "Sale", link: "/discount", icon: GoTag },
   { label: "New Releases", link: "/new-releases", icon: GiSparkles },
   {
     label: "Categories",
