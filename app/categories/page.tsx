@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { Box, Container, Heading } from "@chakra-ui/react";
+import { Box, Container, Heading, Text } from "@chakra-ui/react";
 import { CategoryPills } from "./CategoryPill";
 
 const Categories = async () => {
@@ -9,13 +9,27 @@ const Categories = async () => {
     <Box bg="bg.subtle" minH="calc(100vh - 8rem)" py={{ base: 8, md: 12 }}>
       <Container maxW="7xl">
         <Box mb={{ base: 8, md: 10 }} textAlign="center">
+          <Text
+            color="orange.600"
+            fontSize="sm"
+            fontWeight="bold"
+            letterSpacing="0.14em"
+            textTransform="uppercase"
+          >
+            Explore collections
+          </Text>
           <Heading
             as="h1"
             fontFamily="inherit"
             fontSize={{ base: "3xl", md: "5xl" }}
+            mt={2}
           >
-            Search books by category
+            Browse by category
           </Heading>
+          <Text color="fg.muted" maxW="2xl" mx="auto" mt={3}>
+            Discover your next favorite read by exploring books from every
+            category.
+          </Text>
         </Box>
         <CategoryPills
           categories={categories.map((category) => ({
