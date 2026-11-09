@@ -4,7 +4,6 @@ import { Alegreya } from "next/font/google";
 import "swiper/css";
 import "swiper/css/pagination";
 import Navbar from "@/components/navbar/Navbar";
-import NavOptions from "@/components/navbar/NabarOptions";
 
 const alegreya = Alegreya({
   variable: "--font-alegreya",
@@ -30,7 +29,6 @@ export default function RootLayout({
       <body className={alegreya.className}>
         <Provider>
           <Navbar />
-          <NavOptions />
           {children}
         </Provider>
       </body>
