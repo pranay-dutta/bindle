@@ -18,7 +18,7 @@ export default function LogoutButton() {
   };
 
   return (
-    <Button onClick={handleLogout} variant="outline">
+    <Button type="button" onClick={handleLogout} variant="outline">
       Logout
     </Button>
   );

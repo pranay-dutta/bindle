@@ -1,21 +1,48 @@
-import { Box, Heading, VStack } from "@chakra-ui/react";
+import { Box, Flex, Heading, Stack, Text } from "@chakra-ui/react";
 
 import GoogleSignInButton from "@/components/auth/SignIn";
+import BindleLogo from "@/components/brand/BindleLogo";
 
 export default function LoginPage() {
   return (
-    <Box
+    <Flex
       minH="100vh"
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
+      align="center"
+      justify="center"
+      bg="bg.subtle"
       px={4}
+      py={10}
     >
-      <VStack gap={6} w="full" maxW="sm">
-        <Heading size="lg">Sign in</Heading>
+      <Stack gap={8} w="full" maxW="sm" align="center">
+        <BindleLogo size="md" />
 
-        <GoogleSignInButton />
-      </VStack>
-    </Box>
+        <Box
+          w="full"
+          bg="bg.panel"
+          borderWidth="1px"
+          borderColor="border.subtle"
+          rounded="2xl"
+          shadow="sm"
+          p={{ base: 6, sm: 8 }}
+        >
+          <Stack gap={6}>
+            <Stack gap={2} textAlign="center">
+              <Heading size="xl">Sign in to Bindle</Heading>
+              <Text fontSize="sm" color="fg.muted" lineHeight="tall">
+                Continue with your Google account to access your cart, orders
+                and saved addresses.
+              </Text>
+            </Stack>
+
+            <GoogleSignInButton />
+          </Stack>
+        </Box>
+
+        <Text fontSize="xs" color="fg.muted" textAlign="center">
+          By continuing you agree to Bindle&apos;s terms of service and privacy
+          policy.
+        </Text>
+      </Stack>
+    </Flex>
   );
 }
