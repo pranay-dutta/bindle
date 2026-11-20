@@ -1,6 +1,8 @@
 import { Categories } from "@/interfaces";
 import { prisma } from "@/lib/prisma";
 import AdvertisementSlider from "./AdvertisementSlider";
+import AdvertisementHeading from "./AdvertisementHeading";
+import { Box } from "@chakra-ui/react";
 
 const Advertisement = async ({ listName }: { listName: Categories }) => {
   const data = await prisma.nytBookList.findMany({
@@ -14,7 +16,12 @@ const Advertisement = async ({ listName }: { listName: Categories }) => {
   const nyt_books = data[0].nyt_books;
   const books = nyt_books.map((nyt_book) => nyt_book.book);
 
-  return <AdvertisementSlider books={books} />;
+  return (
+    <Box>
+      <AdvertisementHeading />
+      <AdvertisementSlider books={books} />
+    </Box>
+  );
 };
 
 export default Advertisement;
