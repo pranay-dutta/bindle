@@ -36,7 +36,12 @@ const DiscountPage = async () => {
           >
             Limited-time savings
           </Text>
-          <Heading as="h1" fontFamily="inherit" fontSize={{ base: "3xl", md: "5xl" }} mt={2}>
+          <Heading
+            as="h1"
+            fontFamily="inherit"
+            fontSize={{ base: "3xl", md: "5xl" }}
+            mt={2}
+          >
             Books on sale
           </Heading>
           <Text color="fg.muted" maxW="2xl" mx="auto" mt={3}>
@@ -55,7 +60,10 @@ const DiscountPage = async () => {
             </EmptyState.Content>
           </EmptyState.Root>
         ) : (
-          <SimpleGrid columns={{ base: 1, sm: 2, md: 3, lg: 4 }} gap={{ base: 4, md: 6 }}>
+          <SimpleGrid
+            columns={{ base: 1, sm: 2, md: 3, lg: 4 }}
+            gap={{ base: 4, md: 6 }}
+          >
             {discounts.map(({ id, book, discountPercentage }) => (
               <DiscountBookCard
                 key={id}

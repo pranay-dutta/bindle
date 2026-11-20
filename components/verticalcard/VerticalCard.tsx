@@ -7,13 +7,14 @@ import Link from "next/link";
 
 const VerticalCard = ({ book }: { book: Book }) => {
   return (
-    <Box shadow="inset" borderRadius="none" w="100%" p={2}>
-      <Flex
-        gap={1}
-        direction="column"
-        alignItems="flex-start"
-        justifyContent="space-between"
-      >
+    <Box
+      borderRadius="sm"
+      p={2}
+      maxW="170px"
+      borderWidth="1px"
+      borderColor="border.muted"
+    >
+      <Flex gap={1} direction="column" justifyContent="space-between">
         <BookImage src={book.image} alt={book.title} />
         <Box>
           <Link href={`/book/${book.id}`}>
@@ -35,22 +36,22 @@ const VerticalCard = ({ book }: { book: Book }) => {
             {book.author}
           </Text>
         </Box>
-      </Flex>
-      <Flex
-        justifyContent="space-between"
-        alignItems="center"
-        flexWrap="wrap"
-        gap={1}
-        mt={2}
-      >
-        <AddToCartButton book={book} />
-        <Text
-          fontSize={{ base: "sm", md: "md" }}
-          color="orangered"
-          fontWeight={600}
+        <Flex
+          justifyContent="space-between"
+          alignItems="center"
+          flexWrap="wrap"
+          gap={1}
+          mt={2}
         >
-          $ {book.price}
-        </Text>
+          <AddToCartButton book={book} />
+          <Text
+            fontSize={{ base: "sm", md: "md" }}
+            color="orangered"
+            fontWeight={600}
+          >
+            $ {book.price}
+          </Text>
+        </Flex>
       </Flex>
     </Box>
   );

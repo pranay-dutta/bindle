@@ -124,7 +124,7 @@ const ProductTable = ({ products }: { products: Book[] }) => {
               </Badge>
             </Table.Cell>
             <Table.Cell textAlign="end">
-              <IconButton variant="ghost" colorPalette="blue">
+              <IconButton variant="ghost" colorPalette="orange">
                 <CiEdit />
               </IconButton>
             </Table.Cell>

@@ -31,9 +31,10 @@ const VerticalBookSliderClient = ({ books }: { books: Book[] }) => {
 };
 
 export default VerticalBookSliderClient;
+
 const HorizontalCard = ({ book }: { book: Book }) => {
   return (
-    <Box borderRadius="none" p={2} shadow="inset">
+    <Box borderRadius="none" p={2}>
       <HStack gap={4}>
         <Box>
           <BookImage src={book.image} alt={book.title} />

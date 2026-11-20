@@ -40,8 +40,8 @@ const DiscountedProducts = async () => {
               <NonDiscountedProductsGrid />
             </ScrollArea.Content>
           </ScrollArea.Viewport>
-          <ScrollArea.Scrollbar bg="blue.subtle">
-            <ScrollArea.Thumb bg="blue.solid" />
+          <ScrollArea.Scrollbar bg="orange.subtle">
+            <ScrollArea.Thumb bg="orange.solid" />
           </ScrollArea.Scrollbar>
           <ScrollArea.Corner />
         </ScrollArea.Root>

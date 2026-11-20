@@ -1,11 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import {
-  Box,
-  Container,
-  EmptyState,
-  Heading,
-  Text,
-} from "@chakra-ui/react";
+import { Box, Container, EmptyState, Heading, Text } from "@chakra-ui/react";
 import ReleasesGrid from "./ReleasesGrid";
 
 const RECENT_RELEASE_WINDOW_DAYS = 60;

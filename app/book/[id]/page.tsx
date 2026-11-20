@@ -45,11 +45,18 @@ const BookDetailsPage = async ({ params }: Props) => {
             </Text>
 
             <Box mt={4}>
-              <RatingGroup.Root colorPalette="orange" count={5} defaultValue={3.3} size="sm">
+              <RatingGroup.Root
+                colorPalette="orange"
+                count={5}
+                defaultValue={3.3}
+                size="sm"
+              >
                 <RatingGroup.HiddenInput />
                 <RatingGroup.Control />
               </RatingGroup.Root>
-              <Text textWrap="balance" maxW="72ch">{book.description}</Text>
+              <Text textWrap="balance" maxW="72ch">
+                {book.description}
+              </Text>
             </Box>
           </Stack>
           <HStack gap={4} mt={4}>

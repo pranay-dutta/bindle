@@ -8,13 +8,17 @@ const RectangleCard = ({ book }: { book: Book }) => {
   const parsedText = toNormalCase(book.title).replace(/<[^>]*>/g, "");
 
   return (
-    <Card.Root borderRadius="none" overflow="hidden" h="100%">
+    <Card.Root borderRadius="none">
       <Card.Body p={{ base: 4, md: 6 }}>
-        <Flex gap={4} alignItems="center" justifyContent="space-between">
+        <Flex gap={2} alignItems="center" justifyContent="space-between">
           <Flex direction="column" gap={3} flex={1} minW={0}>
             <Box>
-              <Card.Title textWrap="balance">{parsedText}</Card.Title>
-              <Card.Description>{book.author}</Card.Description>
+              <Card.Title textWrap="balance" lineClamp={2}>
+                {parsedText}
+              </Card.Title>
+              <Card.Description lineClamp={1}>
+                {book.author}
+              </Card.Description>
               <Box my={4}>
                 <LearnMoreButton bookId={book.id} />
               </Box>
