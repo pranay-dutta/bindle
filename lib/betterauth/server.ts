@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { auth } from "./auth";
+import { ADMIN_ROLE } from "@/constants";
 
 /**
  * Retrieves the current session if it exists.
@@ -31,7 +32,7 @@ export const requireSession = async () => {
 export const requireAdmin = async () => {
   const session = await requireSession();
 
-  if (session.user.role !== "admin") {
+  if (session.user.role !== ADMIN_ROLE) {
     return null;
   }
 

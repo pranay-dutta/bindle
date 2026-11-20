@@ -6,6 +6,7 @@ import { HStack, Stack, DataList, Button, Box } from "@chakra-ui/react";
 import axios from "axios";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { API_ROUTES } from "@/constants";
 
 interface Props {
   book: Book;
@@ -25,7 +26,7 @@ const DiscountedProduct = ({ book, discountPercentage }: Props) => {
   // removes the discounted product from discount table
   const handleRevokeItem = async () => {
     try {
-      await axios.post("/api/admin/discounted-products", {
+      await axios.post(API_ROUTES.admin.discountedProducts, {
         bookId: book.id,
       });
       router.refresh();

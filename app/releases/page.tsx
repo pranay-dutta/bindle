@@ -1,9 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { Box, Container, EmptyState, Heading, Text } from "@chakra-ui/react";
+import {
+  RECENT_RELEASE_WINDOW_DAYS,
+  RELEASE_PAGE_SIZE,
+} from "@/constants";
 import ReleasesGrid from "./ReleasesGrid";
-
-const RECENT_RELEASE_WINDOW_DAYS = 60;
-const RELEASE_PAGE_SIZE = 20;
 
 const ReleasesPage = async () => {
   const recentDate = new Date();

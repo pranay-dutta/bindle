@@ -3,6 +3,7 @@
 import { Button } from "@chakra-ui/react";
 import { authClient } from "@/lib/betterauth/auth-client";
 import { useRouter } from "next/navigation";
+import { ROUTES } from "@/constants";
 
 export default function LogoutButton() {
   const router = useRouter();
@@ -11,7 +12,7 @@ export default function LogoutButton() {
     await authClient.signOut({
       fetchOptions: {
         onSuccess: () => {
-          router.push("/login");
+          router.push(ROUTES.login);
         },
       },
     });

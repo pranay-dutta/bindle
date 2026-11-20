@@ -3,6 +3,7 @@
 import { Book } from "@/interfaces";
 import { Button, SimpleGrid, Spinner, Text } from "@chakra-ui/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { API_ROUTES } from "@/constants";
 import ReleaseBookCard from "./ReleaseBookCard";
 
 type ReleaseBook = Book & {
@@ -36,7 +37,7 @@ const ReleasesGrid = ({
     setError(null);
 
     try {
-      const response = await fetch(`/api/releases?page=${page + 1}`);
+      const response = await fetch(`${API_ROUTES.releases}?page=${page + 1}`);
       if (!response.ok) {
         throw new Error("Unable to load more releases.");
       }

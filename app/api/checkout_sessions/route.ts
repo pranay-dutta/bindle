@@ -5,6 +5,7 @@ import { stripe } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/betterauth/auth";
 import { toNormalCase } from "@/utils";
+import { CURRENCY } from "@/constants";
 
 const POST = async () => {
   try {
@@ -34,7 +35,7 @@ const POST = async () => {
       line_items: items.map((item) => {
         return {
           price_data: {
-            currency: "inr",
+            currency: CURRENCY,
             product_data: {
               name: toNormalCase(item.book.title),
             },

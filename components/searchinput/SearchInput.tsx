@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { CiSearch } from "react-icons/ci";
 import { toNormalCase } from "@/utils";
+import { API_ROUTES, ROUTES, bookPath } from "@/constants";
 
 type SearchBook = {
   id: string;
@@ -38,7 +39,7 @@ const SearchInput = () => {
 
       try {
         const response = await fetch(
-          `/api/books/search?q=${encodeURIComponent(trimmedQuery)}`,
+          `${API_ROUTES.books.search}?q=${encodeURIComponent(trimmedQuery)}`,
           { signal: controller.signal },
         );
 
@@ -92,7 +93,7 @@ const SearchInput = () => {
     if (!trimmedQuery) return;
 
     setIsOpen(false);
-    router.push(`/search?q=${encodeURIComponent(trimmedQuery)}&page=1`);
+    router.push(`${ROUTES.search}?q=${encodeURIComponent(trimmedQuery)}&page=1`);
   };
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -176,7 +177,7 @@ const SearchInput = () => {
                 _hover={{ bg: "gray.50" }}
                 onClick={() => {
                   setIsOpen(false);
-                  router.push(`/book/${book.id}`);
+                  router.push(bookPath(book.id));
                 }}
               >
                 <Flex gap={3} align="center">

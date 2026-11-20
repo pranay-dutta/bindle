@@ -5,6 +5,7 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import { RxTrash } from "react-icons/rx";
 import { useTransition } from "react";
+import { API_ROUTES } from "@/constants";
 
 const RemoveFromCartButton = ({ itemId }: { itemId: string }) => {
   const router = useRouter();
@@ -12,7 +13,7 @@ const RemoveFromCartButton = ({ itemId }: { itemId: string }) => {
 
   const onRemoveFromCart = async () => {
     try {
-      await axios.delete("/api/cart/item", {
+      await axios.delete(API_ROUTES.cartItem, {
         data: { itemId },
       });
 

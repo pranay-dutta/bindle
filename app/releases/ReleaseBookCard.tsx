@@ -4,6 +4,7 @@ import { Book } from "@/interfaces";
 import { toNormalCase } from "@/utils";
 import { Badge, Box, Flex, Heading, Text } from "@chakra-ui/react";
 import Link from "next/link";
+import { DATE_LOCALE, bookPath } from "@/constants";
 
 type ReleaseBook = Book & {
   createdAt: Date | string | null;
@@ -47,7 +48,7 @@ const ReleaseBookCard = ({ book }: { book: ReleaseBook }) => {
         </Box>
 
         <Box>
-          <Link href={`/book/${book.id}`}>
+          <Link href={bookPath(book.id)}>
             <Heading
               as="h2"
               fontFamily="inherit"
@@ -63,7 +64,7 @@ const ReleaseBookCard = ({ book }: { book: ReleaseBook }) => {
           </Text>
           {releaseDate && (
             <Text color="fg.muted" fontSize="xs" mt={2}>
-              Added {releaseDate.toLocaleDateString("en-IN")}
+              Added {releaseDate.toLocaleDateString(DATE_LOCALE)}
             </Text>
           )}
         </Box>

@@ -4,6 +4,7 @@ import { Badge, Box, Flex, Heading, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import BookImage from "@/components/bookimage/BookImage";
 import AddToCartButton from "@/components/buttons/AddToCartButton";
+import { bookPath } from "@/constants";
 
 interface DiscountBookCardProps {
   book: Book;
@@ -45,7 +46,7 @@ const DiscountBookCard = ({
         </Box>
 
         <Box>
-          <Link href={`/book/${book.id}`}>
+          <Link href={bookPath(book.id)}>
             <Heading
               as="h2"
               fontFamily="inherit"

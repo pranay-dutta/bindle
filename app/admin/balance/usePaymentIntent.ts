@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Stripe from "stripe";
+import { API_ROUTES } from "@/constants";
 
 type PaymentIntent = {
   data: Stripe.PaymentIntent[];
@@ -14,7 +15,7 @@ const usePaymentIntent = (limit: number, starting_after?: string) => {
     const fetchPaymentIntents = async () => {
       try {
         const response = await fetch(
-          `/api/admin/transactions/payment-intents?limit=${limit}&starting_after=${starting_after || ""}`,
+          `${API_ROUTES.admin.paymentIntents}?limit=${limit}&starting_after=${starting_after || ""}`,
         );
         const result = await response.json();
         setData({ data: result.data, hasMore: result.has_more });

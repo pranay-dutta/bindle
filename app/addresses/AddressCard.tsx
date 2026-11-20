@@ -1,6 +1,7 @@
 import { Box, Button, HStack, Link, Stack, Text } from "@chakra-ui/react";
 import SetDefaultAddressCheckBox from "./SetDefaultAddressCheckBox";
 import DeleteAddressButton from "./DeleteAddressButton";
+import { editAddressPath } from "@/constants";
 
 interface AddressCardProps {
   id: string;
@@ -64,7 +65,7 @@ const AddressCard = ({
       </Box>
 
       <HStack mt={2}>
-        <Link href={`/addresses/edit/${id}`} style={{ textDecoration: "none" }}>
+        <Link href={editAddressPath(id)} style={{ textDecoration: "none" }}>
           <Button colorPalette="orange" size="md" rounded="none">
             Edit Address
           </Button>

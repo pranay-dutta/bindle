@@ -18,6 +18,7 @@ import { BiSolidDiscount } from "react-icons/bi";
 import { TbMoneybag } from "react-icons/tb";
 import { stripe } from "@/lib/stripe";
 import { FiArrowUpRight } from "react-icons/fi";
+import { ROUTES } from "@/constants";
 
 const DashboardPage = async () => {
   const orderCount = await prisma.order.count();
@@ -62,14 +63,14 @@ const DashboardPage = async () => {
           <DashboardOption
             title="Your balance $"
             value={balanceAmount.toString()}
-            link="/admin/balance"
+            link={ROUTES.admin.balance}
             color="purple"
             Icon={TbMoneybag}
           />
           <DashboardOption
             title="Manage discounted products"
             value={discountedProductCount.toString()}
-            link="/admin/discounted-products"
+            link={ROUTES.admin.discountedProducts}
             color="red"
             Icon={BiSolidDiscount}
           />
@@ -79,21 +80,21 @@ const DashboardPage = async () => {
           <DashboardOption
             title="Users"
             value={userCount.toString()}
-            link="/admin/users"
+            link={ROUTES.admin.users}
             color="blue"
             Icon={FaUsers}
           />
           <DashboardOption
             title="Orders"
             value={orderCount.toString()}
-            link="/admin/orders"
+            link={ROUTES.admin.orders}
             color="green"
             Icon={MdOutlineProductionQuantityLimits}
           />
           <DashboardOption
             title="Products"
             value={productCount.toString()}
-            link="/admin/products"
+            link={ROUTES.admin.products}
             color="yellow"
             Icon={FaBoxesStacked}
           />

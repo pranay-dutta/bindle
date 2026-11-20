@@ -4,6 +4,7 @@ import { Button, Field, HStack, NumberInput } from "@chakra-ui/react";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
+import { API_ROUTES } from "@/constants";
 
 type FormValues = {
   quantity: number;
@@ -27,7 +28,7 @@ const UpdateQuantity = ({
 
   const onSubmit = handleSubmit(async (data) => {
     const quantity = Number(data.quantity); //updated quantity
-    await axios.patch("/api/cart/item", { itemId, cartId, quantity });
+    await axios.patch(API_ROUTES.cartItem, { itemId, cartId, quantity });
     router.refresh();
   });
 

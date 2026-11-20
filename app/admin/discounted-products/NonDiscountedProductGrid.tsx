@@ -15,6 +15,7 @@ import {
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { IoIosCheckmarkCircle } from "react-icons/io";
+import { API_ROUTES } from "@/constants";
 
 const NonDiscountedProductsGrid = () => {
   const [books, setBooks] = useState<Book[]>([]);
@@ -25,7 +26,7 @@ const NonDiscountedProductsGrid = () => {
   useEffect(() => {
     const fetchNonDiscountedProducts = async () => {
       try {
-        const response = await fetch("/api/admin/nondiscounted-products");
+        const response = await fetch(API_ROUTES.admin.nonDiscountedProducts);
         const data = await response.json();
         setBooks(data.books);
       } catch (error) {
@@ -165,7 +166,7 @@ const ChakraFloatingPanel = ({
 
     //submit the discount
     try {
-      await axios.post("/api/admin/nondiscounted-products", {
+      await axios.post(API_ROUTES.admin.nonDiscountedProducts, {
         bookIds,
         discountPercentage: data.discountPercentage,
       });

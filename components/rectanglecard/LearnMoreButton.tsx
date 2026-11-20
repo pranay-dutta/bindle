@@ -1,9 +1,10 @@
 import { Button } from "@chakra-ui/react";
 import Link from "next/link";
+import { bookPath } from "@/constants";
 
 const LearnMoreButton = ({ bookId }: { bookId: string }) => {
   return (
-    <Link href={`/book/${bookId}`}>
+    <Link href={bookPath(bookId)}>
       <Button
         rounded="none"
         colorPalette="orange"

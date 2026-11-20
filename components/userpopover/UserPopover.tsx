@@ -16,6 +16,7 @@ import { PiAddressBookLight } from "react-icons/pi";
 import GoogleSignOutButton from "../auth/SignOut";
 import UserIcon from "../usericon/UserIcon";
 import { BsCart2 } from "react-icons/bs";
+import { ROUTES } from "@/constants";
 
 const UserPopover = () => {
   return (
@@ -70,7 +71,7 @@ const UserPopoverMenu = () => {
 
 const YourOrders = () => {
   return (
-    <Link href="/orders">
+    <Link href={ROUTES.orders}>
       <Flex gap={4}>
         <GoContainer />
         <Text fontSize="md">Your Orders</Text>
@@ -81,7 +82,7 @@ const YourOrders = () => {
 
 const YourCart = () => {
   return (
-    <Link href="/cart">
+    <Link href={ROUTES.cart}>
       <Flex gap={4}>
         <BsCart2 />
         <Text fontSize="md">Your Cart</Text>
@@ -91,7 +92,7 @@ const YourCart = () => {
 };
 const YourAddress = () => {
   return (
-    <Link href="/addresses">
+    <Link href={ROUTES.addresses}>
       <Flex gap={4}>
         <PiAddressBookLight />
         <Text fontSize="md">Your Address</Text>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Book } from "@/interfaces";
 import { Button, Grid, HStack } from "@chakra-ui/react";
 import VerticalCard from "@/components/verticalcard/VerticalCard";
+import { API_ROUTES } from "@/constants";
 
 type Category = {
   name: string;
@@ -23,7 +24,7 @@ export const CategoryPills = ({ categories }: { categories: Category[] }) => {
 
     try {
       const response = await fetch(
-        `/api/categories?name=${encodeURIComponent(category.encodedName)}`,
+        `${API_ROUTES.categories}?name=${encodeURIComponent(category.encodedName)}`,
       );
 
       if (!response.ok) {
@@ -49,7 +50,7 @@ export const CategoryPills = ({ categories }: { categories: Category[] }) => {
 
       try {
         const response = await fetch(
-          `/api/categories?name=${encodeURIComponent(defaultCategory.encodedName)}`,
+          `${API_ROUTES.categories}?name=${encodeURIComponent(defaultCategory.encodedName)}`,
         );
 
         if (!response.ok) {

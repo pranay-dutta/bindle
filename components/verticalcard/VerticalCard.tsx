@@ -4,6 +4,7 @@ import { Box, Flex, Heading, Text } from "@chakra-ui/react";
 import BookImage from "../bookimage/BookImage";
 import AddToCartButton from "../buttons/AddToCartButton";
 import Link from "next/link";
+import { bookPath } from "@/constants";
 
 const VerticalCard = ({ book }: { book: Book }) => {
   return (
@@ -17,7 +18,7 @@ const VerticalCard = ({ book }: { book: Book }) => {
       <Flex gap={1} direction="column" justifyContent="space-between">
         <BookImage src={book.image} alt={book.title} />
         <Box>
-          <Link href={`/book/${book.id}`}>
+          <Link href={bookPath(book.id)}>
             <Heading
               lineClamp={1}
               cursor="pointer"

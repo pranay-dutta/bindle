@@ -5,6 +5,7 @@ import { ButtonProps } from "@chakra-ui/react";
 
 import axios from "axios";
 import { useState } from "react";
+import { API_ROUTES } from "@/constants";
 
 const AddToCartButton = ({ book, ...props }: { book: Book } & ButtonProps) => {
   const [isAdded, setIsAdded] = useState(false);
@@ -13,7 +14,7 @@ const AddToCartButton = ({ book, ...props }: { book: Book } & ButtonProps) => {
     if (isAdded) return;
 
     try {
-      await axios.post("/api/cart/item", { bookId: book.id });
+      await axios.post(API_ROUTES.cartItem, { bookId: book.id });
       setIsAdded(true);
     } catch (error) {
       console.error("Failed to add to cart", error);

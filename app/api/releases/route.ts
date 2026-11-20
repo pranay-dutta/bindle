@@ -1,8 +1,9 @@
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
-
-const RECENT_RELEASE_WINDOW_DAYS = 60;
-const RELEASE_PAGE_SIZE = 20;
+import {
+  RECENT_RELEASE_WINDOW_DAYS,
+  RELEASE_PAGE_SIZE,
+} from "@/constants";
 
 export async function GET(request: NextRequest) {
   const pageParam = request.nextUrl.searchParams.get("page") ?? "1";

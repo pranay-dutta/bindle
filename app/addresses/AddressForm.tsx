@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { Button, Input, Stack } from "@chakra-ui/react";
 import { createAddress, FormData, updateAddress } from "@/lib/address";
 import { useRouter } from "next/navigation";
+import { ROUTES } from "@/constants";
 
 interface Props {
   placeholderData?: FormData;
@@ -29,7 +30,7 @@ const AddressForm = ({ placeholderData, userId }: Props) => {
     } else {
       await createAddress(data, userId);
     }
-    router.push("/addresses");
+    router.push(ROUTES.addresses);
   };
 
   return (

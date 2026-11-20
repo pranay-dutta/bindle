@@ -1,8 +1,9 @@
 import { Button } from "@chakra-ui/react";
+import { API_ROUTES } from "@/constants";
 const CheckoutButton = () => {
   return (
     <form
-      action="/api/checkout_sessions"
+      action={API_ROUTES.checkoutSessions}
       method="POST"
       style={{ width: "100%" }}
     >

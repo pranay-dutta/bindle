@@ -11,6 +11,7 @@ import {
 } from "@chakra-ui/react";
 import Image from "next/image";
 import Link from "next/link";
+import { ROUTES } from "@/constants";
 
 interface SuccessProps {
   searchParams: Promise<{ session_id: string }>;
@@ -31,7 +32,7 @@ export default async function Success({ searchParams }: SuccessProps) {
   );
 
   if (checkoutSession.status === "open") {
-    return redirect("/checkout");
+    return redirect(ROUTES.checkout);
   }
 
   if (checkoutSession.status === "complete") {
@@ -65,10 +66,10 @@ export default async function Success({ searchParams }: SuccessProps) {
               Total: ₹{amount_total && amount_total / 100}
             </Box>
             <HStack>
-              <Link href="/">
+              <Link href={ROUTES.root}>
                 <Button colorPalette="orange">Continue Shopping</Button>
               </Link>
-              <Link href="/orders">
+              <Link href={ROUTES.orders}>
                 <Button variant="outline" colorPalette="orange">
                   View Orders
                 </Button>

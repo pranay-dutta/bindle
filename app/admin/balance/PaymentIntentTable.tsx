@@ -6,6 +6,7 @@ import { FaCreditCard } from "react-icons/fa";
 import PaymentIntentPagination from "./PaymentIntentPagination";
 import usePaymentIntent from "./usePaymentIntent";
 import LinkPaymentProviderIcon from "./LinkPaymentProviderIcon";
+import { CURRENCY_SYMBOLS } from "@/constants";
 
 const PaymentIntentTable = () => {
   const [page, setPage] = useState(1);
@@ -21,10 +22,6 @@ const PaymentIntentTable = () => {
     return date.toLocaleDateString("en-GB");
   };
 
-  const currencyIconMap: Record<string, string> = {
-    usd: "$",
-    inr: "₹",
-  };
   const statusToColorMap: Record<string, string> = {
     succeeded: "green",
     processing: "yellow",
@@ -74,7 +71,7 @@ const PaymentIntentTable = () => {
                 </Text>
               </Table.Cell>
               <Table.Cell>
-                {currencyIconMap[item.currency.toLowerCase()] +
+                {CURRENCY_SYMBOLS[item.currency.toLowerCase()] +
                   " " +
                   (item.amount / 100).toFixed(2)}
               </Table.Cell>

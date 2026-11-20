@@ -9,13 +9,14 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { redirect } from "next/navigation";
+import { ROUTES } from "@/constants";
 import DiscountBookCard from "./DiscountBookCard";
 
 const DiscountPage = async () => {
   const session = await getSession();
 
   if (!session) {
-    redirect("/login");
+    redirect(ROUTES.login);
   }
 
   const discounts = await prisma.discount.findMany({

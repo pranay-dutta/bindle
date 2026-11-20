@@ -53,6 +53,7 @@ export default UsersPage;
 import { Table } from "@chakra-ui/react";
 import ChakraPagination from "../components/ChakraPagination";
 import Link from "next/link";
+import { adminUserInfoPath } from "@/constants";
 
 const ChakraTable = async ({ users }: { users: UserWithRole[] }) => {
   return (
@@ -76,7 +77,7 @@ const ChakraTable = async ({ users }: { users: UserWithRole[] }) => {
           >
             <Table.Cell>
               <Link
-                href={`/admin/userinfo?userId=${user.id}`}
+                href={adminUserInfoPath(user.id)}
                 style={{
                   position: "absolute",
                   inset: 0,

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { BiDownArrowAlt } from "react-icons/bi";
+import { DATE_LOCALE, adminUserInfoPath } from "@/constants";
 
 type SortBy = "createdAt" | "totalPrice" | "userId";
 
@@ -99,8 +100,8 @@ const AdminOrdersTable = ({ items }: { items: Order[] }) => {
             <Table.Row key={item.id}>
               <Table.Cell>{item.id}</Table.Cell>
               <Table.Cell>
-                {item.createdAt.toLocaleDateString("en-IN")}{" "}
-                {item.createdAt.toLocaleTimeString("en-IN")}
+                {item.createdAt.toLocaleDateString(DATE_LOCALE)}{" "}
+                {item.createdAt.toLocaleTimeString(DATE_LOCALE)}
               </Table.Cell>
               <Table.Cell textAlign="center">
                 ${item.totalPrice.toFixed(2)}
@@ -111,7 +112,7 @@ const AdminOrdersTable = ({ items }: { items: Order[] }) => {
                 color="blue.600"
                 textDecorationThickness="1px"
               >
-                <Link href={`/admin/userinfo?userId=${item.userId}`}>
+                <Link href={adminUserInfoPath(item.userId)}>
                   {item.userId}
                 </Link>
               </Table.Cell>

@@ -11,6 +11,7 @@ import {
   useSearchParams,
 } from "next/dist/client/components/navigation";
 import { BiDownArrowAlt } from "react-icons/bi";
+import { DATE_LOCALE } from "@/constants";
 
 interface Order {
   orderItems: ({ book: Book } & OrderItem)[];
@@ -128,13 +129,13 @@ const OrdersTable = ({ orders, ...rest }: Props) => {
                         borderBottom={borderBottom}
                         _groupHover={{ color: "orange.600" }}
                       >
-                        {order.createdAt.toLocaleDateString("en-IN")}
+                        {order.createdAt.toLocaleDateString(DATE_LOCALE)}
                       </Table.Cell>
                       <Table.Cell
                         borderBottom={borderBottom}
                         _groupHover={{ color: "orange.600" }}
                       >
-                        {order.createdAt.toLocaleTimeString("en-IN")}
+                        {order.createdAt.toLocaleTimeString(DATE_LOCALE)}
                       </Table.Cell>
                       <Table.Cell
                         textAlign="end"
