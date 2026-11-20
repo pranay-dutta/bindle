@@ -1,4 +1,4 @@
-import { Box } from "@chakra-ui/react";
+import { Box, Skeleton } from "@chakra-ui/react";
 import Image from "next/image";
 
 interface BookImageProps {
@@ -6,6 +6,15 @@ interface BookImageProps {
   alt: string;
 }
 const BookImage = ({ src, alt }: BookImageProps) => {
+  if (!src) {
+    return (
+      <Skeleton
+        w={{ base: "120px", md: "140px" }}
+        aspectRatio={2 / 3}
+      />
+    );
+  }
+
   return (
     <Box
       w={{ base: "120px", md: "140px" }}
