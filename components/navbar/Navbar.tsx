@@ -2,31 +2,41 @@
 
 import { Box, Flex, Text } from "@chakra-ui/react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { IoHomeOutline } from "react-icons/io5";
 import { GiSparkles } from "react-icons/gi";
 import { TbCategoryPlus } from "react-icons/tb";
 import { GoTag } from "react-icons/go";
+import BindleLogo from "../brand/BindleLogo";
 import SearchInput from "../searchinput/SearchInput";
 import UserPopover from "../userpopover/UserPopover";
+import { AUTH_ROUTES, ROUTES } from "@/constants";
 
 const navOptions = [
-  { label: "Home", link: "/", icon: IoHomeOutline },
-  { label: "Sale", link: "/discount", icon: GoTag },
-  { label: "New Releases", link: "/releases", icon: GiSparkles },
+  { label: "Home", link: ROUTES.home, icon: IoHomeOutline },
+  { label: "Sale", link: ROUTES.discount, icon: GoTag },
+  { label: "New Releases", link: ROUTES.releases, icon: GiSparkles },
   {
     label: "Categories",
-    link: "/categories",
+    link: ROUTES.categories,
     icon: TbCategoryPlus,
   },
 ];
 
 const Navbar = () => {
+  const pathname = usePathname();
+
+  const isAuthRoute = AUTH_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`),
+  );
+
+  if (isAuthRoute) return null;
+
   return (
     <Flex
       justify="space-between"
       align="center"
       p={{ base: 3, md: 4 }}
-      py={3}
       flexWrap="wrap"
       borderBottom="1px solid"
       borderBottomColor="border.subtle"
@@ -34,9 +44,7 @@ const Navbar = () => {
       shadow="sm"
     >
       <Flex align="center" gap={{ base: 2, md: 4 }} fontWeight="semibold">
-        <Text fontSize={{ base: "lg", md: "xl" }} mr={{ base: 2, md: 4 }}>
-          Bin<Text as="span" color="orange.500">dle</Text>
-        </Text>
+        <BindleLogo size="sm" fontWeight="semibold" mr={{ base: 2, md: 4 }} />
 
         {navOptions.map((option) => (
           <Link key={option.label} href={option.link}>
@@ -53,7 +61,7 @@ const Navbar = () => {
                 transition="all 0.2s ease-in-out"
               >
                 <Box fontSize="lg" as={option.icon} />
-                <Text 
+                <Text
                   fontSize="sm"
                   fontWeight="medium"
                   display={{ base: "none", md: "block" }}
