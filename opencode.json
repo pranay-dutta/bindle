@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "onepagelove": {
+        "type": "remote",
+        "url": "https://api.onepagelove.com/mcp"
+      }
+    }
+  }
+}
