@@ -39,22 +39,12 @@ model Book {
   createdAt   DateTime?
   publisher   String?
   updatedAt   DateTime?
+  discount    Int         @default(0)
   cartItems   CartItem[]
-  discounts   Discount[]
   nytBook     NytBook?
   orderItems  OrderItem[]
 
   @@map("book")
-}
-
-// books that are on sale
-model Discount {
-  id                 String @id @default(cuid())
-  bookId             String
-  discountPercentage Int
-  book               Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
-
-  @@map("discount")
 }
 
 model Cart {
