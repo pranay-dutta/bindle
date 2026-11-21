@@ -3,7 +3,10 @@ import { Box, Container, Heading, Text } from "@chakra-ui/react";
 import { CategoryPills } from "./CategoryPill";
 
 const Categories = async () => {
-  const categories = await prisma.nytBookList.findMany();
+  //Order by the number of books in each category, descending
+  const categories = await prisma.nytBookList.findMany({
+    orderBy: { nyt_books: { _count: "desc" } },
+  });
 
   return (
     <Box bg="bg.subtle" minH="calc(100vh - 8rem)" py={{ base: 8, md: 12 }}>
