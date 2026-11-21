@@ -3,9 +3,10 @@ import { NextResponse } from "next/server";
 
 const GET = async () => {
   const books = await prisma.book.findMany({
+    // Get all books that do not have a discount
     where: {
-      discounts: {
-        none: {},
+      discount: {
+        equals: 0,
       },
     },
   });
@@ -34,11 +35,10 @@ const POST = async (request: Request) => {
     );
   }
 
-  const discount = await prisma.discount.createMany({
-    data: bookIds.map((bookId: string) => ({
-      bookId,
-      discountPercentage: discountPercentageNumber,
-    })),
+  // Update the discount for the selected books
+  const discount = await prisma.book.updateMany({
+    where: { id: { in: bookIds } },
+    data: { discount: discountPercentageNumber },
   });
   return NextResponse.json({ discount }, { status: 201 });
 };

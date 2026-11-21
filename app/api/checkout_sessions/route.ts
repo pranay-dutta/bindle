@@ -5,6 +5,7 @@ import { stripe } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/betterauth/auth";
 import { toNormalCase } from "@/utils";
+import { getDiscountedPrice, priceToCents } from "@/utils/price";
 import { CURRENCY } from "@/constants";
 
 const POST = async () => {
@@ -39,13 +40,16 @@ const POST = async () => {
             product_data: {
               name: toNormalCase(item.book.title),
             },
-            unit_amount: item.book.price * 100, // Stripe expects inr to be 00.00
+            unit_amount: priceToCents(
+              getDiscountedPrice(item.book.price, item.book.discount),
+            ),
           },
           quantity: item.quantity,
         };
       }),
       payment_intent_data: {
-        metadata: { // pass meta data to identify the user and cart in the webhook
+        metadata: {
+          // pass meta data to identify the user and cart in the webhook
           userId: authSession.user.id,
           cartId: cart.id,
         },

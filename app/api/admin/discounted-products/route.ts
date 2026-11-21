@@ -1,12 +1,12 @@
-import { requireSession } from "@/lib/betterauth/server";
+import { requireAdmin } from "@/lib/betterauth/server";
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 
 const POST = async (req: NextRequest) => {
   try {
-    const session = await requireSession();
+    const session = await requireAdmin();
     if (!session)
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const { bookId } = await req.json();
 
@@ -15,12 +15,9 @@ const POST = async (req: NextRequest) => {
       return NextResponse.json({ error: "Invalid bookId" }, { status: 400 });
     }
 
-    // Remove the discounted product from the database
-    console.log("Revoking discounted product with bookId:", bookId);
-    const result = await prisma.discount.deleteMany({
-      where: {
-        bookId,
-      },
+    const result = await prisma.book.updateMany({
+      where: { id: bookId, discount: { gt: 0 } },
+      data: { discount: 0 },
     });
 
     if (result.count === 0) {

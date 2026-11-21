@@ -16,6 +16,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { IoIosCheckmarkCircle } from "react-icons/io";
 import { API_ROUTES } from "@/constants";
+import BookPrice from "@/components/bookprice/BookPrice";
 
 const NonDiscountedProductsGrid = () => {
   const [books, setBooks] = useState<Book[]>([]);
@@ -76,9 +77,11 @@ const NonDiscountedProductsGrid = () => {
               )}
             </Box>
             <Text fontSize="sm">{toNormalCase(book.title)}</Text>
-            <Text fontSize="sm" fontWeight="semibold" color="orangered">
-              Price: {book.price.toFixed(2)}$
-            </Text>
+            <BookPrice
+              price={book.price}
+              discount={book.discount}
+              fontSize="sm"
+            />
           </Stack>
         ))}
       </SimpleGrid>

@@ -1,26 +1,27 @@
 "use client";
 
-import { Book } from "@/interfaces";
 import { toNormalCase } from "@/utils";
 import { HStack, Stack, DataList, Button, Box } from "@chakra-ui/react";
 import axios from "axios";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { API_ROUTES } from "@/constants";
+import { Book } from "@/generated/prisma/client";
+import { formatPrice, getDiscountedPrice } from "@/utils/price";
 
 interface Props {
   book: Book;
-  discountPercentage: number;
 }
 
-const DiscountedProduct = ({ book, discountPercentage }: Props) => {
+const DiscountedProduct = ({ book }: Props) => {
   const router = useRouter();
-  const discountedPrice = book.price * (1 - discountPercentage / 100);
+  const discountedPrice = getDiscountedPrice(book.price, book.discount);
+
   const stats = [
     { label: "Title", value: toNormalCase(book.title) },
-    { label: "Price", value: book.price.toFixed(2) },
-    { label: "Discount", value: `${discountPercentage.toFixed(2)} %` },
-    { label: "Discounted Price", value: discountedPrice.toFixed(2) },
+    { label: "Price", value: formatPrice(book.price) },
+    { label: "Discount", value: `${book.discount} %` },
+    { label: "Discounted Price", value: formatPrice(discountedPrice) },
   ];
 
   // removes the discounted product from discount table

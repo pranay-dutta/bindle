@@ -19,9 +19,9 @@ const DiscountPage = async () => {
     redirect(ROUTES.login);
   }
 
-  const discounts = await prisma.discount.findMany({
-    include: { book: true },
-    orderBy: { discountPercentage: "desc" },
+  const discountedBooks = await prisma.book.findMany({
+    where: { discount: { gt: 0 } },
+    orderBy: { discount: "desc" },
   });
 
   return (
@@ -50,7 +50,7 @@ const DiscountPage = async () => {
           </Text>
         </Box>
 
-        {discounts.length === 0 ? (
+        {discountedBooks.length === 0 ? (
           <EmptyState.Root minH="16rem" bg="bg" borderWidth="1px">
             <EmptyState.Content>
               <EmptyState.Indicator />
@@ -65,11 +65,11 @@ const DiscountPage = async () => {
             columns={{ base: 1, sm: 2, md: 3, lg: 4 }}
             gap={{ base: 4, md: 6 }}
           >
-            {discounts.map(({ id, book, discountPercentage }) => (
+            {discountedBooks.map((book) => (
               <DiscountBookCard
-                key={id}
+                key={book.id}
                 book={book}
-                discountPercentage={discountPercentage}
+                discountPercentage={book.discount}
               />
             ))}
           </SimpleGrid>

@@ -1,5 +1,6 @@
 import BookImage from "@/components/bookimage/BookImage";
 import AddToCartButton from "@/components/buttons/AddToCartButton";
+import BookPrice from "@/components/bookprice/BookPrice";
 import { Book } from "@/interfaces";
 import { toNormalCase } from "@/utils";
 import { Badge, Box, Flex, Heading, Text } from "@chakra-ui/react";
@@ -75,9 +76,11 @@ const ReleaseBookCard = ({ book }: { book: ReleaseBook }) => {
           justify="space-between"
           gap={2}
         >
-          <Text color="orange.600" fontSize="lg" fontWeight="bold">
-            ${book.price.toFixed(2)}
-          </Text>
+          <BookPrice
+            price={book.price}
+            discount={book.discount}
+            fontSize="lg"
+          />
           <AddToCartButton book={book} />
         </Flex>
       </Flex>

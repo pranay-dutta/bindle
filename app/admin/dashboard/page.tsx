@@ -24,7 +24,13 @@ const DashboardPage = async () => {
   const orderCount = await prisma.order.count();
   const userCount = await prisma.user.count();
   const productCount = await prisma.book.count();
-  const discountedProductCount = await prisma.discount.count();
+  const discountedProductCount = await prisma.book.count({
+    where: {
+      discount: {
+        gt: 0,
+      },
+    },
+  });
 
   const balance = await stripe.balance.retrieve();
   const balanceAmount = balance.available[0]?.amount / 100 || 0;

@@ -3,6 +3,7 @@ import { toNormalCase } from "@/utils";
 import { Box, Flex, Heading, Text } from "@chakra-ui/react";
 import BookImage from "../bookimage/BookImage";
 import AddToCartButton from "../buttons/AddToCartButton";
+import BookPrice from "../bookprice/BookPrice";
 import Link from "next/link";
 import { bookPath } from "@/constants";
 
@@ -45,13 +46,11 @@ const VerticalCard = ({ book }: { book: Book }) => {
           mt={2}
         >
           <AddToCartButton book={book} />
-          <Text
+          <BookPrice
+            price={book.price}
+            discount={book.discount}
             fontSize={{ base: "sm", md: "md" }}
-            color="orangered"
-            fontWeight={600}
-          >
-            $ {book.price}
-          </Text>
+          />
         </Flex>
       </Flex>
     </Box>

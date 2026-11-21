@@ -5,9 +5,11 @@ import DiscountedProduct from "./DiscountedProduct";
 import NonDiscountedProductsGrid from "./NonDiscountedProductGrid";
 
 const DiscountedProducts = async () => {
-  const discountedProducts = await prisma.discount.findMany({
-    include: {
-      book: true,
+  const discountedProducts = await prisma.book.findMany({
+    where: {
+      discount: {
+        gt: 0,
+      },
     },
   });
 
@@ -21,8 +23,7 @@ const DiscountedProducts = async () => {
               {discountedProducts.map((discountedProduct) => (
                 <DiscountedProduct
                   key={discountedProduct.id}
-                  book={discountedProduct.book}
-                  discountPercentage={discountedProduct.discountPercentage}
+                  book={discountedProduct}
                 />
               ))}
             </ScrollArea.Content>

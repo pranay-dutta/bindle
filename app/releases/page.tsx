@@ -1,9 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { Box, Container, EmptyState, Heading, Text } from "@chakra-ui/react";
-import {
-  RECENT_RELEASE_WINDOW_DAYS,
-  RELEASE_PAGE_SIZE,
-} from "@/constants";
+import { RECENT_RELEASE_WINDOW_DAYS, RELEASE_PAGE_SIZE } from "@/constants";
 import ReleasesGrid from "./ReleasesGrid";
 
 const ReleasesPage = async () => {
@@ -19,18 +16,6 @@ const ReleasesPage = async () => {
     },
     orderBy: [{ updatedAt: "desc" }, { createdAt: "desc" }, { id: "asc" }],
     take: RELEASE_PAGE_SIZE + 1,
-    select: {
-      id: true,
-      image: true,
-      title: true,
-      author: true,
-      description: true,
-      price: true,
-      isbn10: true,
-      isbn13: true,
-      createdAt: true,
-      updatedAt: true,
-    },
   });
 
   return (

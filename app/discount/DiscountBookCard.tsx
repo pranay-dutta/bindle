@@ -4,6 +4,7 @@ import { Badge, Box, Flex, Heading, Text } from "@chakra-ui/react";
 import Link from "next/link";
 import BookImage from "@/components/bookimage/BookImage";
 import AddToCartButton from "@/components/buttons/AddToCartButton";
+import BookPrice from "@/components/bookprice/BookPrice";
 import { bookPath } from "@/constants";
 
 interface DiscountBookCardProps {
@@ -15,8 +16,6 @@ const DiscountBookCard = ({
   book,
   discountPercentage,
 }: DiscountBookCardProps) => {
-  const discountedPrice = book.price * (1 - discountPercentage / 100);
-
   return (
     <Box
       position="relative"
@@ -68,14 +67,11 @@ const DiscountBookCard = ({
           justify="space-between"
           gap={2}
         >
-          <Flex align="baseline" gap={2}>
-            <Text color="orange.600" fontSize="lg" fontWeight="bold">
-              ${discountedPrice.toFixed(2)}
-            </Text>
-            <Text color="fg.muted" fontSize="sm" textDecoration="line-through">
-              ${book.price.toFixed(2)}
-            </Text>
-          </Flex>
+          <BookPrice
+            price={book.price}
+            discount={discountPercentage}
+            fontSize="lg"
+          />
           <AddToCartButton book={book} />
         </Flex>
       </Flex>

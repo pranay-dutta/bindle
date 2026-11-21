@@ -1,9 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
-import {
-  RECENT_RELEASE_WINDOW_DAYS,
-  RELEASE_PAGE_SIZE,
-} from "@/constants";
+import { RECENT_RELEASE_WINDOW_DAYS, RELEASE_PAGE_SIZE } from "@/constants";
 
 export async function GET(request: NextRequest) {
   const pageParam = request.nextUrl.searchParams.get("page") ?? "1";
@@ -37,6 +34,7 @@ export async function GET(request: NextRequest) {
         author: true,
         description: true,
         price: true,
+        discount: true,
         isbn10: true,
         isbn13: true,
         createdAt: true,

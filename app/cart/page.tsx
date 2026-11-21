@@ -13,6 +13,8 @@ import {
 import { LuShoppingCart } from "react-icons/lu";
 import { CartItem, Book } from "@/interfaces";
 import BookImage from "@/components/bookimage/BookImage";
+import BookPrice from "@/components/bookprice/BookPrice";
+import { formatPrice, getDiscountedPrice } from "@/utils/price";
 import RemoveFromCartButton from "@/components/buttons/RemoveFromCartButton";
 import { requireSession } from "@/lib/betterauth/server";
 import { getOrCreateCart } from "@/lib/cart";
@@ -62,9 +64,7 @@ const Item = ({ book, ...other }: CartItem & { book: Book }) => {
               {book.author}
             </Text>
           </Box>
-          <Text color="orange.500" fontWeight="bold">
-            $ {book.price.toFixed(2)}
-          </Text>
+          <BookPrice price={book.price} discount={book.discount} />
         </VStack>
 
         {/* remove button and quantity */}
@@ -121,7 +121,9 @@ const MyShoppingCart = async ({
 
 const MyOrder = async ({ items }: { items: (CartItem & { book: Book })[] }) => {
   const total = items.reduce(
-    (total, item) => total + item.book.price * item.quantity,
+    (total, item) =>
+      total +
+      getDiscountedPrice(item.book.price, item.book.discount) * item.quantity,
     0,
   );
 
@@ -155,7 +157,10 @@ const MyOrder = async ({ items }: { items: (CartItem & { book: Book })[] }) => {
                 {toNormalCase(item.book.title)}
               </Text>
               <Text color="orange.500" fontWeight="bold">
-                $ {(item.book.price * item.quantity).toFixed(2)}
+                {formatPrice(
+                  getDiscountedPrice(item.book.price, item.book.discount) *
+                    item.quantity,
+                )}
               </Text>
             </HStack>
           ))}
@@ -168,7 +173,8 @@ const MyOrder = async ({ items }: { items: (CartItem & { book: Book })[] }) => {
             width="full"
             justifyContent="space-between"
           >
-            <Span color="gray.700">Total </Span>$ {total.toFixed(2)}
+            <Span color="gray.700">Total </Span>
+            {formatPrice(total)}
           </Text>
         </ChakraScrollArea>
         <CheckoutButton />

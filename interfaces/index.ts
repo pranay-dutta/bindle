@@ -119,6 +119,7 @@ export type Book = {
   author: string;
   description: string | null;
   price: number;
+  discount: number;
   isbn10: string | null;
   isbn13: string | null;
 };
