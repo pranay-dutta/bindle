@@ -1,78 +1,75 @@
-import AddToCartButton from "@/components/buttons/AddToCartButton";
-import { prisma } from "@/lib/prisma";
+import type { Metadata } from "next";
+import { Box, Container, Grid, Stack } from "@chakra-ui/react";
 import { toNormalCase } from "@/utils";
-import {
-  Box,
-  Button,
-  Container,
-  Flex,
-  Heading,
-  HStack,
-  Stack,
-  Text,
-  RatingGroup,
-} from "@chakra-ui/react";
-import Image from "next/image";
+import { getBook, getRelatedBooks } from "./book-data";
+import BookCover from "./BookCover";
+import BookDetails from "./BookDetails";
+import BookNotFound from "./BookNotFound";
+import BookPurchasePanel from "./BookPurchasePanel";
+import BookSummary from "./BookSummary";
+import RelatedBooks from "./RelatedBooks";
 
 interface Props {
   params: Promise<{ id: string }>;
 }
 
+export const generateMetadata = async ({
+  params,
+}: Props): Promise<Metadata> => {
+  const { id } = await params;
+  const book = await getBook(id);
+
+  if (!book) return { title: "Book not found" };
+
+  const title = toNormalCase(book.title);
+  const description =
+    book.description?.slice(0, 160) ??
+    `Buy ${title} by ${book.author} from Bindle.`;
+
+  return {
+    title: `${title} by ${book.author}`,
+    description,
+    openGraph: {
+      title: `${title} by ${book.author}`,
+      description,
+      type: "book",
+      images: book.image ? [{ url: book.image, alt: title }] : undefined,
+    },
+  };
+};
+
 const BookDetailsPage = async ({ params }: Props) => {
   const { id } = await params;
-  const book = await prisma.book.findUnique({ where: { id } });
-  if (!book) return <Box>Book not found</Box>;
+  const book = await getBook(id);
+
+  if (!book) return <BookNotFound />;
+
+  const title = toNormalCase(book.title);
+  const related = await getRelatedBooks(book);
 
   return (
-    <Container maxWidth="10xl" p={8}>
-      <Flex
-        gap={4}
-        flexDirection={{ base: "column", md: "row" }}
-        alignItems="start"
-      >
-        <Image src={book.image} alt={book.title} width={200} height={300} />
-        <Flex
-          flexDirection="column"
-          height="stretch"
-          justifyContent="space-between"
+    <Box bg="bg.subtle" minH="calc(100vh - 8rem)" py={{ base: 8, md: 12 }}>
+      <Container maxW="7xl">
+        <Grid
+          templateColumns={{
+            base: "1fr",
+            lg: "minmax(0, 320px) minmax(0, 1fr)",
+          }}
+          gap={{ base: 8, md: 10 }}
+          alignItems="start"
         >
-          <Stack gap={2}>
-            <Heading fontFamily="inherit" fontSize="2xl">
-              {toNormalCase(book.title)}
-            </Heading>
-            <Text fontSize="small" color="gray.500">
-              {book.author}
-            </Text>
+          <BookCover book={book} title={title} />
 
-            <Box mt={4}>
-              <RatingGroup.Root
-                colorPalette="orange"
-                count={5}
-                defaultValue={3.3}
-                size="sm"
-              >
-                <RatingGroup.HiddenInput />
-                <RatingGroup.Control />
-              </RatingGroup.Root>
-              <Text textWrap="balance" maxW="72ch">
-                {book.description}
-              </Text>
-            </Box>
+          <Stack gap={{ base: 6, md: 8 }}>
+            <BookSummary book={book} title={title} />
+            <BookPurchasePanel book={book} />
+            <BookDetails book={book} />
           </Stack>
-          <HStack gap={4} mt={4}>
-            <Button
-              colorPalette="grey"
-              borderRadius="none"
-              size="md"
-              variant="outline"
-            >
-              Paperback ${book.price}
-            </Button>
-            <AddToCartButton book={book} size="md" />
-          </HStack>
-        </Flex>
-      </Flex>
-    </Container>
+        </Grid>
+
+        <RelatedBooks title={related.title} books={related.books} />
+      </Container>
+    </Box>
   );
 };
 
