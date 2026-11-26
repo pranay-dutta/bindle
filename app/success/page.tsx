@@ -54,7 +54,7 @@ export default async function Success({ searchParams }: SuccessProps) {
             </Text>
 
             {/* Line items */}
-            <Box fontSize="sm" color="gray.700">
+            <Box fontSize="sm" color="fg">
               {line_items?.data.map((item) => (
                 <Text key={item.id}>
                   {item.description} - {item.quantity} x ₹
@@ -62,7 +62,7 @@ export default async function Success({ searchParams }: SuccessProps) {
                 </Text>
               ))}
             </Box>
-            <Box color="gray.500">
+            <Box color="fg.muted">
               Total: ₹{amount_total && amount_total / 100}
             </Box>
             <HStack>

@@ -36,10 +36,10 @@ const AddressCard = ({
     <Stack
       w="sm"
       borderWidth="1px"
-      borderColor={isDefault ? "orange.400" : "gray.200"}
+      borderColor={isDefault ? "orange.border" : "border"}
       fontSize="sm"
       overflow="hidden"
-      _hover={{ bg: "orange.50/50" }}
+      _hover={{ bg: "orange.subtle/50" }}
       transition="all 0.3s ease-in-out"
       gap={0.5}
       p={2}
@@ -55,7 +55,7 @@ const AddressCard = ({
         {city}, {state} {postalCode}
       </Text>
       <Text>{country}</Text>
-      <Text fontSize="sm" color="gray.500">
+      <Text fontSize="sm" color="fg.muted">
         Created: {createdAt.toLocaleDateString()} | Updated:{" "}
         {updatedAt.toLocaleDateString()}
       </Text>

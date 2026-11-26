@@ -44,7 +44,7 @@ const AdvertisementTrack = ({
           css={advertisementTrackCss}
           _focusVisible={{
             outline: "2px solid",
-            outlineColor: "orange.500",
+            outlineColor: "orange.focusRing",
             outlineOffset: "2px",
           }}
         >

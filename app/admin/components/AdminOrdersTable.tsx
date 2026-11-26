@@ -46,7 +46,7 @@ const AdminOrdersTable = ({ items }: { items: Order[] }) => {
             <Table.ColumnHeader>Order ID</Table.ColumnHeader>
             <Table.ColumnHeader
               onClick={() => handleFilterChange("createdAt")}
-              _hover={{ cursor: "pointer", color: "orange.600" }}
+              _hover={{ cursor: "pointer", color: "orange.fg" }}
             >
               <HStack justifyContent="flex-start">
                 Created At
@@ -62,7 +62,7 @@ const AdminOrdersTable = ({ items }: { items: Order[] }) => {
             <Table.ColumnHeader
               textAlign="center"
               onClick={() => handleFilterChange("totalPrice")}
-              _hover={{ cursor: "pointer", color: "orange.600" }}
+              _hover={{ cursor: "pointer", color: "orange.fg" }}
             >
               <HStack justifyContent="center">
                 Total Amount
@@ -78,7 +78,7 @@ const AdminOrdersTable = ({ items }: { items: Order[] }) => {
             <Table.ColumnHeader
               textAlign="end"
               onClick={() => handleFilterChange("userId")}
-              _hover={{ cursor: "pointer", color: "orange.600" }}
+              _hover={{ cursor: "pointer", color: "orange.fg" }}
             >
               <HStack justifyContent="flex-end">
                 Customer ID
@@ -109,7 +109,7 @@ const AdminOrdersTable = ({ items }: { items: Order[] }) => {
               <Table.Cell
                 textAlign="end"
                 textDecoration="underline"
-                color="blue.600"
+                color="blue.fg"
                 textDecorationThickness="1px"
               >
                 <Link href={adminUserInfoPath(item.userId)}>

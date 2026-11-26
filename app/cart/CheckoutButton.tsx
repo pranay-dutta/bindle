@@ -17,7 +17,7 @@ const CheckoutButton = () => {
           transition="all 0.2s"
           variant="subtle"
           rounded="none"
-          _hover={{ bg: "orange.200" }}
+          _hover={{ bg: "orange.muted" }}
         >
           Proceed to Checkout
         </Button>

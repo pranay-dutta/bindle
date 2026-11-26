@@ -125,7 +125,7 @@ const SearchInput = () => {
               if (query.trim().length >= 3) setIsOpen(true);
             }}
             rounded="none"
-            bg="gray.100"
+            bg="bg.muted"
             outline="none"
             border="none"
             aria-label="Search books"
@@ -152,9 +152,9 @@ const SearchInput = () => {
           left={0}
           right={0}
           zIndex={10}
-          bg="white"
+          bg="bg.panel"
           borderWidth="1px"
-          borderColor="gray.200"
+          borderColor="border"
           boxShadow="lg"
           role="listbox"
         >
@@ -174,7 +174,7 @@ const SearchInput = () => {
                 py={3}
                 cursor="pointer"
                 role="option"
-                _hover={{ bg: "gray.50" }}
+                _hover={{ bg: "bg.emphasized" }}
                 onClick={() => {
                   setIsOpen(false);
                   router.push(bookPath(book.id));
@@ -200,7 +200,7 @@ const SearchInput = () => {
                     <Text fontWeight="medium" truncate>
                       {toNormalCase(book.title)}
                     </Text>
-                    <Text fontSize="sm" color="gray.500" truncate>
+                    <Text fontSize="sm" color="fg.muted" truncate>
                       {book.author}
                     </Text>
                   </Box>
@@ -208,7 +208,7 @@ const SearchInput = () => {
               </Box>
             ))
           ) : (
-            <Text p={4} color="gray.500" fontSize="sm">
+            <Text p={4} color="fg.muted" fontSize="sm">
               No books found.
             </Text>
           )}

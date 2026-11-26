@@ -44,7 +44,7 @@ const ProductTable = ({ products }: { products: Book[] }) => {
         <Table.Row>
           <Table.ColumnHeader>Image</Table.ColumnHeader>
           <Table.ColumnHeader
-            _hover={{ cursor: "pointer", color: "orange.600" }}
+            _hover={{ cursor: "pointer", color: "orange.fg" }}
             onClick={() => handleFilterChange("title")}
           >
             <HStack justifyContent="flex-start">
@@ -59,7 +59,7 @@ const ProductTable = ({ products }: { products: Book[] }) => {
             </HStack>
           </Table.ColumnHeader>
           <Table.ColumnHeader
-            _hover={{ cursor: "pointer", color: "orange.600" }}
+            _hover={{ cursor: "pointer", color: "orange.fg" }}
             onClick={() => handleFilterChange("author")}
           >
             <HStack justifyContent="flex-start">
@@ -74,7 +74,7 @@ const ProductTable = ({ products }: { products: Book[] }) => {
             </HStack>
           </Table.ColumnHeader>
           <Table.ColumnHeader
-            _hover={{ cursor: "pointer", color: "orange.600" }}
+            _hover={{ cursor: "pointer", color: "orange.fg" }}
             onClick={() => handleFilterChange("price")}
           >
             <HStack justifyContent="flex-start">
@@ -96,7 +96,7 @@ const ProductTable = ({ products }: { products: Book[] }) => {
           <Table.Row
             key={product.id}
             cursor="pointer"
-            _hover={{ bg: "gray.50" }}
+            _hover={{ bg: "bg.subtle" }}
           >
             <Table.Cell p={1}>
               <Box

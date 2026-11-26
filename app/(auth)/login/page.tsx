@@ -2,6 +2,7 @@ import { Box, Flex, Heading, Stack, Text } from "@chakra-ui/react";
 
 import GoogleSignInButton from "@/components/auth/SignIn";
 import BindleLogo from "@/components/brand/BindleLogo";
+import { ColorModeButton } from "@/components/ui/color-mode";
 
 export default function LoginPage() {
   return (
@@ -12,7 +13,10 @@ export default function LoginPage() {
       bg="bg.subtle"
       px={4}
       py={10}
+      position="relative"
     >
+      <ColorModeButton position="absolute" top={4} right={4} />
+
       <Stack gap={8} w="full" maxW="sm" align="center">
         <BindleLogo size="md" />
 

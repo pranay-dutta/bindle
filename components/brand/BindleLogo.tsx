@@ -25,11 +25,11 @@ export default function BindleLogo({
       letterSpacing="tight"
       lineHeight="1"
       fontSize={fontSizes[size]}
-      color={onDark ? "white" : "fg.default"}
+      color={onDark ? "white" : "fg"}
       {...rest}
     >
       Bin
-      <Text as="span" color={onDark ? "orange.300" : "orange.500"}>
+      <Text as="span" color={onDark ? "orange.300" : "orange.fg"}>
         dle
       </Text>
     </Text>

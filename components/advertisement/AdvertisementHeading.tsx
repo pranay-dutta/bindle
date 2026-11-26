@@ -5,7 +5,7 @@ const AdvertisementHeading = () => {
   return (
     <Box px={4} py={{ base: 6, md: 8 }} textAlign="center">
       <Text
-        color="orange.600"
+        color="orange.fg"
         fontSize="xs"
         fontWeight="bold"
         letterSpacing="widest"
@@ -15,7 +15,7 @@ const AdvertisementHeading = () => {
         Celebrating great stories
       </Text>
       <HStack justify="center" align="center" gap={{ base: 3, md: 5 }}>
-        <FaStar color="orange.600" aria-hidden="true" />
+        <FaStar color="var(--chakra-colors-orange-fg)" aria-hidden="true" />
         <Heading
           as="h2"
           fontFamily="inherit"
@@ -26,11 +26,11 @@ const AdvertisementHeading = () => {
           textWrap="balance"
         >
           Discover the Joy of{" "}
-          <Box as="span" color="orange.600" fontStyle="italic">
+          <Box as="span" color="orange.fg" fontStyle="italic">
             Reading
           </Box>
         </Heading>
-        <FaStar color="orange.600" aria-hidden="true" />
+        <FaStar color="var(--chakra-colors-orange-fg)" aria-hidden="true" />
       </HStack>
       <Text color="fg.muted" fontSize={{ base: "sm", md: "md" }} mt={0}>
         Handpicked favorites for your next reading adventure.

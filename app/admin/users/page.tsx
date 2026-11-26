@@ -89,23 +89,23 @@ const ChakraTable = async ({ users }: { users: UserWithRole[] }) => {
                 size="xs"
                 _groupHover={{
                   outline: "2px solid",
-                  outlineColor: "orange.600",
+                  outlineColor: "orange.solid",
                 }}
               >
                 <Avatar.Fallback name={user.name} />
                 <Avatar.Image src={user.image ?? undefined} />
               </Avatar.Root>
             </Table.Cell>
-            <Table.Cell _groupHover={{ color: "orange.600" }}>
+            <Table.Cell _groupHover={{ color: "orange.fg" }}>
               {user.name}
             </Table.Cell>
-            <Table.Cell _groupHover={{ color: "orange.600" }}>
+            <Table.Cell _groupHover={{ color: "orange.fg" }}>
               {user.email}
             </Table.Cell>
-            <Table.Cell _groupHover={{ color: "orange.600" }}>
+            <Table.Cell _groupHover={{ color: "orange.fg" }}>
               {user.role}
             </Table.Cell>
-            <Table.Cell textAlign="end" _groupHover={{ color: "orange.600" }}>
+            <Table.Cell textAlign="end" _groupHover={{ color: "orange.fg" }}>
               {new Date(user.updatedAt).toLocaleDateString()}
             </Table.Cell>
           </Table.Row>

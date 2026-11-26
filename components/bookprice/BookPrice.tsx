@@ -14,7 +14,7 @@ const BookPrice = ({ price, discount = 0, ...props }: BookPriceProps) => {
 
   return (
     <Box display="inline-block" {...props}>
-      <Text as="span" color="orange.600" fontWeight="bold">
+      <Text as="span" color="orange.fg" fontWeight="bold">
         {formatPrice(hasDiscount ? discountedPrice : price)}
       </Text>
       {hasDiscount && (

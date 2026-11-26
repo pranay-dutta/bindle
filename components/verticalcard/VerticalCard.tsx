@@ -33,7 +33,7 @@ const VerticalCard = ({ book }: { book: Book }) => {
             lineClamp={1}
             fontSize={{ base: "xs", md: "sm" }}
             fontWeight={400}
-            color="gray.500"
+            color="fg.muted"
           >
             {book.author}
           </Text>

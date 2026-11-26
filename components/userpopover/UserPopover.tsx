@@ -32,13 +32,13 @@ const UserPopover = () => {
             <Popover.Arrow />
             <Popover.Body>
               <UserPopoverMenu />
-              <Box mt={3} borderTop="1px solid" borderTopColor="gray.100" />
+              <Box mt={3} borderTop="1px solid" borderTopColor="border.muted" />
               <Flex mt={3} gap={3} direction="column">
                 <YourOrders />
                 <YourCart />
                 <YourAddress />
               </Flex>
-              <Box my={3} borderTop="1px solid" borderTopColor="gray.100" />
+              <Box my={3} borderTop="1px solid" borderTopColor="border.muted" />
               <GoogleSignOutButton />
             </Popover.Body>
           </Popover.Content>
@@ -60,7 +60,7 @@ const UserPopoverMenu = () => {
         <UserIcon />
         <Box>
           <Text>{email}</Text>
-          <Text fontSize="sm" color="gray.400">
+          <Text fontSize="sm" color="fg.subtle">
             {name}
           </Text>
         </Box>

@@ -68,7 +68,7 @@ const OrdersTable = ({ orders, ...rest }: Props) => {
               <Table.Row>
                 <Table.ColumnHeader>Order Id</Table.ColumnHeader>
                 <Table.ColumnHeader
-                  _hover={{ cursor: "pointer", color: "orange.600" }}
+                  _hover={{ cursor: "pointer", color: "orange.fg" }}
                   onClick={() => handleFilterChange("createdAt")}
                 >
                   <HStack justifyContent="flex-start">
@@ -86,7 +86,7 @@ const OrdersTable = ({ orders, ...rest }: Props) => {
                 </Table.ColumnHeader>
                 <Table.ColumnHeader>Order Time</Table.ColumnHeader>
                 <Table.ColumnHeader
-                  _hover={{ cursor: "pointer", color: "orange.600" }}
+                  _hover={{ cursor: "pointer", color: "orange.fg" }}
                   onClick={() => handleFilterChange("totalPrice")}
                   textAlign="end"
                 >
@@ -116,31 +116,31 @@ const OrdersTable = ({ orders, ...rest }: Props) => {
                       cursor="pointer"
                       key={order.id}
                       onClick={() => handleClick(order.id)}
-                      bg={isOpen ? "gray.50" : ""}
+                      bg={isOpen ? "bg.subtle" : ""}
                       className="group"
                     >
                       <Table.Cell
                         borderBottom={borderBottom}
-                        _groupHover={{ color: "orange.600" }}
+                        _groupHover={{ color: "orange.fg" }}
                       >
                         {order.id}
                       </Table.Cell>
                       <Table.Cell
                         borderBottom={borderBottom}
-                        _groupHover={{ color: "orange.600" }}
+                        _groupHover={{ color: "orange.fg" }}
                       >
                         {order.createdAt.toLocaleDateString(DATE_LOCALE)}
                       </Table.Cell>
                       <Table.Cell
                         borderBottom={borderBottom}
-                        _groupHover={{ color: "orange.600" }}
+                        _groupHover={{ color: "orange.fg" }}
                       >
                         {order.createdAt.toLocaleTimeString(DATE_LOCALE)}
                       </Table.Cell>
                       <Table.Cell
                         textAlign="end"
                         borderBottom={borderBottom}
-                        _groupHover={{ color: "orange.600" }}
+                        _groupHover={{ color: "orange.fg" }}
                       >
                         ${order.totalPrice.toFixed(2)}
                       </Table.Cell>

@@ -22,10 +22,10 @@ const NavigateBackButton = () => {
       alignItems="center"
       justifyContent="center"
       borderRadius="full"
-      bg="gray.50"
+      bg="bg.subtle"
       color="fg.muted"
       shadow="sm"
-      _hover={{ color: "orange.600", bg: "bg.subtle" }}
+      _hover={{ color: "orange.fg", bg: "bg.subtle" }}
     >
       <IoArrowBack />
     </IconButton>

@@ -9,9 +9,9 @@ const OrderCard = ({ item }: { item: { book: Book } & OrderItem }) => {
       alignItems="center"
       p="1"
       gap="2"
-      bg="gray.50"
+      bg="bg.subtle"
       outline="1px solid"
-      outlineColor="gray.200"
+      outlineColor="border"
       borderRadius="4px"
     >
       <Box

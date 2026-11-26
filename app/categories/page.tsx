@@ -13,7 +13,7 @@ const Categories = async () => {
       <Container maxW="7xl">
         <Box mb={{ base: 8, md: 10 }} textAlign="center">
           <Text
-            color="orange.600"
+            color="orange.fg"
             fontSize="sm"
             fontWeight="bold"
             letterSpacing="0.14em"

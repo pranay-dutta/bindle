@@ -38,11 +38,11 @@ const UserInfo = async ({ searchParams }: Props) => {
           p={4}
           rounded="md"
           border="1px solid"
-          borderColor="gray.200"
-          _hover={{ bg: "teal.50/50" }}
-          bg="gray.50/50"
+          borderColor="border"
+          _hover={{ bg: "teal.subtle/50" }}
+          bg="bg.subtle/50"
         >
-          <Heading fontFamily="inherit" mb={2} color="teal.500">
+          <Heading fontFamily="inherit" mb={2} color="teal.fg">
             User Information
           </Heading>
           <Separator mb={4} />
@@ -63,11 +63,11 @@ const UserInfo = async ({ searchParams }: Props) => {
             p={4}
             rounded="md"
             border="1px solid"
-            borderColor="gray.200"
-            bg="gray.50/50"
-            _hover={{ bg: "teal.50/50" }}
+            borderColor="border"
+            bg="bg.subtle/50"
+            _hover={{ bg: "teal.subtle/50" }}
           >
-            <Heading fontFamily="inherit" mb={2} color="teal.500">
+            <Heading fontFamily="inherit" mb={2} color="teal.fg">
               Default Address
             </Heading>
             <Separator mb={4} />
@@ -79,11 +79,11 @@ const UserInfo = async ({ searchParams }: Props) => {
           p={4}
           rounded="md"
           border="1px solid"
-          borderColor="gray.200"
-          bg="gray.50/50"
-          _hover={{ bg: "teal.50/50" }}
+          borderColor="border"
+          bg="bg.subtle/50"
+          _hover={{ bg: "teal.subtle/50" }}
         >
-          <Heading fontFamily="inherit" mb={2} color="teal.500">
+          <Heading fontFamily="inherit" mb={2} color="teal.fg">
             Orders
           </Heading>
           <Separator mb={4} />
@@ -91,7 +91,7 @@ const UserInfo = async ({ searchParams }: Props) => {
             orders={orders}
             height="500px"
             border="1px solid"
-            borderColor="gray.100"
+            borderColor="border.muted"
             rounded="sm"
           />
         </Box>
@@ -127,31 +127,31 @@ const AddressCard = ({
   return (
     <Grid gridTemplateColumns="repeat(auto-fill, minmax(400px, 1fr))">
       <Stack p={2} gap={1}>
-        <Text color="gray.500">Full Name</Text>
+        <Text color="fg.muted">Full Name</Text>
         <Text fontWeight="medium">{fullName}</Text>
       </Stack>
       <Stack p={2} gap={1}>
-        <Text color="gray.500">Mobile Number</Text>
+        <Text color="fg.muted">Mobile Number</Text>
         <Text fontWeight="medium">{mobileNumber}</Text>
       </Stack>
       <Stack p={2} gap={1}>
-        <Text color="gray.500">Address</Text>
+        <Text color="fg.muted">Address</Text>
         <Text fontWeight="medium">{addressLine1}</Text>
       </Stack>
       {addressLine2 && (
         <Stack p={2} gap={1}>
-          <Text color="gray.500">Address Line 2</Text>
+          <Text color="fg.muted">Address Line 2</Text>
           <Text fontWeight="medium">{addressLine2}</Text>
         </Stack>
       )}
       <Stack p={2} gap={1}>
-        <Text color="gray.500">City, State, Postal Code</Text>
+        <Text color="fg.muted">City, State, Postal Code</Text>
         <Text fontWeight="medium">
           {city}, {state} {postalCode}
         </Text>
       </Stack>
       <Stack p={2} gap={1}>
-        <Text color="gray.500">Country</Text>
+        <Text color="fg.muted">Country</Text>
         <Text fontWeight="medium">{country}</Text>
       </Stack>
     </Grid>

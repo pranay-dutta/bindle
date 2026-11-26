@@ -36,7 +36,7 @@ const DashboardPage = async () => {
   const balanceAmount = balance.available[0]?.amount / 100 || 0;
 
   return (
-    <Box bg="orange.50/30" minH="calc(100vh - 128px)" py={{ base: 6, md: 10 }}>
+    <Box bg="orange.subtle/30" minH="calc(100vh - 128px)" py={{ base: 6, md: 10 }}>
       <Container maxW="7xl">
         <Stack gap={2} mb={{ base: 8, md: 10 }}>
           <Badge
@@ -59,7 +59,7 @@ const DashboardPage = async () => {
           >
             Good morning, let&apos;s make books happen.
           </Heading>
-          <Text color="gray.600" maxW="2xl">
+          <Text color="fg.muted" maxW="2xl">
             Keep an eye on your store&apos;s performance, catalogue, and
             customers from one place.
           </Text>
@@ -136,20 +136,20 @@ const DashboardOption = ({
         p={{ base: 5, md: 6 }}
         className="group"
         rounded="2xl"
-        bg="white"
+        bg="bg.panel"
         borderWidth="1px"
-        borderColor="orange.100"
+        borderColor="orange.subtle"
         boxShadow="0 8px 30px rgba(124, 45, 18, 0.06)"
         transition="all 0.2s ease"
         _hover={{
           transform: "translateY(-4px)",
-          borderColor: `${color}.300`,
+          borderColor: `${color}.emphasized`,
           boxShadow: "0 14px 34px rgba(124, 45, 18, 0.12)",
         }}
       >
         <HStack justify="space-between" align="start">
           <Stack gap={1}>
-            <Text color="gray.500" fontSize="sm" fontWeight="semibold">
+            <Text color="fg.muted" fontSize="sm" fontWeight="semibold">
               {title}
             </Text>
             <Heading
@@ -162,8 +162,8 @@ const DashboardOption = ({
           <Box
             p={3}
             rounded="xl"
-            bg={`${color}.50`}
-            color={`${color}.500`}
+            bg={`${color}.subtle`}
+            color={`${color}.fg`}
             fontSize="2xl"
           >
             <Icon size="26" />
@@ -171,11 +171,11 @@ const DashboardOption = ({
         </HStack>
         <HStack
           justify="space-between"
-          color="gray.500"
+          color="fg.muted"
           fontSize="sm"
           fontWeight="semibold"
           transition="color 0.2s ease"
-          _groupHover={{ color: `${color}.600` }}
+          _groupHover={{ color: `${color}.fg` }}
         >
           <Text>View details</Text>
           <FiArrowUpRight />

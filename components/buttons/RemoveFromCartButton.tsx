@@ -30,7 +30,7 @@ const RemoveFromCartButton = ({ itemId }: { itemId: string }) => {
       aria-label="Remove from Cart"
       onClick={onRemoveFromCart}
       variant="ghost"
-      _hover={{ bg: "orange.300" }}
+      _hover={{ bg: "orange.emphasized" }}
       loading={isPending}
       disabled={isPending}
     >

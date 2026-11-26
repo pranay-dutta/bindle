@@ -95,8 +95,8 @@ const NonDiscountedProductsGrid = () => {
           position="sticky"
           justifyContent="space-around"
           bgGradient="to-r"
-          gradientFrom="red.700/90"
-          gradientTo="red.50/50"
+          gradientFrom="red.emphasized/90"
+          gradientTo="red.subtle/50"
           rounded="md"
         >
           <Box color="whiteAlpha.900" fontSize="md">
@@ -213,7 +213,7 @@ const ChakraFloatingPanel = ({
             </FloatingPanel.Header>
             <FloatingPanel.Body>
               <Stack height="100%" justifyContent="space-between">
-                <Text fontSize="sm" color="gray.500" textAlign="center">
+                <Text fontSize="sm" color="fg.muted" textAlign="center">
                   <Span fontWeight="semibold">{productCount}</Span> product
                   {productCount !== 1 ? "s" : ""} selected
                 </Text>

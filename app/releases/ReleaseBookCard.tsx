@@ -55,7 +55,7 @@ const ReleaseBookCard = ({ book }: { book: ReleaseBook }) => {
               fontFamily="inherit"
               fontSize={{ base: "md", md: "lg" }}
               lineClamp={2}
-              _hover={{ color: "orange.600" }}
+              _hover={{ color: "orange.fg" }}
             >
               {toNormalCase(book.title)}
             </Heading>

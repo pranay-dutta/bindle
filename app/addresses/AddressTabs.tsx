@@ -10,13 +10,13 @@ const AddressTabs = ({ defaultValue }: AddressTabsProps) => {
   return (
     <Tabs.Root defaultValue={defaultValue} size="lg" colorPalette="orange">
       <Tabs.List>
-        <Tabs.Trigger value="addresses" asChild color="orange.700">
+        <Tabs.Trigger value="addresses" asChild color="orange.fg">
           <Link href={ROUTES.addresses}>Addresses</Link>
         </Tabs.Trigger>
-        <Tabs.Trigger value="new" asChild color="orange.700">
+        <Tabs.Trigger value="new" asChild color="orange.fg">
           <Link href={ROUTES.newAddress}>New Address</Link>
         </Tabs.Trigger>
-        <Tabs.Trigger value="edit" color="orange.700" disabled>
+        <Tabs.Trigger value="edit" color="orange.fg" disabled>
           Edit Address
         </Tabs.Trigger>
       </Tabs.List>

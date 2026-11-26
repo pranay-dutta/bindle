@@ -6,15 +6,15 @@ import { Box, Container, Grid, GridItem, Heading } from "@chakra-ui/react";
 const Loading = () => {
   return (
     <>
-      <Box bg="gray.100" pt={6} pb={4}>
+      <Box bg="bg.muted" pt={6} pb={4}>
         <Container maxW="10xl">
           <AdvertisementSkeleton />
         </Container>
       </Box>
 
-      <Box bg="gray.100">
+      <Box bg="bg.muted">
         <Container maxW="10xl">
-          <Box p={4} bg="white">
+          <Box p={4} bg="bg.panel">
             <Heading fontFamily="inherit" textAlign="center" my={4}>
               Young Adult Hardcover
             </Heading>
@@ -23,22 +23,22 @@ const Loading = () => {
         </Container>
       </Box>
 
-      <Box bg="gray.100" py={10}>
-        <Container maxW="10xl" maxHeight="min-content" bg="gray.100">
+      <Box bg="bg.muted" py={10}>
+        <Container maxW="10xl" maxHeight="min-content" bg="bg.muted">
           <Grid
             templateColumns={{ base: "1fr", md: "3fr 1fr" }}
             alignItems="start"
             gap={4}
           >
-            <GridItem minW={0} bg="white">
-              <Container maxW="5xl" p={0} bg="gray.100">
-                <Box mb={4} p={4} bg="white">
+            <GridItem minW={0} bg="bg.panel">
+              <Container maxW="5xl" p={0} bg="bg.muted">
+                <Box mb={4} p={4} bg="bg.panel">
                   <Heading fontFamily="inherit" textAlign="center" my={4}>
                     Children&apos;s Middle Grade Hardcover
                   </Heading>
                   <HorizontalSectionSkeleton />
                 </Box>
-                <Box p={4} bg="white">
+                <Box p={4} bg="bg.panel">
                   <Heading fontFamily="inherit" textAlign="center" my={4}>
                     Picture Books
                   </Heading>
@@ -47,7 +47,7 @@ const Loading = () => {
               </Container>
             </GridItem>
 
-            <GridItem minW={{ base: 300 }} bg="white" p={4}>
+            <GridItem minW={{ base: 300 }} bg="bg.panel" p={4}>
               <Heading fontFamily="inherit" textAlign="center" my={4}>
                 Series Books
               </Heading>

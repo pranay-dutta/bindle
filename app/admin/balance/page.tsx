@@ -11,13 +11,13 @@ const Balance = async () => {
   const items = [
     {
       id: 1,
-      color: `${colorPalette}.500`,
+      color: `${colorPalette}.solid`,
       name: "Incoming",
       price: pendingBalanceAmount.toFixed(2),
     },
     {
       id: 2,
-      color: `${colorPalette}.300`,
+      color: `${colorPalette}.emphasized`,
       name: "Available",
       price: balanceAmount.toFixed(2),
     },
@@ -26,7 +26,7 @@ const Balance = async () => {
   return (
     <Container>
       <Heading my={5}>Balance</Heading>
-      <Heading color={colorPalette} size="md" mb={2}>
+      <Heading color={`${colorPalette}.fg`} size="md" mb={2}>
         {(balanceAmount + pendingBalanceAmount).toFixed(2) + " USD"}
       </Heading>
       <Progress.Root

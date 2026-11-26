@@ -19,7 +19,7 @@ const VerticalBookSliderClient = ({ books }: { books: Book[] }) => {
       mousewheel={true}
       freeMode={true}
       slidesPerView="auto"
-      style={{ height: "752px" }}
+      style={{ height: "790px" }}
     >
       {books.map((book) => (
         <SwiperSlide key={book.id} style={{ maxHeight: "fit-content" }}>
@@ -43,7 +43,7 @@ const HorizontalCard = ({ book }: { book: Book }) => {
           <Box fontWeight={600} lineClamp={1}>
             {toNormalCase(book.title)}
           </Box>
-          <Box fontSize="sm" color="gray.500">
+          <Box fontSize="sm" color="fg.muted">
             {book.author}
           </Box>
           <AddToCartButton book={book} />

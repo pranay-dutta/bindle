@@ -60,7 +60,7 @@ const Item = ({ book, ...other }: CartItem & { book: Book }) => {
             <Text fontSize="md" fontWeight="medium" fontFamily="inherit">
               {toNormalCase(book.title)}
             </Text>
-            <Text fontSize="small" color="gray.500">
+            <Text fontSize="small" color="fg.muted">
               {book.author}
             </Text>
           </Box>
@@ -92,7 +92,7 @@ const MyShoppingCart = async ({
   return (
     <Box>
       <Heading fontFamily="inherit" my={6}>
-        My Shopping <Span color="orange.500"> Cart</Span>
+        My Shopping <Span color="orange.fg"> Cart</Span>
       </Heading>
 
       <ChakraScrollArea
@@ -102,9 +102,9 @@ const MyShoppingCart = async ({
         gap={6}
         p={6}
         border="1px solid"
-        borderColor="orange.100"
+        borderColor="orange.subtle"
         transition="all 0.2s ease-in-out"
-        _hover={{ bg: "orange.50/20" }}
+        _hover={{ bg: "orange.subtle/20" }}
       >
         {items.map((item) => (
           <Fragment key={item.id}>
@@ -130,7 +130,7 @@ const MyOrder = async ({ items }: { items: (CartItem & { book: Book })[] }) => {
   return (
     <Box height="full">
       <Heading fontFamily="inherit" my={6}>
-        My <Span color="orange.500">Order</Span>
+        My <Span color="orange.fg">Order</Span>
       </Heading>
 
       <VStack
@@ -138,9 +138,9 @@ const MyOrder = async ({ items }: { items: (CartItem & { book: Book })[] }) => {
         gap={2}
         p={6}
         border="1px solid"
-        borderColor="orange.100"
+        borderColor="orange.subtle"
         transition="all 0.2s ease-in-out"
-        _hover={{ bg: "orange.50/20" }}
+        _hover={{ bg: "orange.subtle/20" }}
       >
         {/* Order items name and price */}
         <ChakraScrollArea
@@ -152,11 +152,11 @@ const MyOrder = async ({ items }: { items: (CartItem & { book: Book })[] }) => {
         >
           {items.map((item) => (
             <HStack key={item.id} justifyContent="space-between" width="full">
-              <Text color="gray.700" fontSize="sm">
-                {item.quantity} <Span color="orange.500">x</Span>{" "}
+              <Text color="fg" fontSize="sm">
+                {item.quantity} <Span color="orange.fg">x</Span>{" "}
                 {toNormalCase(item.book.title)}
               </Text>
-              <Text color="orange.500" fontWeight="bold">
+              <Text color="orange.fg" fontWeight="bold">
                 {formatPrice(
                   getDiscountedPrice(item.book.price, item.book.discount) *
                     item.quantity,
@@ -173,7 +173,7 @@ const MyOrder = async ({ items }: { items: (CartItem & { book: Book })[] }) => {
             width="full"
             justifyContent="space-between"
           >
-            <Span color="gray.700">Total </Span>
+            <Span color="fg">Total </Span>
             {formatPrice(total)}
           </Text>
         </ChakraScrollArea>

@@ -66,7 +66,7 @@ const PaymentIntentTable = () => {
           {data.map((item) => (
             <Table.Row key={item.id}>
               <Table.Cell>
-                <Text lineClamp={1} width="12ch" fontSize="xs" color="gray.700">
+                <Text lineClamp={1} width="12ch" fontSize="xs" color="fg">
                   {item.id}
                 </Text>
               </Table.Cell>

@@ -10,6 +10,7 @@ import { GoTag } from "react-icons/go";
 import BindleLogo from "../brand/BindleLogo";
 import SearchInput from "../searchinput/SearchInput";
 import UserPopover from "../userpopover/UserPopover";
+import { ColorModeButton } from "../ui/color-mode";
 import { AUTH_ROUTES, ROUTES } from "@/constants";
 
 const navOptions = [
@@ -50,7 +51,7 @@ const Navbar = () => {
           <Link key={option.label} href={option.link}>
             <Box mx={{ base: 1, md: 2 }} cursor="pointer">
               <Flex
-                _hover={{ color: "orange.600", bg: "bg.subtle" }}
+                _hover={{ color: "orange.fg", bg: "bg.subtle" }}
                 color="fg.muted"
                 alignItems="center"
                 justifyContent="center"
@@ -78,6 +79,7 @@ const Navbar = () => {
         <Box w="100%" maxW={{ base: "280px", md: "400px" }}>
           <SearchInput />
         </Box>
+        <ColorModeButton />
         <UserPopover />
       </Flex>
     </Flex>
