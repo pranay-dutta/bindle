@@ -3,6 +3,8 @@ import { Box, Container, EmptyState, Heading, Text } from "@chakra-ui/react";
 import { RECENT_RELEASE_WINDOW_DAYS, RELEASE_PAGE_SIZE } from "@/constants";
 import ReleasesGrid from "./ReleasesGrid";
 
+export const dynamic = "force-dynamic";
+
 const ReleasesPage = async () => {
   const recentDate = new Date();
   recentDate.setDate(recentDate.getDate() - RECENT_RELEASE_WINDOW_DAYS);

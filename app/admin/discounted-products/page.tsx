@@ -4,6 +4,8 @@ import { Container, HStack, ScrollArea } from "@chakra-ui/react";
 import DiscountedProduct from "./DiscountedProduct";
 import NonDiscountedProductsGrid from "./NonDiscountedProductGrid";
 
+export const dynamic = "force-dynamic";
+
 const DiscountedProducts = async () => {
   const discountedProducts = await prisma.book.findMany({
     where: {

@@ -20,6 +20,8 @@ import { stripe } from "@/lib/stripe";
 import { FiArrowUpRight } from "react-icons/fi";
 import { ROUTES } from "@/constants";
 
+export const dynamic = "force-dynamic";
+
 const DashboardPage = async () => {
   const orderCount = await prisma.order.count();
   const userCount = await prisma.user.count();

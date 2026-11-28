@@ -2,6 +2,8 @@ import { stripe } from "@/lib/stripe";
 import { Container, Heading, Progress, Span, Table } from "@chakra-ui/react";
 import PaymentIntentTable from "./PaymentIntentTable";
 
+export const dynamic = "force-dynamic";
+
 const Balance = async () => {
   const balance = await stripe.balance.retrieve();
   const balanceAmount = balance.available[0]?.amount / 100 || 0;

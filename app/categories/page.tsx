@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma";
 import { Box, Container, Heading, Text } from "@chakra-ui/react";
 import { CategoryPills } from "./CategoryPill";
 
+export const dynamic = "force-dynamic";
+
 const Categories = async () => {
   //Order by the number of books in each category, descending
   const categories = await prisma.nytBookList.findMany({

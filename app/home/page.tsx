@@ -3,6 +3,8 @@ import Advertisement from "@/components/advertisement/Advertisement";
 import HorizontalSection from "@/components/horizontalsection/HorizontalSection";
 import VerticalSection from "@/components/verticalsection/VerticalSection";
 
+export const dynamic = "force-dynamic";
+
 const HomePage = async () => {
   return (
     <>
