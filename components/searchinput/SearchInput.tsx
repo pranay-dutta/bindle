@@ -1,12 +1,11 @@
 "use client";
 
-import { Box, Button, Flex, Input, Spinner, Text } from "@chakra-ui/react";
-import { SubmitEvent, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import Image from "next/image";
-import { CiSearch } from "react-icons/ci";
+import { API_ROUTES } from "@/constants";
 import { toNormalCase } from "@/utils";
-import { API_ROUTES, ROUTES, bookPath } from "@/constants";
+import { Box, Flex, Input, InputGroup, Spinner, Text } from "@chakra-ui/react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { LuSearch } from "react-icons/lu";
 
 type SearchBook = {
   id: string;
@@ -16,7 +15,6 @@ type SearchBook = {
 };
 
 const SearchInput = () => {
-  const router = useRouter();
   const [query, setQuery] = useState("");
   const [books, setBooks] = useState<SearchBook[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -86,16 +84,6 @@ const SearchInput = () => {
     return () => document.removeEventListener("pointerdown", handlePointerDown);
   }, []);
 
-  const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const trimmedQuery = query.trim();
-
-    if (!trimmedQuery) return;
-
-    setIsOpen(false);
-    router.push(`${ROUTES.search}?q=${encodeURIComponent(trimmedQuery)}&page=1`);
-  };
-
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const nextQuery = event.target.value;
     const nextTrimmedQuery = nextQuery.trim();
@@ -115,8 +103,8 @@ const SearchInput = () => {
 
   return (
     <Box ref={searchRef} position="relative" w="100%" maxW="xl">
-      <form onSubmit={onSubmit}>
-        <Flex gap="2" w="100%">
+      <Flex gap="2" w="100%">
+        <InputGroup endElement={<LuSearch />}>
           <Input
             placeholder="Search book..."
             value={query}
@@ -132,17 +120,8 @@ const SearchInput = () => {
             aria-controls="book-search-suggestions"
             aria-expanded={isOpen}
           />
-          <Button
-            type="submit"
-            colorPalette="orange"
-            variant="subtle"
-            rounded="none"
-            aria-label="Search"
-          >
-            <CiSearch />
-          </Button>
-        </Flex>
-      </form>
+        </InputGroup>
+      </Flex>
 
       {isOpen && (
         <Box
@@ -175,10 +154,6 @@ const SearchInput = () => {
                 cursor="pointer"
                 role="option"
                 _hover={{ bg: "bg.emphasized" }}
-                onClick={() => {
-                  setIsOpen(false);
-                  router.push(bookPath(book.id));
-                }}
               >
                 <Flex gap={3} align="center">
                   <Box
