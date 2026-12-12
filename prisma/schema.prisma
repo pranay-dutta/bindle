@@ -92,22 +92,6 @@ model OrderItem {
   @@map("order_item")
 }
 
-model OpenLibBook {
-  title            String @id
-  author           String @db.VarChar(255)
-  amazonProductUrl String @db.VarChar(255)
-  bookImage        String @db.VarChar(255)
-  description      String
-  price            Int
-  primaryIsbn10    String @db.VarChar(255)
-  primaryIsbn13    String @db.VarChar(255)
-  workId           String @unique
-
-  @@map("open_lib_book")
-}
-
-// nyt metadata layer
-
 model NytBook {
   id          String      @id @default(cuid())
   bookId      String      @unique
