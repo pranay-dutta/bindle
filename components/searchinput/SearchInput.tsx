@@ -1,9 +1,10 @@
 "use client";
 
-import { API_ROUTES } from "@/constants";
+import { API_ROUTES, bookPath } from "@/constants";
 import { toNormalCase } from "@/utils";
 import { Box, Flex, Input, InputGroup, Spinner, Text } from "@chakra-ui/react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { LuSearch } from "react-icons/lu";
 
@@ -15,6 +16,7 @@ type SearchBook = {
 };
 
 const SearchInput = () => {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [books, setBooks] = useState<SearchBook[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -154,6 +156,10 @@ const SearchInput = () => {
                 cursor="pointer"
                 role="option"
                 _hover={{ bg: "bg.emphasized" }}
+                onClick={() => {
+                  setIsOpen(false);
+                  router.push(bookPath(book.id));
+                }}
               >
                 <Flex gap={3} align="center">
                   <Box
