@@ -5,10 +5,10 @@ import { authClient } from "@/lib/betterauth/auth-client";
 import { useRouter } from "next/navigation";
 import { ROUTES } from "@/constants";
 
-export default function LogoutButton() {
+export default function SignOutButton() {
   const router = useRouter();
 
-  const handleLogout = async () => {
+  const signOut = async () => {
     await authClient.signOut({
       fetchOptions: {
         onSuccess: () => {
@@ -17,9 +17,8 @@ export default function LogoutButton() {
       },
     });
   };
-
   return (
-    <Button type="button" onClick={handleLogout} variant="outline">
+    <Button onClick={signOut} type="button" variant="outline">
       Logout
     </Button>
   );

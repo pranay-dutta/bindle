@@ -4,7 +4,7 @@ import { Button } from "@chakra-ui/react";
 import { FcGoogle } from "react-icons/fc";
 import { authClient } from "@/lib/betterauth/auth-client";
 
-export default function GoogleSignInButton() {
+export default function SignInButton() {
   const signIn = async () => {
     await authClient.signIn.social({ provider: "google", callbackURL: "/" });
   };

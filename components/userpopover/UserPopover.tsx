@@ -13,7 +13,7 @@ import {
 import Link from "next/link";
 import { GoContainer } from "react-icons/go";
 import { PiAddressBookLight } from "react-icons/pi";
-import GoogleSignOutButton from "../auth/SignOut";
+import SignOutButton from "../auth/SignOutButton";
 import UserIcon from "../usericon/UserIcon";
 import { BsCart2 } from "react-icons/bs";
 import { ROUTES } from "@/constants";
@@ -39,7 +39,7 @@ const UserPopover = () => {
                 <YourAddress />
               </Flex>
               <Box my={3} borderTop="1px solid" borderTopColor="border.muted" />
-              <GoogleSignOutButton />
+              <SignOutButton />
             </Popover.Body>
           </Popover.Content>
         </Popover.Positioner>
