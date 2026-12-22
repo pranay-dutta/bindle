@@ -1,32 +1,32 @@
-import { ROUTES } from '@/constants';
-import { prisma } from '@/lib/prisma';
-import { stripe } from '@/lib/stripe';
-import { Box, Container, Heading, SimpleGrid, Stack, Text } from '@chakra-ui/react';
-import { BiSolidDiscount } from 'react-icons/bi';
-import { FaUsers } from 'react-icons/fa';
-import { FaBoxesStacked } from 'react-icons/fa6';
-import { MdOutlineProductionQuantityLimits } from 'react-icons/md';
-import { TbMoneybag } from 'react-icons/tb';
-import DashboardOption from './DashboardOption';
+import { ROUTES } from "@/constants"
+import { prisma } from "@/lib/prisma"
+import { stripe } from "@/lib/stripe"
+import { Box, Container, Heading, SimpleGrid, Stack, Text } from "@chakra-ui/react"
+import { BiSolidDiscount } from "react-icons/bi"
+import { FaUsers } from "react-icons/fa"
+import { FaBoxesStacked } from "react-icons/fa6"
+import { MdOutlineProductionQuantityLimits } from "react-icons/md"
+import { TbMoneybag } from "react-icons/tb"
+import DashboardOption from "./DashboardOption"
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic"
 
 const DashboardPage = async () => {
-  const orderCount = await prisma.order.count();
-  const userCount = await prisma.user.count();
-  const productCount = await prisma.book.count();
+  const orderCount = await prisma.order.count()
+  const userCount = await prisma.user.count()
+  const productCount = await prisma.book.count()
   const discountedProductCount = await prisma.book.count({
     where: { discount: { gt: 0 } },
-  });
+  })
 
-  const balance = await stripe.balance.retrieve();
-  const balanceAmount = balance.available[0]?.amount / 100 || 0;
+  const balance = await stripe.balance.retrieve()
+  const balanceAmount = balance.available[0]?.amount / 100 || 0
 
   return (
     <Box minH="calc(100vh - 128px)" py={{ base: 6, md: 10 }}>
       <Container maxW="7xl">
         <Stack gap={4} my={4} mb={{ base: 8, md: 10 }}>
-          <Heading textAlign="center" fontFamily="inherit" fontSize={{ base: '3xl', md: '4xl' }}>
+          <Heading textAlign="center" fontFamily="inherit" fontSize={{ base: "3xl", md: "4xl" }}>
             Admin Dashboard
           </Heading>
           <Text textAlign="center" color="fg.muted">
@@ -76,7 +76,7 @@ const DashboardPage = async () => {
         </SimpleGrid>
       </Container>
     </Box>
-  );
-};
+  )
+}
 
-export default DashboardPage;
+export default DashboardPage
