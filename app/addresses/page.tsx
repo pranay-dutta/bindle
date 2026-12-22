@@ -2,11 +2,9 @@ import { Box, Container, Flex } from "@chakra-ui/react";
 import AddressTabs from "./AddressTabs";
 import AddressCard from "./AddressCard";
 import { getAllAddresses } from "@/lib/address";
-import { requireSession } from "@/lib/betterauth/server";
 
 const AddressPage = async () => {
-  const { user } = await requireSession();
-  const addresses = await getAllAddresses(user.id);
+  const addresses = await getAllAddresses();
 
   return (
     <Container>

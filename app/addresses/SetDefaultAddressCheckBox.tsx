@@ -1,6 +1,5 @@
 "use client";
-import { handleSetDefault } from "@/lib/address";
-import { authClient } from "@/lib/betterauth/auth-client";
+import { handleSetDefaultAddress } from "@/lib/address";
 import { Checkbox } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
 
@@ -10,11 +9,10 @@ interface Props {
 }
 
 const SetDefaultAddressCheckBox = ({ id, checked }: Props) => {
-  const { data } = authClient.useSession();
   const router = useRouter();
 
-  const handleClick = () => {
-    handleSetDefault(id, data?.user.id);
+  const handleClick = async () => {
+    await handleSetDefaultAddress(id);
     router.refresh();
   };
   return (

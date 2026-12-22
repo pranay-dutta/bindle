@@ -1,86 +1,98 @@
 "use server";
 
 import { prisma } from "../prisma";
+import { requireSession } from "../betterauth/server";
+import {
+  addressInputSchema,
+  type AddressInputData,
+} from "../../zod/adressformSchema";
 
-export type FormData = {
-  id: string;
-  fullName: string;
-  mobileNumber: string;
-  addressLine1: string;
-  addressLine2: string | null;
-  city: string;
-  state: string;
-  postalCode: string;
-  country: string;
-  isDefault: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-  userId: string;
+/**
+ * Marks an address as the user's default and clears the flag on every other
+ * address they own. Ownership is derived from the session, so callers only
+ * pass the id.
+ */
+const handleSetDefaultAddress = async (id: string) => {
+  const { user } = await requireSession();
+
+  const address = await prisma.address.findFirst({
+    where: { id, userId: user.id },
+    select: { id: true },
+  });
+  if (!address) return;
+
+  await prisma.$transaction([
+    prisma.address.updateMany({
+      where: { userId: user.id },
+      data: { isDefault: false },
+    }),
+    prisma.address.update({
+      where: { id },
+      data: { isDefault: true },
+    }),
+  ]);
 };
 
-const handleSetDefault = async (id: string, userId?: string) => {
-  if (!userId) return;
+const createAddress = async (input: AddressInputData) => {
+  const { user } = await requireSession();
+  const data = addressInputSchema.parse(input);
 
-  await prisma.address.updateMany({
-    where: { userId },
-    data: { isDefault: false },
-  });
-  await prisma.address.update({
-    where: { id },
-    data: { isDefault: true },
-  });
-};
-
-const createAddress = async (data: FormData, userId: string) => {
   await prisma.address.create({
-    data: {
-      fullName: data.fullName,
-      userId: userId,
-      mobileNumber: data.mobileNumber,
-      addressLine1: data.addressLine1,
-      addressLine2: data.addressLine2,
-      city: data.city,
-      state: data.state,
-      postalCode: data.postalCode,
-      country: data.country,
-    },
-  });
-};
-const updateAddress = async (data: FormData, id: string) => {
-  await prisma.address.update({
-    where: { id },
-    data: {
-      fullName: data.fullName,
-      mobileNumber: data.mobileNumber,
-      addressLine1: data.addressLine1,
-      addressLine2: data.addressLine2,
-      city: data.city,
-      state: data.state,
-      postalCode: data.postalCode,
-      country: data.country,
-    },
-  });
-};
-const deleteAddress = async (id: string) => {
-  await prisma.address.delete({
-    where: { id },
-  });
-};
-const getAddressById = async (id: string) => {
-  return await prisma.address.findUnique({
-    where: { id },
+    data: { ...data, userId: user.id },
   });
 };
 
-const getAllAddresses = async (userId: string) => {
+const updateAddress = async (id: string, input: AddressInputData) => {
+  const { user } = await requireSession();
+  const data = addressInputSchema.parse(input);
+
+  const { count } = await prisma.address.updateMany({
+    where: { id, userId: user.id },
+    data,
+  });
+  if (count === 0) throw new Error("Address not found");
+};
+
+const deleteAddress = async (id: string) => {
+  const { user } = await requireSession();
+
+  const { count } = await prisma.address.deleteMany({
+    where: { id, userId: user.id },
+  });
+  if (count === 0) throw new Error("Address not found");
+};
+
+/** Loads one of the current user's addresses, flattened for the edit form. */
+const getAddressById = async (id: string) => {
+  const { user } = await requireSession();
+
+  return await prisma.address.findFirst({
+    where: { id, userId: user.id },
+    select: {
+      id: true,
+      fullName: true,
+      mobileNumber: true,
+      addressLine1: true,
+      addressLine2: true,
+      city: true,
+      state: true,
+      postalCode: true,
+      country: true,
+    },
+  });
+};
+
+const getAllAddresses = async () => {
+  const { user } = await requireSession();
+
   return await prisma.address.findMany({
-    where: { userId },
+    where: { userId: user.id },
     orderBy: { createdAt: "desc" },
   });
 };
 
 export {
-  handleSetDefault,
+  handleSetDefaultAddress,
   createAddress,
   updateAddress,
   getAddressById,

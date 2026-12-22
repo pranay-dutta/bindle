@@ -1,34 +1,51 @@
 "use client";
-import { useForm } from "react-hook-form";
-import { Button, Input, Stack } from "@chakra-ui/react";
-import { createAddress, FormData, updateAddress } from "@/lib/address";
-import { useRouter } from "next/navigation";
 import { ROUTES } from "@/constants";
+import { createAddress, updateAddress } from "@/lib/address";
+import {
+  addressInputSchema,
+  type AddressForEdit,
+  type AddressInputData,
+} from "@/zod/adressformSchema";
+import { Button, Field, Input, Stack } from "@chakra-ui/react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 
 interface Props {
-  placeholderData?: FormData;
-  userId: string;
+  address?: AddressForEdit;
 }
 
-const AddressForm = ({ placeholderData, userId }: Props) => {
-  const { register, handleSubmit } = useForm<FormData>();
-  const router = useRouter();
-  const {
-    fullName,
-    mobileNumber,
-    addressLine1,
-    addressLine2,
-    city,
-    state,
-    postalCode,
-    country,
-  } = placeholderData || {};
+const addressInputFields: {
+  name: keyof AddressInputData;
+  placeholder: string;
+}[] = [
+  { name: "fullName", placeholder: "Full Name" },
+  { name: "mobileNumber", placeholder: "Mobile Number" },
+  { name: "addressLine1", placeholder: "Address Line 1" },
+  { name: "addressLine2", placeholder: "Address Line 2" },
+  { name: "city", placeholder: "City" },
+  { name: "state", placeholder: "State" },
+  { name: "postalCode", placeholder: "Postal Code" },
+  { name: "country", placeholder: "Country" },
+];
 
-  const onSubmit = async (data: FormData) => {
-    if (placeholderData) {
-      await updateAddress(data, placeholderData.id);
+const AddressForm = ({ address }: Props) => {
+  // Initialize the form with react-hook-form and zod validation
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<AddressInputData>({
+    defaultValues: address,
+    resolver: zodResolver(addressInputSchema),
+  });
+  const router = useRouter();
+
+  const onSubmit = async (data: AddressInputData) => {
+    if (address) {
+      await updateAddress(address.id, data);
     } else {
-      await createAddress(data, userId);
+      await createAddress(data);
     }
     router.push(ROUTES.addresses);
   };
@@ -36,42 +53,12 @@ const AddressForm = ({ placeholderData, userId }: Props) => {
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <Stack gap={2} my={4}>
-        <Input
-          {...register("fullName")}
-          placeholder="Full Name"
-          defaultValue={fullName}
-        />
-        <Input
-          {...register("mobileNumber")}
-          placeholder="Mobile Number"
-          defaultValue={mobileNumber}
-        />
-        <Input
-          {...register("addressLine1")}
-          placeholder="Address Line 1"
-          defaultValue={addressLine1}
-        />
-        <Input
-          {...register("addressLine2")}
-          placeholder="Address Line 2"
-          defaultValue={addressLine2 as string}
-        />
-        <Input {...register("city")} placeholder="City" defaultValue={city} />
-        <Input
-          {...register("state")}
-          placeholder="State"
-          defaultValue={state}
-        />
-        <Input
-          {...register("postalCode")}
-          placeholder="Postal Code"
-          defaultValue={postalCode}
-        />
-        <Input
-          {...register("country")}
-          placeholder="Country"
-          defaultValue={country}
-        />
+        {addressInputFields.map(({ name, placeholder }) => (
+          <Field.Root key={name} invalid={!!errors[name]}>
+            <Input {...register(name)} placeholder={placeholder} />
+            <Field.ErrorText>{errors[name]?.message}</Field.ErrorText>
+          </Field.Root>
+        ))}
         <Button colorPalette="orange" variant="surface" type="submit">
           Submit
         </Button>
