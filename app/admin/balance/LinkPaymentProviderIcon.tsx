@@ -1,13 +1,9 @@
-import { Box } from "@chakra-ui/react";
+import { Box } from "@chakra-ui/react"
 
+/** Custom made link icon */
 const LinkPaymentProviderIcon = () => {
   return (
-    <Box
-      as="span"
-      display="inline-flex"
-      verticalAlign="middle"
-      aria-hidden="true"
-    >
+    <Box as="span" display="inline-flex" verticalAlign="middle" aria-hidden="true">
       <svg
         width="16"
         height="16"
@@ -28,7 +24,7 @@ const LinkPaymentProviderIcon = () => {
         />
       </svg>
     </Box>
-  );
-};
+  )
+}
 
-export default LinkPaymentProviderIcon;
+export default LinkPaymentProviderIcon

@@ -1,29 +1,30 @@
-import { stripe } from "@/lib/stripe";
-import { Container, Heading, Progress, Span, Table } from "@chakra-ui/react";
-import PaymentIntentTable from "./PaymentIntentTable";
+import { stripe } from "@/lib/stripe"
+import { Container, Heading, Progress, Span, Table } from "@chakra-ui/react"
+import PaymentIntentTable from "./PaymentIntentTable"
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-dynamic"
 
-const Balance = async () => {
-  const balance = await stripe.balance.retrieve();
-  const balanceAmount = balance.available[0]?.amount / 100 || 0;
-  const pendingBalanceAmount = balance.pending[0]?.amount / 100 || 0;
-  const colorPalette = "purple";
+/** This page displays balance and transaction history. */
+const BalancePage = async () => {
+  const balance = await stripe.balance.retrieve()
+  const balanceAmount = balance.available[0]?.amount / 100 || 0
+  const pendingBalanceAmount = balance.pending[0]?.amount / 100 || 0
+  const colorPalette = "purple"
 
   const items = [
     {
       id: 1,
-      color: `${colorPalette}.solid`,
       name: "Incoming",
+      color: `${colorPalette}.solid`,
       price: pendingBalanceAmount.toFixed(2),
     },
     {
       id: 2,
-      color: `${colorPalette}.emphasized`,
       name: "Available",
+      color: `${colorPalette}.emphasized`,
       price: balanceAmount.toFixed(2),
     },
-  ];
+  ]
 
   return (
     <Container>
@@ -41,14 +42,11 @@ const Balance = async () => {
           <Progress.Range />
         </Progress.Track>
       </Progress.Root>
-
       {/* Balance and incoming balance indicators */}
       <Table.Root size="sm" my={5}>
         <Table.Header>
           <Table.Row>
-            <Table.ColumnHeader textAlign="left">
-              Payment Type
-            </Table.ColumnHeader>
+            <Table.ColumnHeader textAlign="left">Payment Type</Table.ColumnHeader>
             <Table.ColumnHeader textAlign="end">Amount</Table.ColumnHeader>
           </Table.Row>
         </Table.Header>
@@ -73,10 +71,11 @@ const Balance = async () => {
           ))}
         </Table.Body>
       </Table.Root>
+      {/* Transacton history table */}
       <Heading mt={5}>Transaction History</Heading>
       <PaymentIntentTable />
     </Container>
-  );
-};
+  )
+}
 
-export default Balance;
+export default BalancePage

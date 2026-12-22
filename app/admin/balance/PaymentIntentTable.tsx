@@ -1,26 +1,29 @@
-"use client";
+"use client"
 
-import { Badge, Box, Stack, Table, Text } from "@chakra-ui/react";
-import { useState } from "react";
-import { FaCreditCard } from "react-icons/fa";
-import PaymentIntentPagination from "./PaymentIntentPagination";
-import usePaymentIntent from "./usePaymentIntent";
-import LinkPaymentProviderIcon from "./LinkPaymentProviderIcon";
-import { CURRENCY_SYMBOLS } from "@/constants";
+import { CURRENCY_SYMBOLS } from "@/constants"
+import { Badge, Box, Stack, Table, Text } from "@chakra-ui/react"
+import { useState } from "react"
+import { FaCreditCard } from "react-icons/fa"
+import LinkPaymentProviderIcon from "./LinkPaymentProviderIcon"
+import PaymentIntentPagination from "./PaymentIntentPagination"
+import usePaymentIntent from "./usePaymentIntent"
 
+/** Component to display a table of payment intents with pagination. */
 const PaymentIntentTable = () => {
-  const [page, setPage] = useState(1);
-  const [cursors, setCursors] = useState<string[]>([]);
+  const [page, setPage] = useState(1)
+  const [cursors, setCursors] = useState<string[]>([])
 
-  const pageSize = 8;
-  const starting_after = cursors[page - 1];
+  const pageSize = 8
+  const starting_after = cursors[page - 1]
 
-  const { data, hasMore } = usePaymentIntent(pageSize, starting_after);
+  /** Fetches payment intents from the server and updates the state with the retrieved data. */
+  const { data, hasMore } = usePaymentIntent(pageSize, starting_after)
 
+  /** Formats a timestamp into a readable date string. */
   const getFormattedDate = (timestamp: number) => {
-    const date = new Date(timestamp * 1000);
-    return date.toLocaleDateString("en-GB");
-  };
+    const date = new Date(timestamp * 1000)
+    return date.toLocaleDateString("en-GB")
+  }
 
   const statusToColorMap: Record<string, string> = {
     succeeded: "green",
@@ -30,25 +33,27 @@ const PaymentIntentTable = () => {
     requires_payment_method: "red",
     requires_capture: "yellow",
     requires_confirmation: "yellow",
-  };
+  }
 
+  /** Returns the color associated with a given payment intent status. */
   const getStatusColor = (status: string) => {
-    return statusToColorMap[status] || "gray";
-  };
+    return statusToColorMap[status] || "gray"
+  }
 
+  /** Handles page change for pagination. */
   const onPageChange = (direction: "prev" | "next") => {
     if (direction === "prev" && page > 1) {
-      setPage(page - 1);
+      setPage(page - 1)
     } else if (direction === "next" && hasMore) {
       setCursors((prev) => {
-        const next = [...prev];
-        next[page] = data[data.length - 1].id;
-        return next;
-      });
+        const next = [...prev]
+        next[page] = data[data.length - 1].id
+        return next
+      })
 
-      setPage(page + 1);
+      setPage(page + 1)
     }
-  };
+  }
 
   return (
     <Stack>
@@ -97,20 +102,15 @@ const PaymentIntentTable = () => {
                   </Box>
                 )}
               </Table.Cell>
-              <Table.Cell textAlign="end">
-                {getFormattedDate(item.created)}
-              </Table.Cell>
+              <Table.Cell textAlign="end">{getFormattedDate(item.created)}</Table.Cell>
             </Table.Row>
           ))}
         </Table.Body>
       </Table.Root>
-      <PaymentIntentPagination
-        page={page}
-        hasMore={hasMore}
-        onPageChange={onPageChange}
-      />
+      {/* Pagination controls */}
+      <PaymentIntentPagination page={page} hasMore={hasMore} onPageChange={onPageChange} />
     </Stack>
-  );
-};
+  )
+}
 
-export default PaymentIntentTable;
+export default PaymentIntentTable
