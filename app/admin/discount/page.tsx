@@ -1,32 +1,24 @@
-import { prisma } from "@/lib/prisma";
-import { Container, HStack, ScrollArea } from "@chakra-ui/react";
+import { prisma } from "@/lib/prisma"
+import { Container, HStack, ScrollArea } from "@chakra-ui/react"
+import DiscountedProduct from "./DiscountedProduct"
+import NonDiscountedProductsGrid from "./NonDiscountedProductGrid"
 
-import DiscountedProduct from "./DiscountedProduct";
-import NonDiscountedProductsGrid from "./NonDiscountedProductGrid";
+// use force-dynamic to ensure that latest data is fetched from the database on every request
+export const dynamic = "force-dynamic"
 
-export const dynamic = "force-dynamic";
-
-const DiscountedProducts = async () => {
-  const discountedProducts = await prisma.book.findMany({
-    where: {
-      discount: {
-        gt: 0,
-      },
-    },
-  });
+/** This page displays discounted and non-discounted products. */
+const DiscountPage = async () => {
+  const discountedProducts = await prisma.book.findMany({ where: { discount: { gt: 0 } } })
 
   return (
     <Container mt={10} alignItems="center">
-      {/* Display discounted products */}
       <HStack gap={10} height="70dvh" align="flex-start" flexWrap="wrap">
         <ScrollArea.Root maxW="xl" size="sm">
           <ScrollArea.Viewport>
             <ScrollArea.Content spaceY="4" textStyle="sm">
+              {/* Show discounted products */}
               {discountedProducts.map((discountedProduct) => (
-                <DiscountedProduct
-                  key={discountedProduct.id}
-                  book={discountedProduct}
-                />
+                <DiscountedProduct key={discountedProduct.id} book={discountedProduct} />
               ))}
             </ScrollArea.Content>
           </ScrollArea.Viewport>
@@ -36,10 +28,10 @@ const DiscountedProducts = async () => {
           <ScrollArea.Corner />
         </ScrollArea.Root>
 
-        {/* Products */}
         <ScrollArea.Root maxW="xl" size="sm">
           <ScrollArea.Viewport>
             <ScrollArea.Content textStyle="sm">
+              {/* Show non discounted products */}
               <NonDiscountedProductsGrid />
             </ScrollArea.Content>
           </ScrollArea.Viewport>
@@ -50,7 +42,7 @@ const DiscountedProducts = async () => {
         </ScrollArea.Root>
       </HStack>
     </Container>
-  );
-};
+  )
+}
 
-export default DiscountedProducts;
+export default DiscountPage

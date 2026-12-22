@@ -1,40 +1,37 @@
-"use client";
+"use client"
 
-import { toNormalCase } from "@/utils";
-import { HStack, Stack, DataList, Button, Box } from "@chakra-ui/react";
-import axios from "axios";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { API_ROUTES } from "@/constants";
-import { Book } from "@/generated/prisma/client";
-import { formatPrice, getDiscountedPrice } from "@/utils/price";
+import { API_ROUTES } from "@/constants"
+import { Book } from "@/generated/prisma/client"
+import { toNormalCase } from "@/utils"
+import { formatPrice, getDiscountedPrice } from "@/utils/price"
+import { Box, Button, DataList, HStack, Stack } from "@chakra-ui/react"
+import axios from "axios"
+import Image from "next/image"
+import { useRouter } from "next/navigation"
 
-interface Props {
-  book: Book;
-}
-
-const DiscountedProduct = ({ book }: Props) => {
-  const router = useRouter();
-  const discountedPrice = getDiscountedPrice(book.price, book.discount);
+/**This component shows discounted products */
+const DiscountedProduct = ({ book }: { book: Book }) => {
+  const router = useRouter()
+  const discountedPrice = getDiscountedPrice(book.price, book.discount)
 
   const stats = [
     { label: "Title", value: toNormalCase(book.title) },
     { label: "Price", value: formatPrice(book.price) },
     { label: "Discount", value: `${book.discount} %` },
     { label: "Discounted Price", value: formatPrice(discountedPrice) },
-  ];
+  ]
 
   // removes the discounted product from discount table
   const handleRevokeItem = async () => {
     try {
       await axios.post(API_ROUTES.admin.discountedProducts, {
         bookId: book.id,
-      });
-      router.refresh();
+      })
+      router.refresh()
     } catch (error) {
-      console.error("Failed to revoke item", error);
+      console.error("Failed to revoke item", error)
     }
-  };
+  }
 
   return (
     <HStack gap={4}>
@@ -64,11 +61,11 @@ const DiscountedProduct = ({ book }: Props) => {
           borderRadius="none"
           onClick={handleRevokeItem}
         >
-          Revoke Item
+          Revoke discount
         </Button>
       </Stack>
     </HStack>
-  );
-};
+  )
+}
 
-export default DiscountedProduct;
+export default DiscountedProduct

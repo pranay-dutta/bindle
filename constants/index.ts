@@ -24,7 +24,7 @@ export const ROUTES = {
   admin: {
     root: "/admin",
     balance: "/admin/balance",
-    discountedProducts: "/admin/discounted-products",
+    discountedProducts: "/admin/discount",
     orders: "/admin/orders",
     products: "/admin/products",
     users: "/admin/users",
