@@ -1,114 +1,82 @@
-"use client";
+"use client"
 
-import { Book, OrderItem } from "@/interfaces";
-import { Grid, HStack, Presence, ScrollArea, Table } from "@chakra-ui/react";
-import { Fragment, useState } from "react";
-import OrderCard from "./OrderCard";
-import type { BoxProps } from "@chakra-ui/react";
-import {
-  usePathname,
-  useRouter,
-  useSearchParams,
-} from "next/dist/client/components/navigation";
-import { BiDownArrowAlt } from "react-icons/bi";
-import { DATE_LOCALE } from "@/constants";
+import { DATE_LOCALE } from "@/constants"
+import { Grid, HStack, Presence, ScrollArea, Table } from "@chakra-ui/react"
+import { usePathname, useRouter, useSearchParams } from "next/dist/client/components/navigation"
+import { Fragment, useState } from "react"
+import { BiDownArrowAlt } from "react-icons/bi"
+import { OrdersTableProps, SortBy, SortField, SortOrder } from "."
+import OrderCard from "./OrderCard"
 
-interface Order {
-  orderItems: ({ book: Book } & OrderItem)[];
-  id: string;
-  createdAt: Date;
-  totalPrice: number;
-  userId: string;
-}
-interface Props extends BoxProps {
-  orders: Order[];
-}
+/** Table component to display orders in a table format with sorting and expandable order items */
+const OrdersTable = ({ orders, ...rest }: OrdersTableProps) => {
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
 
-type SortBy = "totalPrice" | "createdAt";
-interface Filter {
-  sort_by: SortBy;
-  value: "asc" | "desc";
-}
-const OrdersTable = ({ orders, ...rest }: Props) => {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const [filter, setFilter] = useState<Filter | null>(null);
+  /** Set a new sort option for the orders table */
+  const setSortParameter = (field: SortField) => {
+    const params = new URLSearchParams(searchParams.toString())
 
-  const handleFilterChange = (sortBy: SortBy) => {
-    const newFilter: Filter = {
-      sort_by: sortBy,
-      value: filter?.value === "asc" ? "desc" : "asc",
-    };
-    setFilter(newFilter);
+    const currentSort = params.get("sort_by")
+    const newOrder: SortOrder =
+      currentSort?.startsWith(field) && currentSort.endsWith(".asc") ? "desc" : "asc"
 
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("sort_by", newFilter.sort_by);
-    params.set("order", newFilter.value);
+    const newSort: SortBy = `${field}.${newOrder}`
 
-    router.push(`${pathname}?${params.toString()}`);
-  };
+    params.set("sort_by", newSort)
+    router.push(`${pathname}?${params.toString()}`)
+  }
 
-  const [openOrder, setOpenOrder] = useState<string | null>(null);
+  /** State to track which order is currently open to show its items */
+  const [openOrder, setOpenOrder] = useState<string | null>(null)
   const handleClick = (orderId: string) => {
-    setOpenOrder((prev) => (prev === orderId ? null : orderId));
-  };
+    setOpenOrder((prev) => (prev === orderId ? null : orderId))
+  }
+
+  const tableHeaders: { label: string; field: SortField }[] = [
+    { label: "Order Date", field: "createdAt" },
+    { label: "Order Value", field: "totalPrice" },
+  ]
 
   return (
     <ScrollArea.Root size="sm" height="2xl" pr="4" {...rest}>
       <ScrollArea.Viewport>
         <ScrollArea.Content>
-          <Table.Root
-            size={{ base: "sm", lg: "md" }}
-            tableLayout="fixed"
-            interactive
-            stickyHeader
-          >
+          <Table.Root size={{ base: "sm", lg: "md" }} tableLayout="fixed" interactive stickyHeader>
             <Table.Header>
               <Table.Row>
                 <Table.ColumnHeader>Order Id</Table.ColumnHeader>
-                <Table.ColumnHeader
-                  _hover={{ cursor: "pointer", color: "orange.fg" }}
-                  onClick={() => handleFilterChange("createdAt")}
-                >
-                  <HStack justifyContent="flex-start">
-                    Order Date
-                    {filter &&
-                      filter.sort_by === "createdAt" &&
-                      (filter.value === "asc" ? (
-                        <BiDownArrowAlt />
-                      ) : (
-                        <BiDownArrowAlt
-                          style={{ transform: "rotate(180deg)" }}
-                        />
-                      ))}
-                  </HStack>
-                </Table.ColumnHeader>
-                <Table.ColumnHeader>Order Time</Table.ColumnHeader>
-                <Table.ColumnHeader
-                  _hover={{ cursor: "pointer", color: "orange.fg" }}
-                  onClick={() => handleFilterChange("totalPrice")}
-                  textAlign="end"
-                >
-                  <HStack justifyContent="flex-end">
-                    Order Value
-                    {filter &&
-                      filter.sort_by === "totalPrice" &&
-                      (filter.value === "asc" ? (
-                        <BiDownArrowAlt />
-                      ) : (
-                        <BiDownArrowAlt
-                          style={{ transform: "rotate(180deg)" }}
-                        />
-                      ))}
-                  </HStack>
-                </Table.ColumnHeader>
+
+                {tableHeaders.map(({ label, field }) => {
+                  const currentSort = searchParams.get("sort_by")
+                  const isActive = currentSort?.startsWith(`${field}.`)
+                  const isAsc = currentSort?.endsWith(".asc")
+
+                  return (
+                    <Table.ColumnHeader
+                      key={field}
+                      _hover={{ cursor: "pointer", color: "orange.fg" }}
+                      onClick={() => setSortParameter(field)}
+                    >
+                      <HStack>
+                        {label}
+                        {isActive && (
+                          <BiDownArrowAlt
+                            style={{ transform: isAsc ? undefined : "rotate(180deg)" }}
+                          />
+                        )}
+                      </HStack>
+                    </Table.ColumnHeader>
+                  )
+                })}
+                <Table.ColumnHeader textAlign="end">Order Time</Table.ColumnHeader>
               </Table.Row>
             </Table.Header>
             <Table.Body>
               {orders.map((order) => {
-                const isOpen = openOrder === order.id;
-                const borderBottom = isOpen ? "none" : "";
+                const isOpen = openOrder === order.id
+                const borderBottom = isOpen ? "none" : ""
                 return (
                   <Fragment key={order.id}>
                     {/* Initial row of information about orders */}
@@ -119,30 +87,27 @@ const OrdersTable = ({ orders, ...rest }: Props) => {
                       bg={isOpen ? "bg.subtle" : ""}
                       className="group"
                     >
-                      <Table.Cell
-                        borderBottom={borderBottom}
-                        _groupHover={{ color: "orange.fg" }}
-                      >
+                      <Table.Cell borderBottom={borderBottom} _groupHover={{ color: "orange.fg" }}>
                         {order.id}
                       </Table.Cell>
-                      <Table.Cell
-                        borderBottom={borderBottom}
-                        _groupHover={{ color: "orange.fg" }}
-                      >
+                      <Table.Cell borderBottom={borderBottom} _groupHover={{ color: "orange.fg" }}>
                         {order.createdAt.toLocaleDateString(DATE_LOCALE)}
                       </Table.Cell>
                       <Table.Cell
+                        textAlign="left"
+                        fontWeight="bold"
                         borderBottom={borderBottom}
                         _groupHover={{ color: "orange.fg" }}
+                        color="orange.600"
                       >
-                        {order.createdAt.toLocaleTimeString(DATE_LOCALE)}
+                        ${order.totalPrice.toFixed(2)}
                       </Table.Cell>
                       <Table.Cell
                         textAlign="end"
                         borderBottom={borderBottom}
                         _groupHover={{ color: "orange.fg" }}
                       >
-                        ${order.totalPrice.toFixed(2)}
+                        {order.createdAt.toLocaleTimeString(DATE_LOCALE)}
                       </Table.Cell>
                     </Table.Row>
 
@@ -170,7 +135,7 @@ const OrdersTable = ({ orders, ...rest }: Props) => {
                       </Table.Cell>
                     </Table.Row>
                   </Fragment>
-                );
+                )
               })}
             </Table.Body>
           </Table.Root>
@@ -178,7 +143,7 @@ const OrdersTable = ({ orders, ...rest }: Props) => {
       </ScrollArea.Viewport>
       <ScrollArea.Scrollbar />
     </ScrollArea.Root>
-  );
-};
+  )
+}
 
-export default OrdersTable;
+export default OrdersTable

@@ -1,9 +1,13 @@
-import { Book, OrderItem } from "@/interfaces";
-import { toNormalCase } from "@/utils";
-import { Box, Flex, Heading, Text } from "@chakra-ui/react";
-import Image from "next/image";
+import { toNormalCase } from "@/utils"
+import { Box, Flex, Heading, Text } from "@chakra-ui/react"
+import Image from "next/image"
+import { OrderCardProps } from "."
 
-const OrderCard = ({ item }: { item: { book: Book } & OrderItem }) => {
+/**
+ * Shows a single order of user inside the orders table,
+ * including the book image, title, quantity, and price
+ */
+const OrderCard = ({ item }: OrderCardProps) => {
   return (
     <Flex
       alignItems="center"
@@ -14,20 +18,8 @@ const OrderCard = ({ item }: { item: { book: Book } & OrderItem }) => {
       outlineColor="border"
       borderRadius="4px"
     >
-      <Box
-        w="50px"
-        position="relative"
-        aspectRatio={2 / 3}
-        overflow="hidden"
-        borderRadius="4px"
-      >
-        <Image
-          src={item.book.image}
-          alt={item.book.title}
-          sizes="50px"
-          loading="lazy"
-          fill
-        />
+      <Box w="50px" position="relative" aspectRatio={2 / 3} overflow="hidden" borderRadius="4px">
+        <Image src={item.book.image} alt={item.book.title} sizes="50px" loading="lazy" fill />
       </Box>
       <Box>
         <Heading fontFamily="inherit" fontSize="sm" lineClamp={1}>
@@ -37,7 +29,7 @@ const OrderCard = ({ item }: { item: { book: Book } & OrderItem }) => {
         <Text fontSize="xs">Price: ${item.price.toFixed(2)}</Text>
       </Box>
     </Flex>
-  );
-};
+  )
+}
 
-export default OrderCard;
+export default OrderCard
