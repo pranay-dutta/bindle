@@ -1,12 +1,13 @@
-import { Button } from "@chakra-ui/react";
-import { API_ROUTES } from "@/constants";
+import { Button } from "@chakra-ui/react"
+import { API_ROUTES } from "@/constants"
+
+/**
+ * This button is used to checkout with current cart value and its items.
+ * Create a payment session with stripe and redirect to stripe checkout page
+ */
 const CheckoutButton = () => {
   return (
-    <form
-      action={API_ROUTES.checkoutSessions}
-      method="POST"
-      style={{ width: "100%" }}
-    >
+    <form action={API_ROUTES.checkoutSessions} method="POST" style={{ width: "100%" }}>
       <section>
         <Button
           type="submit"
@@ -18,12 +19,13 @@ const CheckoutButton = () => {
           variant="subtle"
           rounded="none"
           _hover={{ bg: "orange.muted" }}
+          color="white"
         >
           Proceed to Checkout
         </Button>
       </section>
     </form>
-  );
-};
+  )
+}
 
-export default CheckoutButton;
+export default CheckoutButton
