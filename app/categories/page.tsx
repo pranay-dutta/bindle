@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma"
 import { Box, Container, Heading, Text } from "@chakra-ui/react"
 import { CategoryPills } from "./CategoryPills"
+import { Suspense } from "react"
 
 /** Category page that shows books based on certain selected category */
 const Categories = async () => {
@@ -29,12 +30,14 @@ const Categories = async () => {
             Discover your next favorite read by exploring books from every category.
           </Text>
         </Box>
-        <CategoryPills
-          categories={categories.map((category) => ({
-            name: category.list_name,
-            encodedName: category.list_name_encoded,
-          }))}
-        />
+        <Suspense fallback={<Text>Loading categories...</Text>}>
+          <CategoryPills
+            categories={categories.map((category) => ({
+              name: category.list_name,
+              encodedName: category.list_name_encoded,
+            }))}
+          />
+        </Suspense>
       </Container>
     </Box>
   )

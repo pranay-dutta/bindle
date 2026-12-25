@@ -1,7 +1,7 @@
-import AdvertisementSkeleton from "@/components/advertisement/AdvertisementSkeleton";
-import HorizontalSectionSkeleton from "@/components/horizontalsection/HorizontalSectionSkeleton";
-import VerticalSectionSkeleton from "@/components/verticalsection/VerticalSectionSkeleton";
-import { Box, Container, Grid, GridItem, Heading } from "@chakra-ui/react";
+import AdvertisementSkeleton from "@/components/advertisement/AdvertisementSkeleton"
+import HorizontalSectionSkeleton from "@/components/horizontalsection/HorizontalSectionSkeleton"
+import VerticalSectionSkeleton from "@/components/verticalsection/VerticalSectionSkeleton"
+import { Box, Container, Grid, GridItem, Heading } from "@chakra-ui/react"
 
 const Loading = () => {
   return (
@@ -25,11 +25,7 @@ const Loading = () => {
 
       <Box bg="bg.muted" py={10}>
         <Container maxW="10xl" maxHeight="min-content" bg="bg.muted">
-          <Grid
-            templateColumns={{ base: "1fr", md: "3fr 1fr" }}
-            alignItems="start"
-            gap={4}
-          >
+          <Grid templateColumns={{ base: "1fr", md: "3fr 1fr" }} alignItems="start" gap={4}>
             <GridItem minW={0} bg="bg.panel">
               <Container maxW="5xl" p={0} bg="bg.muted">
                 <Box mb={4} p={4} bg="bg.panel">
@@ -57,7 +53,7 @@ const Loading = () => {
         </Container>
       </Box>
     </>
-  );
-};
+  )
+}
 
-export default Loading;
+export default Loading

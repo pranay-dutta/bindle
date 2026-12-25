@@ -1,11 +1,9 @@
-import { Box, Container, Grid, GridItem, Heading } from "@chakra-ui/react";
-import Advertisement from "@/components/advertisement/Advertisement";
-import HorizontalSection from "@/components/horizontalsection/HorizontalSection";
-import VerticalSection from "@/components/verticalsection/VerticalSection";
+import { Box, Container, Grid, GridItem, Heading } from "@chakra-ui/react"
+import Advertisement from "@/components/advertisement/Advertisement"
+import HorizontalSection from "@/components/horizontalsection/HorizontalSection"
+import VerticalSection from "@/components/verticalsection/VerticalSection"
 
-export const dynamic = "force-dynamic";
-
-const HomePage = async () => {
+const HomePage = () => {
   return (
     <>
       <Box bg="bg.muted" pt={6} pb={4}>
@@ -28,11 +26,7 @@ const HomePage = async () => {
       {/* Grid section */}
       <Box bg="bg.muted" py={10}>
         <Container maxW="10xl" maxHeight="min-content" bg="bg.muted">
-          <Grid
-            templateColumns={{ base: "1fr", md: "3fr 1fr" }}
-            alignItems="start"
-            gap={4}
-          >
+          <Grid templateColumns={{ base: "1fr", md: "3fr 1fr" }} alignItems="start" gap={4}>
             <GridItem minW={0} bg="bg.panel">
               <Container maxW="5xl" p={0} bg="bg.muted">
                 <Box mb={4} p={4} bg="bg.panel">
@@ -60,7 +54,7 @@ const HomePage = async () => {
         </Container>
       </Box>
     </>
-  );
-};
+  )
+}
 
-export default HomePage;
+export default HomePage
