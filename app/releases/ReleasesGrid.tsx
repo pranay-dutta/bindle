@@ -1,91 +1,29 @@
-"use client";
+"use client"
 
-import { Book } from "@/interfaces";
-import { Button, SimpleGrid, Spinner, Text } from "@chakra-ui/react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { API_ROUTES } from "@/constants";
-import ReleaseBookCard from "./ReleaseBookCard";
+import { Button, SimpleGrid, Spinner, Text } from "@chakra-ui/react"
+import ReleaseBookCard from "./ReleaseBookCard"
+import type { ReleasesGridProps } from "./releasesTypes"
+import { useReleases } from "./useReleases"
 
-type ReleaseBook = Book & {
-  createdAt: Date | string | null;
-  updatedAt: Date | string | null;
-};
-
-type ReleasesResponse = {
-  books: ReleaseBook[];
-  hasMore: boolean;
-};
-
-const ReleasesGrid = ({
-  initialBooks,
-  initialHasMore,
-}: {
-  initialBooks: ReleaseBook[];
-  initialHasMore: boolean;
-}) => {
-  const [books, setBooks] = useState(initialBooks);
-  const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(initialHasMore);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const loadMoreRef = useRef<HTMLDivElement>(null);
-
-  const loadMore = useCallback(async () => {
-    if (isLoading || !hasMore) return;
-
-    setIsLoading(true);
-    setError(null);
-
-    try {
-      const response = await fetch(`${API_ROUTES.releases}?page=${page + 1}`);
-      if (!response.ok) {
-        throw new Error("Unable to load more releases.");
-      }
-
-      const data = (await response.json()) as ReleasesResponse;
-      setBooks((currentBooks) => [...currentBooks, ...data.books]);
-      setPage((currentPage) => currentPage + 1);
-      setHasMore(data.hasMore);
-    } catch (loadError) {
-      console.error("Failed to load more releases:", loadError);
-      setError("Could not load more releases. Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
-  }, [hasMore, isLoading, page]);
-
-  useEffect(() => {
-    const loadMoreElement = loadMoreRef.current;
-    if (!loadMoreElement) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          loadMore();
-        }
-      },
-      { rootMargin: "240px" },
-    );
-
-    observer.observe(loadMoreElement);
-    return () => observer.disconnect();
-  }, [loadMore]);
+/** Component used to render newly released books in a grid layout. */
+const ReleasesGrid = ({ initialBooks, initialHasMore }: ReleasesGridProps) => {
+  const { books, hasMore, isLoading, error, loadMore, loadMoreRef } = useReleases({
+    initialBooks,
+    initialHasMore,
+  })
 
   return (
     <>
       <SimpleGrid
         columns={{ base: 1, sm: 2, md: 3, lg: 4 }}
-        gap={{ base: 4, md: 6 }}
+        gap={{ base: 5, md: 6 }}
+        aria-label="New release books"
       >
         {books.map((book) => (
           <ReleaseBookCard key={book.id} book={book} />
         ))}
       </SimpleGrid>
-      <div
-        ref={loadMoreRef}
-        aria-live="polite"
-        style={{ minHeight: "4rem", paddingTop: "1.5rem" }}
-      >
+      <div ref={loadMoreRef} aria-live="polite" style={{ minHeight: "4rem", paddingTop: "1.5rem" }}>
         {isLoading && <Spinner size="sm" />}
         {!isLoading && error && (
           <>
@@ -95,9 +33,10 @@ const ReleasesGrid = ({
             <Button
               display="block"
               mx="auto"
-              onClick={() => loadMore()}
+              onClick={() => void loadMore()}
               colorPalette="orange"
               variant="outline"
+              borderRadius={0}
             >
               Try again
             </Button>
@@ -107,21 +46,22 @@ const ReleasesGrid = ({
           <Button
             display="block"
             mx="auto"
-            onClick={() => loadMore()}
+            onClick={() => void loadMore()}
             colorPalette="orange"
             variant="outline"
+            borderRadius={0}
           >
             Load more releases
           </Button>
         )}
-        {!isLoading && !hasMore && (
+        {!isLoading && !error && !hasMore && (
           <Text color="fg.muted" pt={6} textAlign="center">
             You have reached the end of the releases.
           </Text>
         )}
       </div>
     </>
-  );
-};
+  )
+}
 
-export default ReleasesGrid;
+export default ReleasesGrid

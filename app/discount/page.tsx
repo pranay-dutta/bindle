@@ -37,7 +37,7 @@ const DiscountPage = async ({ searchParams }: DiscountPageParams) => {
     >
       <Container maxW="7xl">
         <Box
-          bg="#9A3412"
+          bg="orange.800"
           color="white"
           borderRadius={0}
           px={{ base: 5, md: 8 }}

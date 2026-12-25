@@ -1,91 +1,131 @@
-import BookImage from "@/components/bookimage/BookImage";
-import AddToCartButton from "@/components/buttons/AddToCartButton";
-import BookPrice from "@/components/bookprice/BookPrice";
-import { Book } from "@/interfaces";
-import { toNormalCase } from "@/utils";
-import { Badge, Box, Flex, Heading, Text } from "@chakra-ui/react";
-import Link from "next/link";
-import { DATE_LOCALE, bookPath } from "@/constants";
+import BookImage from "@/components/bookimage/BookImage"
+import BookPrice from "@/components/bookprice/BookPrice"
+import AddToCartButton from "@/components/buttons/AddToCartButton"
+import { DATE_LOCALE, bookPath } from "@/constants"
+import { toNormalCase } from "@/utils"
+import { Badge, Box, Flex, Heading, Text } from "@chakra-ui/react"
+import Link from "next/link"
+import type { ReleaseBook } from "./releasesTypes"
 
-type ReleaseBook = Book & {
-  createdAt: Date | string | null;
-  updatedAt: Date | string | null;
-};
-
+/** A card component that displays information about a recently released book. */
 const ReleaseBookCard = ({ book }: { book: ReleaseBook }) => {
-  const releaseDate = [book.updatedAt, book.createdAt]
-    .filter((date): date is Date | string => date !== null)
-    .map((date) => new Date(date))
-    .sort((a, b) => b.getTime() - a.getTime())[0];
+  const title = toNormalCase(book.title)
+  const releaseDate = book.createdAt ?? book.updatedAt
 
   return (
-    <Box
-      position="relative"
+    <Flex
+      as="article"
+      role="group"
+      direction="column"
       minW={0}
       w="100%"
-      bg="bg"
+      h="100%"
+      bg="bg.panel"
       borderWidth="1px"
       borderColor="border.subtle"
-      shadow="sm"
-      p={{ base: 3, md: 4 }}
-      transition="transform 0.2s, box-shadow 0.2s"
-      _hover={{ transform: "translateY(-2px)", shadow: "md" }}
+      borderRadius={0}
+      overflow="hidden"
+      boxShadow="0 1px 2px 0 rgb(15 23 42 / 0.04)"
+      transition="transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease"
+      _hover={{
+        transform: "translateY(-4px)",
+        borderColor: "orange.400",
+        boxShadow: "0 20px 38px -24px rgb(154 52 18 / 0.32)",
+      }}
+      _focusWithin={{ borderColor: "orange.400" }}
+      _motionReduce={{
+        transition: "none",
+        _hover: { transform: "none" },
+      }}
     >
-      <Badge
-        position="absolute"
-        top={3}
-        right={3}
-        colorPalette="orange"
-        fontSize="xs"
-        px={2}
-        py={1}
+      <Box
+        position="relative"
+        display="flex"
+        justifyContent="center"
+        px={6}
+        pt={9}
+        pb={8}
+        bg={{ base: "#FFF7ED", _dark: "whiteAlpha.100" }}
+        borderBottomWidth="1px"
+        borderColor="border.subtle"
       >
-        New
-      </Badge>
+        <Badge
+          position="absolute"
+          top={4}
+          left={4}
+          zIndex={1}
+          colorPalette="orange"
+          variant="solid"
+          borderRadius={0}
+          px={3}
+          py={1}
+          fontSize="xs"
+          fontWeight="bold"
+        >
+          New
+        </Badge>
 
-      <Flex direction="column" gap={3}>
-        <Box alignSelf="center">
-          <BookImage src={book.image} alt={toNormalCase(book.title)} />
+        <Box
+          borderRadius={0}
+          overflow="hidden"
+          lineHeight={0}
+          w={{ base: "128px", md: "140px" }}
+          aspectRatio={2 / 3}
+          position="relative"
+          flexShrink={0}
+          boxShadow="0 16px 25px -18px rgb(15 23 42 / 0.65)"
+          transition="transform 220ms ease"
+          _groupHover={{ transform: "scale(1.035)" }}
+          _motionReduce={{
+            transition: "none",
+            _groupHover: { transform: "none" },
+          }}
+        >
+          <BookImage src={book.image} alt={title} />
         </Box>
+      </Box>
 
-        <Box>
-          <Link href={bookPath(book.id)}>
-            <Heading
-              as="h2"
-              fontFamily="inherit"
-              fontSize={{ base: "md", md: "lg" }}
-              lineClamp={2}
-              _hover={{ color: "orange.fg" }}
-            >
-              {toNormalCase(book.title)}
-            </Heading>
-          </Link>
-          <Text color="fg.muted" fontSize="sm" lineClamp={1} mt={1}>
-            {book.author}
+      <Flex direction="column" flex="1" w="100%" p={{ base: 5, md: 6 }}>
+        <Link href={bookPath(book.id)}>
+          <Heading
+            as="h2"
+            fontFamily="inherit"
+            fontSize={{ base: "md", md: "lg" }}
+            fontWeight="bold"
+            letterSpacing="-0.025em"
+            lineHeight="1.35"
+            lineClamp={2}
+            transition="color 160ms ease"
+            _hover={{ color: "orange.fg" }}
+          >
+            {title}
+          </Heading>
+        </Link>
+        <Text color="fg.muted" fontSize="sm" lineClamp={1} mt={1.5}>
+          {book.author}
+        </Text>
+        {releaseDate && (
+          <Text color="fg.muted" fontSize="xs" mt={2}>
+            Added {releaseDate.toLocaleString(DATE_LOCALE)}
           </Text>
-          {releaseDate && (
-            <Text color="fg.muted" fontSize="xs" mt={2}>
-              Added {releaseDate.toLocaleDateString(DATE_LOCALE)}
-            </Text>
-          )}
-        </Box>
+        )}
+        <Box flex="1" minH={5} aria-hidden="true" />
 
         <Flex
-          align={{ base: "flex-start", sm: "center" }}
-          direction={{ base: "column", sm: "row" }}
+          align="center"
           justify="space-between"
-          gap={2}
+          flexWrap="wrap"
+          gap={3}
+          pt={4}
+          borderTopWidth="1px"
+          borderColor="border.subtle"
         >
-          <BookPrice
-            price={book.price}
-            discount={book.discount}
-            fontSize="lg"
-          />
-          <AddToCartButton book={book} />
+          <BookPrice price={book.price} discount={book.discount} fontSize="xl" />
+          <AddToCartButton book={book} size="sm" borderRadius={0} px={4} fontWeight="semibold" />
         </Flex>
       </Flex>
-    </Box>
-  );
-};
+    </Flex>
+  )
+}
 
-export default ReleaseBookCard;
+export default ReleaseBookCard

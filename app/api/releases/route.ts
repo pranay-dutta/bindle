@@ -27,19 +27,6 @@ export async function GET(request: NextRequest) {
       orderBy: [{ updatedAt: "desc" }, { createdAt: "desc" }, { id: "asc" }],
       skip: (page - 1) * RELEASE_PAGE_SIZE,
       take: RELEASE_PAGE_SIZE + 1,
-      select: {
-        id: true,
-        image: true,
-        title: true,
-        author: true,
-        description: true,
-        price: true,
-        discount: true,
-        isbn10: true,
-        isbn13: true,
-        createdAt: true,
-        updatedAt: true,
-      },
     });
 
     return NextResponse.json({
