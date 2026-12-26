@@ -1,6 +1,6 @@
 "use client"
 
-import { DATE_LOCALE } from "@/constants"
+import { SELECTED_CURRENCY, CURRENCY_SYMBOLS, DATE_LOCALE } from "@/constants"
 import { Grid, HStack, Presence, ScrollArea, Table } from "@chakra-ui/react"
 import { usePathname, useRouter, useSearchParams } from "next/dist/client/components/navigation"
 import { Fragment, useState } from "react"
@@ -100,7 +100,8 @@ const OrdersTable = ({ orders, ...rest }: OrdersTableProps) => {
                         _groupHover={{ color: "orange.fg" }}
                         color="orange.600"
                       >
-                        ${order.totalPrice.toFixed(2)}
+                        {CURRENCY_SYMBOLS[SELECTED_CURRENCY]}
+                        {order.totalPrice.toFixed(2)}
                       </Table.Cell>
                       <Table.Cell
                         textAlign="end"

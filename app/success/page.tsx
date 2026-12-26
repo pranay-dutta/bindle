@@ -1,40 +1,30 @@
-import { redirect } from "next/navigation";
-import { stripe } from "../../lib/stripe";
-import {
-  Box,
-  Button,
-  Container,
-  Flex,
-  Heading,
-  HStack,
-  Text,
-} from "@chakra-ui/react";
-import Image from "next/image";
-import Link from "next/link";
-import { ROUTES } from "@/constants";
+import { CURRENCY_SYMBOLS, ROUTES, SELECTED_CURRENCY } from "@/constants"
+import { Box, Button, Container, Flex, Heading, HStack, Text } from "@chakra-ui/react"
+import Image from "next/image"
+import Link from "next/link"
+import { redirect } from "next/navigation"
+import { stripe } from "../../lib/stripe"
 
 interface SuccessProps {
-  searchParams: Promise<{ session_id: string }>;
+  searchParams: Promise<{ session_id: string }>
 }
 
 export default async function Success({ searchParams }: SuccessProps) {
-  const { session_id } = await searchParams;
+  const { session_id } = await searchParams
+  if (!session_id) throw new Error("Please provide a valid session_id (`cs_test_...`)")
 
-  if (!session_id)
-    throw new Error("Please provide a valid session_id (`cs_test_...`)");
+  // Retrieve the checkout session from Stripe
+  const checkoutSession = await stripe.checkout.sessions.retrieve(session_id)
+  const { line_items, amount_total } = await stripe.checkout.sessions.retrieve(session_id, {
+    expand: ["line_items", "payment_intent"],
+  })
 
-  const checkoutSession = await stripe.checkout.sessions.retrieve(session_id);
-  const { line_items, amount_total } = await stripe.checkout.sessions.retrieve(
-    session_id,
-    {
-      expand: ["line_items", "payment_intent"],
-    },
-  );
-
+  // If the checkout session is still open, redirect to the checkout page
   if (checkoutSession.status === "open") {
-    return redirect(ROUTES.checkout);
+    return redirect(ROUTES.checkout)
   }
 
+  // If the checkout session is complete, display the success page
   if (checkoutSession.status === "complete") {
     return (
       <Container>
@@ -47,23 +37,24 @@ export default async function Success({ searchParams }: SuccessProps) {
             gap={4}
             pb={16}
           >
-            <Heading fontFamily="inherit">Payment Successful</Heading>
+            <Heading>Payment Successful</Heading>
             <Text>
-              Thank you for choosing our service. Your payment has been
-              processed successfully.
+              Thank you for choosing our service. Your payment has been processed successfully.
             </Text>
 
-            {/* Line items */}
+            {/* Line items - items that got purchased */}
+            <Heading size="sm">Items Purchased</Heading>
             <Box fontSize="sm" color="fg">
               {line_items?.data.map((item) => (
                 <Text key={item.id}>
-                  {item.description} - {item.quantity} x ₹
+                  {item.description} - {item.quantity} x {CURRENCY_SYMBOLS[SELECTED_CURRENCY]}
                   {item.price?.unit_amount && item.price.unit_amount / 100}
                 </Text>
               ))}
             </Box>
             <Box color="fg.muted">
-              Total: ₹{amount_total && amount_total / 100}
+              Total: {CURRENCY_SYMBOLS[SELECTED_CURRENCY]}
+              {amount_total && amount_total / 100}
             </Box>
             <HStack>
               <Link href={ROUTES.root}>
@@ -76,15 +67,9 @@ export default async function Success({ searchParams }: SuccessProps) {
               </Link>
             </HStack>
           </Flex>
-          <Image
-            src="/success.svg"
-            alt="Success"
-            width={400}
-            height={400}
-            loading="eager"
-          />
+          <Image src="/success.svg" alt="Success" width={400} height={400} loading="eager" />
         </HStack>
       </Container>
-    );
+    )
   }
 }
