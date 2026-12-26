@@ -71,7 +71,7 @@ model CartItem {
 model Order {
   id         String      @id @default(cuid())
   createdAt  DateTime    @default(now())
-  totalPrice Int
+  totalPrice Decimal     @db.Decimal(10, 2)
   userId     String
   user       User        @relation(fields: [userId], references: [id])
   orderItems OrderItem[]
@@ -83,7 +83,7 @@ model OrderItem {
   id       String @id @default(cuid())
   orderId  String
   bookId   String
-  price    Int
+  price    Decimal @db.Decimal(10, 2)
   quantity Int
   book     Book   @relation(fields: [bookId], references: [id])
   order    Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)

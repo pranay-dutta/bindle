@@ -30,25 +30,23 @@ export const ROUTES = {
     users: "/admin/users",
     userInfo: "/admin/userinfo",
   },
-} as const;
+} as const
 
 /** Path helpers for dynamic routes. */
-export const bookPath = (bookId: string) => `/book/${bookId}`;
+export const bookPath = (bookId: string) => `/book/${bookId}`
 
-export const editAddressPath = (addressId: string) =>
-  `/addresses/edit/${addressId}`;
+export const editAddressPath = (addressId: string) => `/addresses/edit/${addressId}`
 
-export const adminUserInfoPath = (userId: string) =>
-  `${ROUTES.admin.userInfo}?userId=${userId}`;
+export const adminUserInfoPath = (userId: string) => `${ROUTES.admin.userInfo}?userId=${userId}`
 
 /** Routes unauthenticated users are allowed to visit. */
-export const AUTH_ROUTES = [ROUTES.login, ROUTES.register] as const;
+export const AUTH_ROUTES = [ROUTES.login, ROUTES.register] as const
 
 /** Routes that require the admin role. */
-export const ADMIN_ROUTES = [ROUTES.admin.root] as const;
+export const ADMIN_ROUTES = [ROUTES.admin.root] as const
 
 /** Role name used by the Better Auth admin plugin. */
-export const ADMIN_ROLE = "admin";
+export const ADMIN_ROLE = "admin"
 
 /** API endpoints. */
 export const API_ROUTES = {
@@ -69,22 +67,22 @@ export const API_ROUTES = {
     products: "/api/admin/products",
     paymentIntents: "/api/admin/transactions/payment-intents",
   },
-} as const;
+} as const
 
 /** Window, in days, used to decide whether a book counts as a new release. */
-export const RECENT_RELEASE_WINDOW_DAYS = 60;
+export const RECENT_RELEASE_WINDOW_DAYS = 60
 
 /** Number of releases loaded per page. */
-export const RELEASE_PAGE_SIZE = 20;
+export const RELEASE_PAGE_SIZE = 20
 
 /** Locale used when formatting dates in the UI. */
-export const DATE_LOCALE = "en-IN";
+export const DATE_LOCALE = "en-IN"
 
 /** Currency used for Stripe checkout and payment displays. */
-export const CURRENCY = "inr";
+export const SELECTED_CURRENCY = "usd"
 
 /** Display symbols for the currencies returned by Stripe. */
 export const CURRENCY_SYMBOLS: Record<string, string> = {
   inr: "₹",
   usd: "$",
-};
+}
