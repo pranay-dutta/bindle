@@ -89,10 +89,9 @@ const ReleaseBookCard = ({ book }: { book: ReleaseBook }) => {
         <Link href={bookPath(book.id)}>
           <Heading
             as="h2"
-            fontFamily="inherit"
             fontSize={{ base: "md", md: "lg" }}
             fontWeight="bold"
-            letterSpacing="-0.025em"
+            letterSpacing="-0.01em"
             lineHeight="1.35"
             lineClamp={2}
             transition="color 160ms ease"

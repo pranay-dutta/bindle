@@ -56,10 +56,9 @@ const DiscountPage = async ({ searchParams }: DiscountPageParams) => {
             <Flex direction="column" align="flex-start">
               <Heading
                 as="h1"
-                fontFamily="inherit"
                 fontSize={{ base: "3xl", sm: "4xl", lg: "5xl" }}
                 fontWeight="500"
-                letterSpacing="-0.04em"
+                letterSpacing="-0.02em"
                 lineHeight="1"
               >
                 Books on sale
@@ -180,7 +179,7 @@ const DiscountPage = async ({ searchParams }: DiscountPageParams) => {
           borderColor="border.subtle"
           scrollMarginTop="6rem"
         >
-          <Heading as="h2" fontFamily="inherit" fontSize="2xl" letterSpacing="-0.035em">
+          <Heading as="h2" fontSize="2xl" letterSpacing="-0.02em">
             Sale shelf
           </Heading>
 

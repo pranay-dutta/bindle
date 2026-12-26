@@ -1,14 +1,23 @@
+import NavigateBackButton from "@/components/buttons/NavigateBackButton";
+import Navbar from "@/components/navbar/Navbar";
 import { Provider } from "@/components/ui/provider";
 import type { Metadata } from "next";
-import { Alegreya } from "next/font/google";
+import { Fraunces, Instrument_Sans } from "next/font/google";
 import "swiper/css";
 import "swiper/css/pagination";
-import Navbar from "@/components/navbar/Navbar";
-import NavigateBackButton from "@/components/buttons/NavigateBackButton";
 
-const alegreya = Alegreya({
-  variable: "--font-alegreya",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  display: "swap",
+  style: ["normal", "italic"],
+  axes: ["opsz", "SOFT", "WONK"],
+});
+
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -24,10 +33,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${alegreya.variable} `}
+      className={`${fraunces.variable} ${instrumentSans.variable}`}
       suppressHydrationWarning
     >
-      <body className={alegreya.className}>
+      <body className={instrumentSans.className}>
         <Provider>
           <Navbar />
           <NavigateBackButton />

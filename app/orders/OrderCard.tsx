@@ -22,7 +22,7 @@ const OrderCard = ({ item }: OrderCardProps) => {
         <Image src={item.book.image} alt={item.book.title} sizes="50px" loading="lazy" fill />
       </Box>
       <Box>
-        <Heading fontFamily="inherit" fontSize="sm" lineClamp={1}>
+        <Heading fontSize="sm" lineClamp={1}>
           {toNormalCase(item.book.title)}
         </Heading>
         <Text fontSize="xs">Quantity: {item.quantity}</Text>

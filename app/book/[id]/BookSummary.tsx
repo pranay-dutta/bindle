@@ -29,7 +29,6 @@ const BookSummary = ({ book, title }: Props) => (
 
       <Heading
         as="h1"
-        fontFamily="inherit"
         fontSize={{ base: "3xl", md: "4xl" }}
         lineHeight="1.15"
       >
@@ -50,7 +49,7 @@ const BookSummary = ({ book, title }: Props) => (
       shadow="sm"
       p={{ base: 5, md: 6 }}
     >
-      <Heading as="h2" fontFamily="inherit" fontSize="xl" mb={3}>
+      <Heading as="h2" fontSize="xl" mb={3}>
         About this book
       </Heading>
       <Text color="fg.muted" lineHeight="tall" whiteSpace="pre-line">

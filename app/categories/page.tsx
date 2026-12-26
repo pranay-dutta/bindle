@@ -23,7 +23,7 @@ const Categories = async () => {
           >
             Explore collections
           </Text>
-          <Heading as="h1" fontFamily="inherit" fontSize={{ base: "3xl", md: "5xl" }} mt={2}>
+          <Heading as="h1" fontSize={{ base: "3xl", md: "5xl" }} mt={2}>
             Browse by category
           </Heading>
           <Text color="fg.muted" maxW="2xl" mx="auto" mt={3}>

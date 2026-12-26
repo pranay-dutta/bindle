@@ -9,7 +9,7 @@ import ScrollableContainer from "./ScrollableContainer"
 const MyShoppingCart = async ({ items }: MyShoppingCartProps) => {
   return (
     <Box>
-      <Heading fontFamily="inherit" my={6}>
+      <Heading my={6}>
         My Shopping <Span color="orange.fg"> Cart</Span>
       </Heading>
 

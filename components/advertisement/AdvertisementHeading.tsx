@@ -18,7 +18,6 @@ const AdvertisementHeading = () => {
         <FaStar color="var(--chakra-colors-orange-fg)" aria-hidden="true" />
         <Heading
           as="h2"
-          fontFamily="inherit"
           fontSize={{ base: "2xl", md: "3xl" }}
           fontWeight="bold"
           lineHeight="1.05"

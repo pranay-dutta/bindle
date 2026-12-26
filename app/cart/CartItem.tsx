@@ -17,7 +17,7 @@ const CartItem = ({ book, ...other }: CartItemProps) => {
       <HStack height="stretch" flex={1} justifyContent="space-between">
         <VStack height="stretch" justifyContent="space-between" alignItems="flex-start">
           <Box>
-            <Text fontSize="md" fontWeight="medium" fontFamily="inherit">
+            <Text fontSize="md" fontWeight="medium">
               {toNormalCase(book.title)}
             </Text>
             <Text fontSize="small" color="fg.muted">

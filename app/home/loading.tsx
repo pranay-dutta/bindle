@@ -15,7 +15,7 @@ const Loading = () => {
       <Box bg="bg.muted">
         <Container maxW="10xl">
           <Box p={4} bg="bg.panel">
-            <Heading fontFamily="inherit" textAlign="center" my={4}>
+            <Heading textAlign="center" my={4}>
               Young Adult Hardcover
             </Heading>
             <HorizontalSectionSkeleton />
@@ -29,13 +29,13 @@ const Loading = () => {
             <GridItem minW={0} bg="bg.panel">
               <Container maxW="5xl" p={0} bg="bg.muted">
                 <Box mb={4} p={4} bg="bg.panel">
-                  <Heading fontFamily="inherit" textAlign="center" my={4}>
+                  <Heading textAlign="center" my={4}>
                     Children&apos;s Middle Grade Hardcover
                   </Heading>
                   <HorizontalSectionSkeleton />
                 </Box>
                 <Box p={4} bg="bg.panel">
-                  <Heading fontFamily="inherit" textAlign="center" my={4}>
+                  <Heading textAlign="center" my={4}>
                     Picture Books
                   </Heading>
                   <HorizontalSectionSkeleton />
@@ -44,7 +44,7 @@ const Loading = () => {
             </GridItem>
 
             <GridItem minW={{ base: 300 }} bg="bg.panel" p={4}>
-              <Heading fontFamily="inherit" textAlign="center" my={4}>
+              <Heading textAlign="center" my={4}>
                 Series Books
               </Heading>
               <VerticalSectionSkeleton />

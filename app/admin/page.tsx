@@ -26,7 +26,7 @@ const DashboardPage = async () => {
     <Box minH="calc(100vh - 128px)" py={{ base: 6, md: 10 }}>
       <Container maxW="7xl">
         <Stack gap={4} my={4} mb={{ base: 8, md: 10 }}>
-          <Heading textAlign="center" fontFamily="inherit" fontSize={{ base: "3xl", md: "4xl" }}>
+          <Heading textAlign="center" fontSize={{ base: "3xl", md: "4xl" }}>
             Admin Dashboard
           </Heading>
           <Text textAlign="center" color="fg.muted">

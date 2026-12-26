@@ -23,7 +23,6 @@ const VerticalCard = ({ book }: { book: Book }) => {
             <Heading
               lineClamp={1}
               cursor="pointer"
-              fontFamily="inherit"
               fontSize={{ base: "sm", md: "md" }}
             >
               {toNormalCase(book.title)}

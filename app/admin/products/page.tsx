@@ -28,7 +28,7 @@ const ProductsPage = async ({ searchParams }: Props) => {
   return (
     <Container mt={10}>
       <Stack width="full" gap={5}>
-        <Heading size="xl" fontFamily="inherit">
+        <Heading size="xl">
           Products
         </Heading>
         <ProductTable products={products} />

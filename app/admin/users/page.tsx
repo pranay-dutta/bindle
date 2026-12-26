@@ -13,7 +13,7 @@ const UsersPage = async ({ searchParams }: Props) => {
   if (!adminSession)
     return (
       <Box my={10} textAlign="center">
-        <Heading fontFamily="inherit" color="red.500">
+        <Heading color="red.500">
           You are not authorized to view this page
         </Heading>
       </Box>
@@ -34,7 +34,7 @@ const UsersPage = async ({ searchParams }: Props) => {
   return (
     <Container maxW="10xl" mt={10}>
       <Stack width="full" gap={5}>
-        <Heading size="xl" fontFamily="inherit">
+        <Heading size="xl">
           Users
         </Heading>
         <ChakraTable users={users} />

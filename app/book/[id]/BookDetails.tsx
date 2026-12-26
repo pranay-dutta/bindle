@@ -15,7 +15,7 @@ const BookDetails = ({ book }: { book: BookWithRelations }) => {
       shadow="sm"
       p={{ base: 5, md: 6 }}
     >
-      <Heading as="h2" fontFamily="inherit" fontSize="xl" mb={4}>
+      <Heading as="h2" fontSize="xl" mb={4}>
         Book details
       </Heading>
       <DataList.Root orientation="horizontal">

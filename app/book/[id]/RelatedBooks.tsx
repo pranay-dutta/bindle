@@ -15,7 +15,6 @@ const RelatedBooks = ({ title, books }: Props) => {
       <Box mb={4}>
         <Heading
           as="h2"
-          fontFamily="inherit"
           fontSize={{ base: "2xl", md: "3xl" }}
         >
           {title}

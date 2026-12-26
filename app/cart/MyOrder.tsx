@@ -18,7 +18,7 @@ const MyOrder = async ({ items }: MyOrderProps) => {
 
   return (
     <Box height="full">
-      <Heading fontFamily="inherit" my={6}>
+      <Heading my={6}>
         My <Span color="orange.fg">Order</Span>
       </Heading>
 
@@ -36,9 +36,9 @@ const MyOrder = async ({ items }: MyOrderProps) => {
           {items.map((item) => (
             <HStack key={item.id} justifyContent="space-between" width="full">
               <Text color="fg" fontSize="sm">
-                {item.quantity} <Span color="orange.fg">x</Span> {toNormalCase(item.book.title)}
+                {item.quantity} <Span color="orange.bg">x</Span> {toNormalCase(item.book.title)}
               </Text>
-              <Text color="orange.fg" fontWeight="bold">
+              <Text color="orange.bg" fontWeight="bold">
                 {formatPrice(
                   getDiscountedPrice(item.book.price, item.book.discount) * item.quantity
                 )}
@@ -54,11 +54,13 @@ const MyOrder = async ({ items }: MyOrderProps) => {
           fontWeight="bold"
           width="full"
           justifyContent="space-between"
-          bg="red.subtle/40"
+          color="fg"
+          bg="bg.subtle"
+          rounded="sm"
           px={3}
-          py={2}
+          py={1}
         >
-          <Span color="fg">Total </Span>
+          <Span>Total </Span>
           {formatPrice(total)}
         </Text>
         <CheckoutButton />
