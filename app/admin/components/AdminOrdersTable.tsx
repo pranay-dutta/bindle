@@ -1,25 +1,25 @@
-"use client";
-import { Order } from "@/interfaces";
-import { HStack, Span, Table } from "@chakra-ui/react";
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { BiDownArrowAlt } from "react-icons/bi";
-import { DATE_LOCALE, adminUserInfoPath } from "@/constants";
+"use client"
+import { HStack, Span, Table } from "@chakra-ui/react"
+import Link from "next/link"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useState } from "react"
+import { BiDownArrowAlt } from "react-icons/bi"
+import { DATE_LOCALE, adminUserInfoPath } from "@/constants"
+import type { Order } from "@/app/orders"
 
-type SortBy = "createdAt" | "totalPrice" | "userId";
+type SortBy = "createdAt" | "totalPrice" | "userId"
 
 interface Filter {
-  sort_by: SortBy;
-  value: "asc" | "desc";
+  sort_by: SortBy
+  value: "asc" | "desc"
 }
 
 const AdminOrdersTable = ({ items }: { items: Order[] }) => {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
 
-  const [filter, setFilter] = useState<Filter | null>(null);
+  const [filter, setFilter] = useState<Filter | null>(null)
 
   const handleFilterChange = (sortBy: SortBy) => {
     const newFilter: Filter = !filter
@@ -27,20 +27,20 @@ const AdminOrdersTable = ({ items }: { items: Order[] }) => {
       : {
           sort_by: sortBy,
           value: filter.value === "asc" ? "desc" : "asc",
-        };
+        }
 
-    setFilter(newFilter);
+    setFilter(newFilter)
 
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("sort_by", newFilter.sort_by);
-    params.set("order", newFilter.value);
+    const params = new URLSearchParams(searchParams.toString())
+    params.set("sort_by", newFilter.sort_by)
+    params.set("order", newFilter.value)
 
-    router.push(`${pathname}?${params.toString()}`);
-  };
+    router.push(`${pathname}?${params.toString()}`)
+  }
 
   return (
     <HStack>
-      <Table.Root size="sm">
+      <Table.Root size="md">
         <Table.Header>
           <Table.Row>
             <Table.ColumnHeader>Order ID</Table.ColumnHeader>
@@ -103,25 +103,21 @@ const AdminOrdersTable = ({ items }: { items: Order[] }) => {
                 {item.createdAt.toLocaleDateString(DATE_LOCALE)}{" "}
                 {item.createdAt.toLocaleTimeString(DATE_LOCALE)}
               </Table.Cell>
-              <Table.Cell textAlign="center">
-                ${item.totalPrice.toFixed(2)}
-              </Table.Cell>
+              <Table.Cell textAlign="center">${item.totalPrice.toFixed(2)}</Table.Cell>
               <Table.Cell
                 textAlign="end"
                 textDecoration="underline"
                 color="blue.fg"
                 textDecorationThickness="1px"
               >
-                <Link href={adminUserInfoPath(item.userId)}>
-                  {item.userId}
-                </Link>
+                <Link href={adminUserInfoPath(item.userId)}>{item.userId}</Link>
               </Table.Cell>
             </Table.Row>
           ))}
         </Table.Body>
       </Table.Root>
     </HStack>
-  );
-};
+  )
+}
 
-export default AdminOrdersTable;
+export default AdminOrdersTable

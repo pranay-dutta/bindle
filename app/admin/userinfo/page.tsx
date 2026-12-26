@@ -1,5 +1,6 @@
-import OrdersTable from "@/app/orders/OrdersTable";
-import { prisma } from "@/lib/prisma";
+import { serializeOrderWithItems } from "@/app/orders"
+import OrdersTable from "@/app/orders/OrdersTable"
+import { prisma } from "@/lib/prisma"
 import {
   Avatar,
   Box,
@@ -10,26 +11,26 @@ import {
   Separator,
   Stack,
   Text,
-} from "@chakra-ui/react";
+} from "@chakra-ui/react"
 
 interface Props {
-  searchParams: Promise<{ userId: string }>;
+  searchParams: Promise<{ userId: string }>
 }
 const UserInfo = async ({ searchParams }: Props) => {
-  const { userId } = await searchParams;
+  const { userId } = await searchParams
 
-  // Fetch all information user information from the database using Prisma
+  // Fetch user information from the database using Prisma
   const user = await prisma.user.findUnique({
     where: { id: userId },
     include: {
       orders: { include: { orderItems: { include: { book: true } } } },
       addresses: true,
     },
-  });
-  if (!user) return <div>User not found</div>;
+  })
+  if (!user) return <div>User not found</div>
 
-  const defaultAddress = user.addresses.find((address) => address.isDefault);
-  const orders = user.orders;
+  const defaultAddress = user.addresses.find((address) => address.isDefault)
+  const orders = user.orders.map(serializeOrderWithItems)
 
   return (
     <Container my={8}>
@@ -42,7 +43,7 @@ const UserInfo = async ({ searchParams }: Props) => {
           _hover={{ bg: "teal.subtle/50" }}
           bg="bg.subtle/50"
         >
-          <Heading fontFamily="inherit" mb={2} color="teal.fg">
+          <Heading mb={2} color="teal.fg">
             User Information
           </Heading>
           <Separator mb={4} />
@@ -52,7 +53,7 @@ const UserInfo = async ({ searchParams }: Props) => {
               <Avatar.Image src={user.image || undefined} />
             </Avatar.Root>
             <Stack gap={-2}>
-              <Heading fontFamily="inherit">{user.name}</Heading>
+              <Heading>{user.name}</Heading>
               <Text>{user.email}</Text>
             </Stack>
           </HStack>
@@ -67,7 +68,7 @@ const UserInfo = async ({ searchParams }: Props) => {
             bg="bg.subtle/50"
             _hover={{ bg: "teal.subtle/50" }}
           >
-            <Heading fontFamily="inherit" mb={2} color="teal.fg">
+            <Heading mb={2} color="teal.fg">
               Default Address
             </Heading>
             <Separator mb={4} />
@@ -83,7 +84,7 @@ const UserInfo = async ({ searchParams }: Props) => {
           bg="bg.subtle/50"
           _hover={{ bg: "teal.subtle/50" }}
         >
-          <Heading fontFamily="inherit" mb={2} color="teal.fg">
+          <Heading mb={2} color="teal.fg">
             Orders
           </Heading>
           <Separator mb={4} />
@@ -97,22 +98,22 @@ const UserInfo = async ({ searchParams }: Props) => {
         </Box>
       </Stack>
     </Container>
-  );
-};
+  )
+}
 
-export default UserInfo;
+export default UserInfo
 
 interface AddressCardProps {
-  id: string;
-  fullName: string;
-  mobileNumber: string;
-  addressLine1: string;
-  addressLine2: string | null;
-  city: string;
-  state: string;
-  postalCode: string;
-  country: string;
-  isDefault: boolean;
+  id: string
+  fullName: string
+  mobileNumber: string
+  addressLine1: string
+  addressLine2: string | null
+  city: string
+  state: string
+  postalCode: string
+  country: string
+  isDefault: boolean
 }
 const AddressCard = ({
   fullName,
@@ -155,5 +156,5 @@ const AddressCard = ({
         <Text fontWeight="medium">{country}</Text>
       </Stack>
     </Grid>
-  );
-};
+  )
+}
