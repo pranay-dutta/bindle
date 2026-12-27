@@ -9,7 +9,7 @@ const HorizontalSectionSkeleton = () => {
     <Swiper slidesPerView="auto">
       {SKELETON_ITEMS.map((i) => (
         <SwiperSlide key={i} style={{ width: "190px" }}>
-          <Skeleton h="280px" w="170px" />
+          <Skeleton h="300px" w="170px" />
         </SwiperSlide>
       ))}
     </Swiper>
