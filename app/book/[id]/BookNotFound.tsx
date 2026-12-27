@@ -1,7 +1,8 @@
-import Link from "next/link";
-import { Box, Button, Container, EmptyState } from "@chakra-ui/react";
-import { ROUTES } from "@/constants";
+import { ROUTES } from "@/constants"
+import { Box, Button, Container, EmptyState } from "@chakra-ui/react"
+import Link from "next/link"
 
+/* Placeholder for when a book is not found */
 const BookNotFound = () => (
   <Box bg="bg.subtle" minH="calc(100vh - 8rem)" py={{ base: 8, md: 12 }}>
     <Container maxW="7xl">
@@ -10,8 +11,7 @@ const BookNotFound = () => (
           <EmptyState.Indicator />
           <EmptyState.Title>Book not found</EmptyState.Title>
           <EmptyState.Description>
-            The book you are looking for may have been removed or is no longer
-            available.
+            The book you are looking for may have been removed or is no longer available.
           </EmptyState.Description>
           <Button asChild colorPalette="orange" mt={2}>
             <Link href={ROUTES.categories}>Browse books</Link>
@@ -20,6 +20,6 @@ const BookNotFound = () => (
       </EmptyState.Root>
     </Container>
   </Box>
-);
+)
 
-export default BookNotFound;
+export default BookNotFound

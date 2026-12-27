@@ -1,63 +1,45 @@
-import { Badge, Box, Heading, HStack, Text } from "@chakra-ui/react";
-import type { BookWithRelations } from "./book-data";
+import { Badge, Box, Flex, Heading, Stack, Text } from "@chakra-ui/react"
+import { BookOverview } from "./bookTypes"
 
-interface Props {
-  book: BookWithRelations;
-  title: string;
-}
+/** Displays the book summary including title, author, and NYT bestseller badge */
+const BookSummary = ({ book, title }: BookOverview) => (
+  <Stack gap={{ base: 5, md: 6 }}>
+    {book.nytBook && (
+      <Flex align="center" gap={3} flexWrap="wrap">
+        <Badge colorPalette="orange" variant="subtle" size="md" borderRadius="full" px={3} py={1}>
+          {book.nytBook.rank ? `#${book.nytBook.rank} NYT bestseller` : "NYT bestseller"}
+        </Badge>
+        <Text fontSize="sm" color="fg.muted">
+          {book.nytBook.list.list_name}
+          {book.nytBook.weeksOnList ? `, ${book.nytBook.weeksOnList} weeks on the list` : ""}
+        </Text>
+      </Flex>
+    )}
 
-const BookSummary = ({ book, title }: Props) => (
-  <>
     <Box>
-      {book.nytBook && (
-        <HStack gap={2} mb={3} flexWrap="wrap">
-          <Badge colorPalette="orange" size="sm">
-            NYT Bestseller
-          </Badge>
-          {book.nytBook.rank && (
-            <Badge variant="subtle" size="sm">
-              #{book.nytBook.rank} in {book.nytBook.list.list_name}
-            </Badge>
-          )}
-          {book.nytBook.weeksOnList && (
-            <Badge variant="subtle" size="sm">
-              {book.nytBook.weeksOnList} weeks on list
-            </Badge>
-          )}
-        </HStack>
-      )}
-
       <Heading
         as="h1"
-        fontSize={{ base: "3xl", md: "4xl" }}
-        lineHeight="1.15"
+        maxW="15ch"
+        fontFamily="body"
+        fontSize={{ base: "4xl", sm: "5xl" }}
+        fontWeight="semibold"
+        letterSpacing="-0.05em"
+        lineHeight="1.08"
+        textWrap="balance"
       >
         {title}
       </Heading>
-      <Text mt={2} fontSize={{ base: "md", md: "lg" }} color="fg.muted">
-        by{" "}
-        <Text as="span" fontWeight="semibold" color="fg">
-          {book.author}
-        </Text>
+      <Text
+        mt={4}
+        fontFamily="heading"
+        fontSize={{ base: "xl", md: "2xl" }}
+        fontStyle="italic"
+        color="fg.muted"
+      >
+        by {book.author}
       </Text>
     </Box>
+  </Stack>
+)
 
-    <Box
-      bg="bg"
-      borderWidth="1px"
-      borderColor="border.subtle"
-      shadow="sm"
-      p={{ base: 5, md: 6 }}
-    >
-      <Heading as="h2" fontSize="xl" mb={3}>
-        About this book
-      </Heading>
-      <Text color="fg.muted" lineHeight="tall" whiteSpace="pre-line">
-        {book.description ??
-          "A full description for this book is not available yet."}
-      </Text>
-    </Box>
-  </>
-);
-
-export default BookSummary;
+export default BookSummary

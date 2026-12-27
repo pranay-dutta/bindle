@@ -1,5 +1,5 @@
-import type { BookWithRelations } from "./book-data";
 import { DATE_LOCALE } from "@/constants";
+import type { BookWithRelations } from "./bookActions";
 
 const formatDate = (value: Date) =>
   value.toLocaleDateString(DATE_LOCALE, {
@@ -8,6 +8,7 @@ const formatDate = (value: Date) =>
     day: "numeric",
   });
 
+/** Get book details for display */
 export const getBookDetails = (book: BookWithRelations) =>
   [
     { label: "Publisher", value: book.publisher },

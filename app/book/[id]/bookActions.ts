@@ -1,8 +1,9 @@
-import { cache } from "react";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/lib/prisma"
+import { cache } from "react"
 
-const RELATED_BOOKS_LIMIT = 12;
+const RELATED_BOOKS_LIMIT = 12
 
+/** Get book and its related books */
 export const getBook = cache(async (id: string) =>
   prisma.book.findUnique({
     where: { id },
@@ -13,30 +14,29 @@ export const getBook = cache(async (id: string) =>
             include: {
               nyt_books: {
                 include: { book: true },
-                orderBy: { rank: "asc" },
+                take: RELATED_BOOKS_LIMIT + 1,
               },
             },
           },
         },
       },
     },
-  }),
-);
+  })
+)
 
-export type BookWithRelations = NonNullable<
-  Awaited<ReturnType<typeof getBook>>
->;
+export type BookWithRelations = NonNullable<Awaited<ReturnType<typeof getBook>>>
 
+/** Get related books for a given book */
 export const getRelatedBooks = async (book: BookWithRelations) => {
-  const list = book.nytBook?.list;
+  const list = book.nytBook?.list
   const fromList =
     list?.nyt_books
       .map(({ book: listBook }) => listBook)
       .filter((listBook) => listBook.id !== book.id)
-      .slice(0, RELATED_BOOKS_LIMIT) ?? [];
+      .slice(0, RELATED_BOOKS_LIMIT) ?? []
 
   if (list && fromList.length > 0) {
-    return { title: `More from ${list.list_name}`, books: fromList };
+    return { title: `More from ${list.list_name}`, books: fromList }
   }
 
   const sameAuthor = await prisma.book.findMany({
@@ -46,17 +46,17 @@ export const getRelatedBooks = async (book: BookWithRelations) => {
     },
     orderBy: { title: "asc" },
     take: RELATED_BOOKS_LIMIT,
-  });
+  })
 
   if (sameAuthor.length > 0) {
-    return { title: `More by ${book.author}`, books: sameAuthor };
+    return { title: `More by ${book.author}`, books: sameAuthor }
   }
 
   const newestBooks = await prisma.book.findMany({
     where: { id: { not: book.id } },
     orderBy: { createdAt: "desc" },
     take: RELATED_BOOKS_LIMIT,
-  });
+  })
 
-  return { title: "You may also like", books: newestBooks };
-};
+  return { title: "You may also like", books: newestBooks }
+}

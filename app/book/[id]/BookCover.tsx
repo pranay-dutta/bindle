@@ -1,54 +1,62 @@
-import { Badge, Box } from "@chakra-ui/react";
-import Image from "next/image";
-import type { BookWithRelations } from "./book-data";
+import { Badge, Box } from "@chakra-ui/react"
+import Image from "next/image"
+import { BookOverview } from "./bookTypes"
 
-interface Props {
-  book: BookWithRelations;
-  title: string;
-}
+const BookCover = ({ book, title }: BookOverview) => (
+  <Box
+    position={{ lg: "sticky" }}
+    top={{ lg: 8 }}
+    display="grid"
+    placeItems="center"
+    w="full"
+    maxW={{ base: "18rem", sm: "20rem", lg: "22rem" }}
+    aspectRatio={4 / 5}
+    bg={{ base: "#f0f0ed", _dark: "#252525" }}
+    borderWidth="1px"
+    borderColor={{ base: "#e3e3df", _dark: "#363636" }}
+    borderRadius="xl"
+    overflow="hidden"
+  >
+    {book.discount > 0 && (
+      <Badge
+        position="absolute"
+        top={4}
+        right={4}
+        zIndex={1}
+        colorPalette="orange"
+        variant="solid"
+        size="sm"
+        borderRadius="full"
+        px={3}
+        py={1}
+      >
+        {book.discount}% off
+      </Badge>
+    )}
 
-const BookCover = ({ book, title }: Props) => (
-  <Box position={{ lg: "sticky" }} top={{ lg: 6 }}>
     <Box
       position="relative"
+      w="60%"
       bg="bg"
-      borderWidth="1px"
-      borderColor="border.subtle"
-      shadow="sm"
-      p={4}
+      maxW="13rem"
+      aspectRatio={2 / 3}
+      borderRadius="md"
+      overflow="hidden"
+      shadow="md"
+      outline={{
+        base: "1px solid gray/20",
+        _dark: "1px solid white/20",
+      }}
     >
-      {book.discount > 0 && (
-        <Badge
-          position="absolute"
-          top={4}
-          right={4}
-          zIndex={1}
-          colorPalette="orange"
-          fontSize="sm"
-          px={2}
-          py={1}
-        >
-          {book.discount}% off
-        </Badge>
-      )}
-      <Box
-        position="relative"
-        aspectRatio={2 / 3}
-        w="full"
-        bg="bg.muted"
-        overflow="hidden"
-      >
-        <Image
-          src={book.image}
-          alt={`Cover of ${title}`}
-          fill
-          sizes="(max-width: 1024px) 90vw, 320px"
-          loading="eager"
-          style={{ objectFit: "contain" }}
-        />
-      </Box>
+      <Image
+        src={book.image}
+        alt={`Cover of ${title}`}
+        fill
+        loading="eager"
+        sizes="(max-width: 640px) 173px, (max-width: 1024px) 192px, 208px"
+      />
     </Box>
   </Box>
-);
+)
 
-export default BookCover;
+export default BookCover

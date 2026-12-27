@@ -1,31 +1,33 @@
-import { Box, Heading, Text } from "@chakra-ui/react";
-import HorizontalBookSlider from "@/components/horizontalsection/HorizontalBookSlider";
-import type { Book } from "@/interfaces";
+import HorizontalBookSlider from "@/components/horizontalsection/HorizontalBookSlider"
+import { Box, Heading } from "@chakra-ui/react"
+import type { RelatedBooksProps } from "./bookTypes"
 
-interface Props {
-  title: string;
-  books: Book[];
-}
-
-const RelatedBooks = ({ title, books }: Props) => {
-  if (books.length === 0) return null;
+/** Displays a horizontal slider of related books */
+const RelatedBooks = ({ title, books }: RelatedBooksProps) => {
+  if (books.length === 0) return null
 
   return (
-    <Box mt={{ base: 10, md: 14 }}>
-      <Box mb={4}>
-        <Heading
-          as="h2"
-          fontSize={{ base: "2xl", md: "3xl" }}
-        >
-          {title}
-        </Heading>
-        <Text color="fg.muted" mt={1}>
-          Handpicked recommendations based on this book.
-        </Text>
-      </Box>
+    <Box
+      as="section"
+      mt={{ base: 10, md: 12 }}
+      borderTopWidth="1px"
+      borderColor="border.subtle"
+      pt={{ base: 7, md: 8 }}
+    >
+      <Heading
+        as="h2"
+        fontSize={{ base: "2xl", md: "3xl" }}
+        fontWeight="medium"
+        letterSpacing="-0.025em"
+        lineHeight="shorter"
+        textWrap="balance"
+        mb={7}
+      >
+        {title}
+      </Heading>
       <HorizontalBookSlider books={books} />
     </Box>
-  );
-};
+  )
+}
 
-export default RelatedBooks;
+export default RelatedBooks

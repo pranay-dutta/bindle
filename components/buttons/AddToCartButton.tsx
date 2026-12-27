@@ -27,6 +27,9 @@ const AddToCartButton = ({ book, ...props }: { book: Book } & ButtonProps) => {
       size="xs"
       colorPalette="orange"
       variant={isAdded ? "solid" : "subtle"}
+      bg={isAdded ? "orange.700" : undefined}
+      color={isAdded ? "white" : undefined}
+      _hover={isAdded ? { bg: "orange.800" } : undefined}
       w="max-content"
       borderRadius={0}
       {...props}

@@ -1,11 +1,13 @@
-import { Box, Container, Grid, GridItem, Heading } from "@chakra-ui/react"
 import Advertisement from "@/components/advertisement/Advertisement"
 import HorizontalSection from "@/components/horizontalsection/HorizontalSection"
 import VerticalSection from "@/components/verticalsection/VerticalSection"
+import { Box, Container, Grid, GridItem, Heading } from "@chakra-ui/react"
 
+/** Home page component that displays various book sections and advertisements. */
 const HomePage = () => {
   return (
     <>
+      {/* Advertisement section */}
       <Box bg="bg.muted" pt={6} pb={4}>
         <Container maxW="10xl">
           <Advertisement listName="hardcover-fiction" />
