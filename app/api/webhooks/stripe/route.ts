@@ -29,7 +29,11 @@ const POST = async (request: NextRequest) => {
       }
       return NextResponse.json("success", { status: 200 }) // Return a 200 response to acknowledge receipt of the event
     } catch (error) {
-      console.error("Webhook signature verification failed:", error)
+      console.error("Webhook error:", error)
+      return NextResponse.json(
+        { error: error instanceof Error ? error.message : "Unknown error" },
+        { status: 400 }
+      )
     }
   }
 }
