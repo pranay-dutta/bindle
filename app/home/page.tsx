@@ -3,6 +3,10 @@ import HorizontalSection from "@/components/horizontalsection/HorizontalSection"
 import VerticalSection from "@/components/verticalsection/VerticalSection"
 import { Box, Container, Grid, GridItem, Heading } from "@chakra-ui/react"
 
+// Rendered per request: the page is auth-gated and reads live data from the
+// database, so it should not be prerendered during the build.
+export const dynamic = "force-dynamic"
+
 /** Home page component that displays various book sections and advertisements. */
 const HomePage = () => {
   return (

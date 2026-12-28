@@ -3,6 +3,9 @@ import { Box, Container, Heading, Text } from "@chakra-ui/react"
 import { CategoryPills } from "./CategoryPills"
 import { Suspense } from "react"
 
+// Rendered per request so the build does not query the database.
+export const dynamic = "force-dynamic"
+
 /** Category page that shows books based on certain selected category */
 const Categories = async () => {
   //category having more books will be shown first
