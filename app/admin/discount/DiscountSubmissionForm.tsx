@@ -1,28 +1,21 @@
 import { API_ROUTES } from "@/constants"
 import { discountFormSchema, type DiscountFormData } from "@/zod/discountFormSchema"
 import {
-    Button,
-    FloatingPanel,
-    IconButton,
-    Input,
-    Portal,
-    Span,
-    Stack,
-    Text,
+  Button,
+  FloatingPanel,
+  IconButton,
+  Input,
+  Portal,
+  Span,
+  Stack,
+  Text,
 } from "@chakra-ui/react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import axios from "axios"
 import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { LuGripHorizontal, LuMaximize2, LuX } from "react-icons/lu"
-
-interface Props {
-  bookIds: string[]
-  openPanel: boolean
-  setOpenPanel: (isOpen: boolean) => void
-  setSubmitted: (isSubmitted: boolean) => void
-  setSelectedBooks: (selectedBooks: Set<string>) => void
-}
+import { DiscountSubmissionFormProps } from "./discountTypes"
 
 /** This form finalizes the discount submission for selected products. */
 const DiscountSubmissionForm = ({
@@ -31,7 +24,7 @@ const DiscountSubmissionForm = ({
   setOpenPanel,
   setSubmitted,
   setSelectedBooks,
-}: Props) => {
+}: DiscountSubmissionFormProps) => {
   const router = useRouter()
   const productCount = bookIds.length
   const {

@@ -2,14 +2,10 @@
 
 import { ButtonGroup, IconButton, Text } from "@chakra-ui/react"
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu"
-interface Props {
-  page: number
-  hasMore: boolean
-  onPageChange: (direction: "prev" | "next") => void
-}
+import { PaymentIntentPaginationProps } from "./balanceTypes"
 
 /** Component to display pagination controls for the payment intents table. */
-const PaymentIntentPagination = ({ page, hasMore, onPageChange }: Props) => {
+const PaymentIntentPagination = ({ page, hasMore, onPageChange }: PaymentIntentPaginationProps) => {
   return (
     <ButtonGroup variant="ghost" size="sm" w="full">
       <IconButton

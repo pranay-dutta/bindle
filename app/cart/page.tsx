@@ -6,6 +6,8 @@ import EmptyCart from "./EmptyCart"
 import MyOrder from "./MyOrder"
 import MyShoppingCart from "./MyShoppingCart"
 
+export const dynamic = "force-dynamic"
+
 /** Page that shows the user's shopping cart and order summary */
 const CartPage = async () => {
   const session = await requireSession()

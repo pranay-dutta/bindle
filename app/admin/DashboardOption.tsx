@@ -1,20 +1,13 @@
-import { IconType } from 'react-icons/lib';
-import Link from 'next/link';
-import { Box, Heading, HStack, Stack, Text } from '@chakra-ui/react';
-import { FiArrowUpRight } from 'react-icons/fi';
+import { Box, Heading, HStack, Stack, Text } from "@chakra-ui/react"
+import Link from "next/link"
+import { FiArrowUpRight } from "react-icons/fi"
+import { DashboardOptionProps } from "./adminTypes"
 
-interface DashboardOptionProps {
-  title: string;
-  value: string;
-  link: string;
-  color: string;
-  Icon: IconType;
-}
 const DashboardOption = ({ title, value, link, color, Icon }: DashboardOptionProps) => {
   return (
     <Link href={link}>
       <Stack
-        minH={{ base: '180px', md: '205px' }}
+        minH={{ base: "180px", md: "205px" }}
         justify="space-between"
         gap={6}
         p={{ base: 5, md: 6 }}
@@ -25,9 +18,9 @@ const DashboardOption = ({ title, value, link, color, Icon }: DashboardOptionPro
         boxShadow="0 8px 30px rgba(124, 45, 18, 0.06)"
         transition="all 0.2s ease"
         _hover={{
-          transform: 'translateY(-4px)',
+          transform: "translateY(-4px)",
           borderColor: `${color}.emphasized`,
-          boxShadow: '0 14px 34px rgba(124, 45, 18, 0.12)',
+          boxShadow: "0 14px 34px rgba(124, 45, 18, 0.12)",
         }}
       >
         <HStack justify="space-between" align="start">
@@ -35,7 +28,7 @@ const DashboardOption = ({ title, value, link, color, Icon }: DashboardOptionPro
             <Text color="fg.muted" fontSize="sm" fontWeight="semibold">
               {title}
             </Text>
-            <Heading fontSize={{ base: '3xl', md: '4xl' }} letterSpacing="-0.03em">
+            <Heading fontSize={{ base: "3xl", md: "4xl" }} letterSpacing="-0.03em">
               {value}
             </Heading>
           </Stack>
@@ -56,7 +49,7 @@ const DashboardOption = ({ title, value, link, color, Icon }: DashboardOptionPro
         </HStack>
       </Stack>
     </Link>
-  );
-};
+  )
+}
 
-export default DashboardOption;
+export default DashboardOption

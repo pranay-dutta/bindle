@@ -1,32 +1,14 @@
 import { serializeOrderWithItems } from "@/app/orders"
 import OrdersTable from "@/app/orders/OrdersTable"
-import { prisma } from "@/lib/prisma"
-import {
-  Avatar,
-  Box,
-  Container,
-  Grid,
-  Heading,
-  HStack,
-  Separator,
-  Stack,
-  Text,
-} from "@chakra-ui/react"
+import { Avatar, Box, Container, Heading, HStack, Separator, Stack, Text } from "@chakra-ui/react"
+import { getUserDetailsWithOrders } from "./useinfoActions"
+import UserAddress from "./UserAddress"
+import { UserInfoPageProps } from "./userinfoTypes"
 
-interface Props {
-  searchParams: Promise<{ userId: string }>
-}
-const UserInfo = async ({ searchParams }: Props) => {
+const UserInfo = async ({ searchParams }: UserInfoPageProps) => {
   const { userId } = await searchParams
 
-  // Fetch user information from the database using Prisma
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    include: {
-      orders: { include: { orderItems: { include: { book: true } } } },
-      addresses: true,
-    },
-  })
+  const user = await getUserDetailsWithOrders(userId)
   if (!user) return <div>User not found</div>
 
   const defaultAddress = user.addresses.find((address) => address.isDefault)
@@ -72,7 +54,7 @@ const UserInfo = async ({ searchParams }: Props) => {
               Default Address
             </Heading>
             <Separator mb={4} />
-            {<AddressCard {...defaultAddress} />}
+            {<UserAddress {...defaultAddress} />}
           </Box>
         )}
 
@@ -102,59 +84,3 @@ const UserInfo = async ({ searchParams }: Props) => {
 }
 
 export default UserInfo
-
-interface AddressCardProps {
-  id: string
-  fullName: string
-  mobileNumber: string
-  addressLine1: string
-  addressLine2: string | null
-  city: string
-  state: string
-  postalCode: string
-  country: string
-  isDefault: boolean
-}
-const AddressCard = ({
-  fullName,
-  mobileNumber,
-  addressLine1,
-  addressLine2,
-  city,
-  state,
-  postalCode,
-  country,
-}: AddressCardProps) => {
-  return (
-    <Grid gridTemplateColumns="repeat(auto-fill, minmax(400px, 1fr))">
-      <Stack p={2} gap={1}>
-        <Text color="fg.muted">Full Name</Text>
-        <Text fontWeight="medium">{fullName}</Text>
-      </Stack>
-      <Stack p={2} gap={1}>
-        <Text color="fg.muted">Mobile Number</Text>
-        <Text fontWeight="medium">{mobileNumber}</Text>
-      </Stack>
-      <Stack p={2} gap={1}>
-        <Text color="fg.muted">Address</Text>
-        <Text fontWeight="medium">{addressLine1}</Text>
-      </Stack>
-      {addressLine2 && (
-        <Stack p={2} gap={1}>
-          <Text color="fg.muted">Address Line 2</Text>
-          <Text fontWeight="medium">{addressLine2}</Text>
-        </Stack>
-      )}
-      <Stack p={2} gap={1}>
-        <Text color="fg.muted">City, State, Postal Code</Text>
-        <Text fontWeight="medium">
-          {city}, {state} {postalCode}
-        </Text>
-      </Stack>
-      <Stack p={2} gap={1}>
-        <Text color="fg.muted">Country</Text>
-        <Text fontWeight="medium">{country}</Text>
-      </Stack>
-    </Grid>
-  )
-}

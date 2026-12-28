@@ -7,6 +7,7 @@ import { FaCreditCard } from "react-icons/fa"
 import LinkPaymentProviderIcon from "./LinkPaymentProviderIcon"
 import PaymentIntentPagination from "./PaymentIntentPagination"
 import usePaymentIntent from "./usePaymentIntent"
+import { getStatusColor, getFormattedDate } from "./balanceActions"
 
 /** Component to display a table of payment intents with pagination. */
 const PaymentIntentTable = () => {
@@ -18,27 +19,6 @@ const PaymentIntentTable = () => {
 
   /** Fetches payment intents from the server and updates the state with the retrieved data. */
   const { data, hasMore } = usePaymentIntent(pageSize, starting_after)
-
-  /** Formats a timestamp into a readable date string. */
-  const getFormattedDate = (timestamp: number) => {
-    const date = new Date(timestamp * 1000)
-    return date.toLocaleDateString("en-GB")
-  }
-
-  const statusToColorMap: Record<string, string> = {
-    succeeded: "green",
-    processing: "yellow",
-    canceled: "red",
-    requires_action: "red",
-    requires_payment_method: "red",
-    requires_capture: "yellow",
-    requires_confirmation: "yellow",
-  }
-
-  /** Returns the color associated with a given payment intent status. */
-  const getStatusColor = (status: string) => {
-    return statusToColorMap[status] || "gray"
-  }
 
   /** Handles page change for pagination. */
   const onPageChange = (direction: "prev" | "next") => {
