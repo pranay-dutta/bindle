@@ -60,3 +60,13 @@ export const getRelatedBooks = async (book: BookWithRelations) => {
 
   return { title: "You may also like", books: newestBooks }
 }
+
+/** Get the quantity of a specific book in a user's cart */
+export const getBookQtyInCart = async (cartId: string, bookId: string) => {
+  const cartItem = await prisma.cartItem.findUnique({
+    where: {
+      cartId_bookId: { cartId, bookId },
+    },
+  })
+  return cartItem?.quantity ?? 0
+}

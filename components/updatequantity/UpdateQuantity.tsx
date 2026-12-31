@@ -1,47 +1,55 @@
-"use client";
+"use client"
 
-import { Button, Field, HStack, NumberInput } from "@chakra-ui/react";
-import axios from "axios";
-import { useRouter } from "next/navigation";
-import { Controller, useForm } from "react-hook-form";
-import { API_ROUTES } from "@/constants";
+import { API_ROUTES } from "@/constants"
+import { Button, Field, HStack, NumberInput } from "@chakra-ui/react"
+import axios from "axios"
+import { useRouter } from "next/navigation"
+import { Controller, useForm } from "react-hook-form"
+import { FiCheck } from "react-icons/fi"
 
 type FormValues = {
-  quantity: number;
-};
+  quantity: number
+}
 
-const UpdateQuantity = ({
-  quantity,
-  cartId,
-  itemId,
-}: {
-  quantity: number;
-  cartId: string;
-  itemId: string;
-}) => {
+type UpdateQuantityProps = {
+  quantity: number
+  cartId: string
+  cartItemId: string
+  size: "xs" | "sm" | "md" | "lg"
+}
+
+const UpdateQuantity = ({ quantity, cartItemId, size }: UpdateQuantityProps) => {
   const {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({ defaultValues: { quantity } });
-  const router = useRouter();
+  } = useForm<FormValues>({ defaultValues: { quantity } })
+  const router = useRouter()
 
   const onSubmit = handleSubmit(async (data) => {
-    const quantity = Number(data.quantity); //updated quantity
-    await axios.patch(API_ROUTES.cartItem, { itemId, cartId, quantity });
-    router.refresh();
-  });
+    const curQuantity = Number(data.quantity) //updated quantity
+
+    if (curQuantity < 1 || curQuantity > 10) return
+    if (curQuantity === quantity) return //no change in quantity
+
+    try {
+      await axios.patch(API_ROUTES.cartItem, { itemId: cartItemId, quantity: curQuantity })
+      router.refresh()
+    } catch (error) {
+      console.error("Failed to update quantity", error)
+    }
+  })
 
   return (
     <form onSubmit={onSubmit}>
-      <HStack gap="2" position="relative">
+      <HStack gap="2" position="relative" mx={2}>
         <Field.Root invalid={!!errors.quantity}>
           <Controller
             name="quantity"
             control={control}
             render={({ field }) => (
               <NumberInput.Root
-                size="xs"
+                size={size}
                 rounded="none"
                 width="100px"
                 disabled={field.disabled}
@@ -50,7 +58,7 @@ const UpdateQuantity = ({
                 min={1}
                 max={10}
                 onValueChange={({ value }) => {
-                  field.onChange(value);
+                  field.onChange(value)
                 }}
               >
                 <NumberInput.Control />
@@ -62,17 +70,17 @@ const UpdateQuantity = ({
         </Field.Root>
 
         <Button
-          size="xs"
+          size={size}
           type="submit"
-          colorPalette="orange"
-          variant="subtle"
+          variant="surface"
+          colorPalette={isSubmitting ? "gray" : "orange"}
           disabled={isSubmitting}
         >
-          Update
+          <FiCheck />
         </Button>
       </HStack>
     </form>
-  );
-};
+  )
+}
 
-export default UpdateQuantity;
+export default UpdateQuantity

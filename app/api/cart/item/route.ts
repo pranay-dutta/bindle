@@ -32,10 +32,24 @@ const PATCH = async (request: NextRequest) => {
     if (!session)
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const { itemId, cartId, quantity } = await request.json();
+    const { itemId, quantity } = await request.json();
+
+    if (typeof itemId !== "string" || !itemId) {
+      return NextResponse.json({ error: "Invalid itemId" }, { status: 400 });
+    }
+
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+      return NextResponse.json(
+        { error: "Quantity must be an integer between 1 and 10" },
+        { status: 400 },
+      );
+    }
+
+    const { id: cartId } = await getOrCreateCart(session.userId);
     const item = await updateCartItemQty(cartId, itemId, quantity);
     return NextResponse.json({ item }, { status: 200 });
-  } catch {
+  } catch (error) {
+    console.error("Failed to update cart item quantity", error);
     return NextResponse.json(
       { error: "Internal Server Error" },
       { status: 500 },

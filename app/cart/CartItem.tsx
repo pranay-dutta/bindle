@@ -30,7 +30,12 @@ const CartItem = ({ book, ...other }: CartItemProps) => {
         {/* remove button and quantity handler */}
         <VStack height="stretch" justifyContent="space-between" alignItems="flex-end">
           <RemoveFromCartButton itemId={other.id} />
-          <UpdateQuantity cartId={other.cartId} itemId={other.id} quantity={other.quantity} />
+          <UpdateQuantity
+            cartId={other.cartId}
+            cartItemId={other.id}
+            quantity={other.quantity}
+            size="xs"
+          />
         </VStack>
       </HStack>
     </HStack>
