@@ -1,15 +1,12 @@
-"use client";
+"use client"
 
-import type { Book } from "@/interfaces";
-import { toNormalCase } from "@/utils";
-import { Box, HStack, VStack } from "@chakra-ui/react";
-import "swiper/css/free-mode";
-import "swiper/css/mousewheel";
-import "swiper/css/scrollbar";
-import { FreeMode, Mousewheel } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import BookImage from "../bookimage/BookImage";
-import AddToCartButton from "../buttons/AddToCartButton";
+import type { Book } from "@/interfaces"
+import "swiper/css/free-mode"
+import "swiper/css/mousewheel"
+import "swiper/css/scrollbar"
+import { FreeMode, Mousewheel } from "swiper/modules"
+import { Swiper, SwiperSlide } from "swiper/react"
+import HorizontalCard from "./HorizontalCard"
 
 const VerticalBookSliderClient = ({ books }: { books: Book[] }) => {
   return (
@@ -27,28 +24,7 @@ const VerticalBookSliderClient = ({ books }: { books: Book[] }) => {
         </SwiperSlide>
       ))}
     </Swiper>
-  );
-};
+  )
+}
 
-export default VerticalBookSliderClient;
-
-const HorizontalCard = ({ book }: { book: Book }) => {
-  return (
-    <Box borderRadius="none" p={2}>
-      <HStack gap={4}>
-        <Box>
-          <BookImage src={book.image} alt={book.title} />
-        </Box>
-        <VStack alignItems="flex-start" gap={1}>
-          <Box fontWeight={600} lineClamp={1}>
-            {toNormalCase(book.title)}
-          </Box>
-          <Box fontSize="sm" color="fg.muted">
-            {book.author}
-          </Box>
-          <AddToCartButton book={book} />
-        </VStack>
-      </HStack>
-    </Box>
-  );
-};
+export default VerticalBookSliderClient
