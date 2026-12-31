@@ -23,6 +23,9 @@ const getCartItemQty = async (cartId: string, bookId: string) => {
 }
 
 const updateOrCreateCartItem = async (cartId: string, bookId: string) => {
+  const qty = await getCartItemQty(cartId, bookId)
+  if (qty >= 10) return null
+
   const item = await prisma.cartItem.upsert({
     where: { cartId_bookId: { cartId, bookId } },
     update: { quantity: { increment: 1 } },

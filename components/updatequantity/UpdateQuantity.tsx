@@ -73,7 +73,7 @@ const UpdateQuantity = ({ quantity, cartItemId, size }: UpdateQuantityProps) => 
           size={size}
           type="submit"
           variant="surface"
-          colorPalette={isSubmitting ? "gray" : "orange"}
+          colorPalette={isSubmitting || quantity === 10 ? "gray" : "orange"}
           disabled={isSubmitting}
         >
           <FiCheck />
