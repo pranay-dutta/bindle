@@ -1,14 +1,14 @@
 "use client";
 
-import { IconButton, Table, Box, HStack, Badge } from "@chakra-ui/react";
+import { Table, Box, HStack, Badge } from "@chakra-ui/react";
 import { Book } from "@/interfaces";
 import Image from "next/image";
 import { toNormalCase } from "@/utils";
-import { CiEdit } from "react-icons/ci";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { BiDownArrowAlt } from "react-icons/bi";
 import { MdAttachMoney } from "react-icons/md";
+import ProductEditForm from "./ProductEditForm";
 
 type SortBy = "title" | "price" | "author";
 
@@ -124,9 +124,7 @@ const ProductTable = ({ products }: { products: Book[] }) => {
               </Badge>
             </Table.Cell>
             <Table.Cell textAlign="end">
-              <IconButton variant="ghost" colorPalette="orange">
-                <CiEdit />
-              </IconButton>
+              <ProductEditForm book={product} />
             </Table.Cell>
           </Table.Row>
         ))}
