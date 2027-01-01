@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import { Box, Flex, Text } from "@chakra-ui/react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { IoHomeOutline } from "react-icons/io5";
-import { GiSparkles } from "react-icons/gi";
-import { TbCategoryPlus } from "react-icons/tb";
-import { GoTag } from "react-icons/go";
-import BindleLogo from "../brand/BindleLogo";
-import SearchInput from "../searchinput/SearchInput";
-import UserPopover from "../userpopover/UserPopover";
-import { ColorModeButton } from "../ui/color-mode";
-import { AUTH_ROUTES, ROUTES } from "@/constants";
+import { Box, Flex, Separator, Text } from "@chakra-ui/react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { IoHomeOutline } from "react-icons/io5"
+import { GiSparkles } from "react-icons/gi"
+import { TbCategoryPlus } from "react-icons/tb"
+import { GoTag } from "react-icons/go"
+import BindleLogo from "../brand/BindleLogo"
+import SearchInput from "../searchinput/SearchInput"
+import UserPopover from "../userpopover/UserPopover"
+import { ColorModeButton } from "../ui/color-mode"
+import { AUTH_ROUTES, ROUTES } from "@/constants"
 
 const navOptions = [
   { label: "Home", link: ROUTES.home, icon: IoHomeOutline },
@@ -22,16 +22,16 @@ const navOptions = [
     link: ROUTES.categories,
     icon: TbCategoryPlus,
   },
-];
+]
 
 const Navbar = () => {
-  const pathname = usePathname();
+  const pathname = usePathname()
 
   const isAuthRoute = AUTH_ROUTES.some(
-    (route) => pathname === route || pathname.startsWith(`${route}/`),
-  );
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  )
 
-  if (isAuthRoute) return null;
+  if (isAuthRoute) return null
 
   return (
     <Flex
@@ -41,10 +41,15 @@ const Navbar = () => {
       flexWrap="wrap"
       borderBottom="1px solid"
       borderBottomColor="border.subtle"
-      bg="bg.canvas"
       shadow="sm"
     >
-      <Flex align="center" gap={{ base: 2, md: 4 }} fontWeight="semibold">
+      <Flex
+        align="center"
+        justifyContent="space-between"
+        width={{ base: "full", md: "auto" }}
+        gap={{ base: 2, md: 4 }}
+        fontWeight="semibold"
+      >
         <BindleLogo size="sm" fontWeight="semibold" mr={{ base: 2, md: 4 }} />
 
         {navOptions.map((option) => (
@@ -62,11 +67,7 @@ const Navbar = () => {
                 transition="all 0.2s ease-in-out"
               >
                 <Box fontSize="lg" as={option.icon} />
-                <Text
-                  fontSize="sm"
-                  fontWeight="medium"
-                  display={{ base: "none", md: "block" }}
-                >
+                <Text fontSize="sm" fontWeight="medium" display={{ base: "none", lg: "block" }}>
                   {option.label}
                 </Text>
               </Flex>
@@ -74,8 +75,19 @@ const Navbar = () => {
           </Link>
         ))}
       </Flex>
-
-      <Flex align="center" gap={{ base: 2, md: 4 }} flex="1" justify="flex-end">
+      <Separator
+        size="sm"
+        orientation="horizontal"
+        display={{ base: "block", md: "none" }}
+        width="full"
+        my={5}
+      />
+      <Flex
+        flex="1"
+        align="center"
+        gap={{ base: 2, md: 4 }}
+        justifyContent={{ base: "space-between", md: "flex-end" }}
+      >
         <Box w="100%" maxW={{ base: "280px", md: "400px" }}>
           <SearchInput />
         </Box>
@@ -83,7 +95,7 @@ const Navbar = () => {
         <UserPopover />
       </Flex>
     </Flex>
-  );
-};
+  )
+}
 
-export default Navbar;
+export default Navbar
