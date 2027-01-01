@@ -91,11 +91,20 @@ const getAllAddresses = async () => {
   });
 };
 
+const getDefaultAddress = async () => {
+  const { user } = await requireSession();
+
+  return await prisma.address.findFirst({
+    where: { userId: user.id, isDefault: true },
+  });
+}
+
 export {
   handleSetDefaultAddress,
   createAddress,
   updateAddress,
   getAddressById,
   getAllAddresses,
+  getDefaultAddress,
   deleteAddress,
 };
