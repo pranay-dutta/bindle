@@ -1,10 +1,16 @@
-import { Box, Button, HStack, Link, Stack, Text } from "@chakra-ui/react";
-import SetDefaultAddressCheckBox from "./SetDefaultAddressCheckBox";
-import DeleteAddressButton from "./DeleteAddressButton";
-import { editAddressPath } from "@/constants";
-import type { AddressRecord } from "@/zod/adressformSchema";
+import { Box, Button, HStack, Link, Stack, Text } from "@chakra-ui/react"
+import SetDefaultAddressCheckBox from "./SetDefaultAddressCheckBox"
+import DeleteAddressButton from "./DeleteAddressButton"
+import { editAddressPath } from "@/constants"
+import type { AddressRecord } from "@/zod/adressformSchema"
+import type { StackProps } from "@chakra-ui/react"
 
-const AddressCard = (address: AddressRecord) => {
+interface AddressCardProps {
+  address: AddressRecord
+  rest?: StackProps
+}
+
+const AddressCard = ({ address, rest }: AddressCardProps) => {
   return (
     <Stack
       w="sm"
@@ -17,6 +23,7 @@ const AddressCard = (address: AddressRecord) => {
       gap={0.5}
       p={2}
       position="relative"
+      {...rest}
     >
       <Text fontWeight="bold" fontSize="xl">
         {address.fullName}
@@ -34,17 +41,11 @@ const AddressCard = (address: AddressRecord) => {
       </Text>
 
       <Box position="absolute" top={2} right={2} gap={2}>
-        <SetDefaultAddressCheckBox
-          id={address.id}
-          checked={address.isDefault}
-        />
+        <SetDefaultAddressCheckBox id={address.id} checked={address.isDefault} />
       </Box>
 
       <HStack mt={2}>
-        <Link
-          href={editAddressPath(address.id)}
-          style={{ textDecoration: "none" }}
-        >
+        <Link href={editAddressPath(address.id)} style={{ textDecoration: "none" }}>
           <Button colorPalette="orange" size="md" rounded="none">
             Edit Address
           </Button>
@@ -52,7 +53,7 @@ const AddressCard = (address: AddressRecord) => {
         <DeleteAddressButton id={address.id} />
       </HStack>
     </Stack>
-  );
-};
+  )
+}
 
-export default AddressCard;
+export default AddressCard

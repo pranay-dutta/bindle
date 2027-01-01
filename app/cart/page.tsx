@@ -19,7 +19,7 @@ const CartPage = async () => {
 
   return (
     <Container maxW="10xl">
-      <Flex gap={4}>
+      <Flex direction={{ md: "row", base: "column" }} gap={4}>
         <Box flex={1}>
           <MyShoppingCart items={reversedItems} />
         </Box>

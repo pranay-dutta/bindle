@@ -11,10 +11,15 @@ import { CartItemProps } from "./cartTypes"
  */
 const CartItem = ({ book, ...other }: CartItemProps) => {
   return (
-    <HStack gap={8}>
+    <HStack gap={8} flexDir={{ base: "column", md: "row" }}>
       {/* book information and price*/}
       <BookImage src={book.image} alt={book.title} />
-      <HStack height="stretch" flex={1} justifyContent="space-between">
+      <HStack
+        height="stretch"
+        flex={1}
+        justifyContent="space-between"
+        flexDir={{ base: "column", md: "row" }}
+      >
         <VStack height="stretch" justifyContent="space-between" alignItems="flex-start">
           <Box>
             <Text fontSize="md" fontWeight="medium">
@@ -28,7 +33,12 @@ const CartItem = ({ book, ...other }: CartItemProps) => {
         </VStack>
 
         {/* remove button and quantity handler */}
-        <VStack height="stretch" justifyContent="space-between" alignItems="flex-end">
+        <VStack
+          flexDir={{ base: "row-reverse", md: "column" }}
+          height="stretch"
+          justifyContent="space-between"
+          alignItems="flex-end"
+        >
           <RemoveFromCartButton itemId={other.id} />
           <UpdateQuantity
             cartId={other.cartId}

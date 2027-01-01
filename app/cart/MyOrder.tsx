@@ -5,6 +5,8 @@ import { MyOrderProps } from "./cartTypes"
 import CheckoutButton from "./CheckoutButton"
 import EmptyCart from "./EmptyCart"
 import ScrollableContainer from "./ScrollableContainer"
+import AddressCard from "../addresses/AddressCard"
+import { getDefaultAddress } from "@/lib/address"
 
 /**
  * Shows all the items in the user's order and its price information and total with checkout functionality.
@@ -15,6 +17,7 @@ const MyOrder = async ({ items }: MyOrderProps) => {
       total + getDiscountedPrice(item.book.price, item.book.discount) * item.quantity,
     0
   )
+  const defaultAddress = await getDefaultAddress()
 
   return (
     <Box height="full">
@@ -63,7 +66,25 @@ const MyOrder = async ({ items }: MyOrderProps) => {
           <Span>Total </Span>
           {formatPrice(total)}
         </Text>
-        <CheckoutButton />
+        {!defaultAddress && (
+          <Text color="red.500" fontSize="sm" textAlign="center">
+            Please add a default address to proceed with checkout.
+          </Text>
+        )}
+        {defaultAddress && (
+          <AddressCard
+            address={{ ...defaultAddress }}
+            rest={{
+              width: "full",
+              outline: "none",
+              border: "none",
+              bg: "bg.subtle",
+              height: "full",
+              maxHeight: "fit-content",
+            }}
+          />
+        )}
+        <CheckoutButton disabled={!defaultAddress} />
       </VStack>
     </Box>
   )
